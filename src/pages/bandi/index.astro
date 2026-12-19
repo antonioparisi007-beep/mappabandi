@@ -32,6 +32,11 @@ const gruppi = [
   </section>
 
   <section class="container catalogo" data-catalogo>
+    <nav class="tabs" aria-label="Per chi">
+      <button type="button" class="tab" aria-pressed="true" data-pubblico="">Tutti</button>
+      <button type="button" class="tab" aria-pressed="false" data-pubblico="imprese">Imprese e professionisti</button>
+      <button type="button" class="tab" aria-pressed="false" data-pubblico="cittadini">Cittadini e famiglie</button>
+    </nav>
     <div class="toolbar">
       <label class="search">
         <span class="sr-only">Cerca nel catalogo</span>
@@ -112,6 +117,12 @@ const gruppi = [
       return sel;
     }
 
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.tab')];
+    let pubblico = new URLSearchParams(location.search).get('pubblico') ?? '';
+    const setTab = () => tabs.forEach((t) => t.setAttribute('aria-pressed', String((t.dataset.pubblico ?? '') === pubblico)));
+    tabs.forEach((t) => t.addEventListener('click', () => { pubblico = t.dataset.pubblico ?? ''; setTab(); apply(); }));
+    setTab();
+
     function apply(push = true) {
       const sel = selected();
       const text = q.value.trim().toLowerCase();
@@ -124,8 +135,9 @@ const gruppi = [
             if (g === 'territori' && have.includes('campania')) return true;
             return values.some((v) => have.includes(v));
           }) && (!text || text.split(/\s+/).every((w) => (card.dataset.testo ?? '').includes(w)));
-        card.hidden = !ok;
-        if (ok) visibili++;
+        const okPubblico = !pubblico || card.dataset.pubblico === pubblico;
+        card.hidden = !(ok && okPubblico);
+        if (ok && okPubblico) visibili++;
       });
       n.textContent = String(visibili);
       empty.hidden = visibili > 0;
@@ -135,6 +147,7 @@ const gruppi = [
         const params = new URLSearchParams();
         Object.entries(sel).forEach(([g, v]) => params.set(g, v.join(',')));
         if (text) params.set('q', text);
+        if (pubblico) params.set('pubblico', pubblico);
         history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
       }
     }
@@ -172,6 +185,35 @@ const gruppi = [
   .intro {
     padding-top: 20px;
     padding-bottom: 12px;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 14px;
+    background: var(--c-bg-soft);
+    border-radius: 999px;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .tab {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    min-height: 42px;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--c-ink-2);
+    cursor: pointer;
+  }
+  .tab[aria-pressed='true'] {
+    background: #fff;
+    color: var(--c-primary-700);
+    box-shadow: var(--shadow);
   }
   .toolbar {
     display: flex;

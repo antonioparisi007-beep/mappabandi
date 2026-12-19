@@ -1,7 +1,7 @@
 ---
 import StatusBadge from './StatusBadge.astro';
 import { FORME, BENEFICIARI, label } from '../data/taxonomy';
-import { type Bando, statoEffettivo, giorniAllaScadenza, testoScadenza, href, isBozza, DA_VERIFICARE } from '../lib/bandi';
+import { type Bando, perCittadini, statoEffettivo, giorniAllaScadenza, testoScadenza, href, isBozza, DA_VERIFICARE } from '../lib/bandi';
 
 interface Props {
   bando: Bando;
@@ -22,6 +22,7 @@ const dataAttrs = {
   'data-settori': d.settori.join(' '),
   'data-territori': d.territori.join(' '),
   'data-livello': d.livello,
+  'data-pubblico': perCittadini(bando) ? 'cittadini' : 'imprese',
   'data-stato': stato,
   'data-testo': `${d.titolo} ${d.ente} ${d.programma ?? ''} ${d.sintesi ?? ''}`.toLowerCase(),
 };

@@ -5,11 +5,12 @@ import CtaConsulenza from '../components/CtaConsulenza.astro';
 import TrovaBando from '../components/TrovaBando.astro';
 import { SITE, CONSULENZA } from '../data/site';
 import { FORME, BENEFICIARI, PROVINCE } from '../data/taxonomy';
-import { getBandi, isAttivo, statoEffettivo, filtri, data } from '../lib/bandi';
+import { getBandi, isAttivo, statoEffettivo, filtri, data, perCittadini } from '../lib/bandi';
 
 const bandi = await getBandi();
 const attivi = bandi.filter(isAttivo);
-const inEvidenza = attivi.slice(0, 6);
+const inEvidenza = attivi.filter((b) => !perCittadini(b)).slice(0, 6);
+const bonusCittadini = attivi.filter(perCittadini);
 const inScadenza = bandi.filter((b) => statoEffettivo(b) === 'in-scadenza').length;
 const ultimaVerifica = bandi.reduce<Date | null>((max, b) => (!max || b.data.ultima_verifica > max ? b.data.ultima_verifica : max), null);
 const contaForma = (slug: string) => bandi.filter(filtri.forma(slug)).filter(isAttivo).length;
@@ -99,13 +100,30 @@ const esempi = ['fondo perduto bar Napoli', 'startup innovativa', 'macchinari PM
       <div class="sec-head">
         <div>
           <p class="eyebrow">In evidenza</p>
-          <h2>Bandi aperti e in arrivo</h2>
+          <h2>Bandi aperti per imprese e professionisti</h2>
         </div>
-        <a href="/bandi/" class="btn btn--secondary">Tutti i bandi</a>
+        <a href="/bandi/?pubblico=imprese" class="btn btn--secondary">Tutti i bandi per imprese</a>
       </div>
       <div class="grid grid--3">{inEvidenza.map((b) => <BandoCard bando={b} />)}</div>
     </div>
   </section>
+
+  {
+    bonusCittadini.length > 0 && (
+      <section class="section section--soft">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow">Per cittadini e famiglie</p>
+              <h2>Bonus aperti per privati e condomìni</h2>
+            </div>
+            <a href="/bandi/?pubblico=cittadini" class="btn btn--secondary">Tutti i bonus per cittadini</a>
+          </div>
+          <div class="grid grid--3">{bonusCittadini.map((b) => <BandoCard bando={b} />)}</div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section section--soft">
     <div class="container">

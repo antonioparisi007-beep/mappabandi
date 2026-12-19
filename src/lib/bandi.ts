@@ -140,6 +140,11 @@ export function testoScadenza(b: Bando): string {
   return b.data.modalita === 'sportello' ? 'Fino a esaurimento risorse' : DA_VERIFICARE;
 }
 
+/** Bonus rivolti solo a cittadini e famiglie (mostrati in un'area separata). */
+export function perCittadini(b: Bando): boolean {
+  return b.data.beneficiari.every((x) => x === 'cittadini');
+}
+
 export function href(b: Bando): string {
   return `/bandi/${b.id}/`;
 }

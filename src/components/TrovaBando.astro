@@ -47,6 +47,7 @@ const domande = [
       ['imprese-agricole', 'Ho un’impresa agricola'],
       ['terzo-settore', 'Ente del terzo settore'],
       ['grandi-imprese', 'Grande impresa'],
+      ['cittadini', 'Sono un privato o un condominio'],
     ],
   },
   {
@@ -70,7 +71,7 @@ const domande = [
       ['avvio-attivita', 'Avviare una nuova attività'],
       ['investimenti', 'Macchinari, attrezzature, locali'],
       ['digitalizzazione', 'Digitale, software, e-commerce'],
-      ['energia', 'Fotovoltaico ed efficienza energetica'],
+      ['energia', 'Energia, fotovoltaico, ricarica auto elettriche'],
       ['assunzioni-formazione', 'Assunzioni e formazione'],
       ['internazionalizzazione', 'Export e fiere'],
       ['ricerca-sviluppo', 'Ricerca e innovazione'],
@@ -209,6 +210,7 @@ const domande = [
       'imprese-agricole': ['imprese-agricole'],
       'terzo-settore': ['terzo-settore'],
       'grandi-imprese': ['grandi-imprese'],
+      cittadini: ['cittadini'],
     };
 
     function calcola() {
@@ -278,7 +280,7 @@ const domande = [
 
       var params = new URLSearchParams();
       if (r('provincia') && r('provincia') !== 'campania') params.set('territori', r('provincia'));
-      var compat = { 'aspiranti-imprenditori': 'aspiranti-imprenditori', startup: 'startup', pmi: 'pmi', professionisti: 'professionisti', 'imprese-agricole': 'imprese-agricole', 'terzo-settore': 'terzo-settore', 'grandi-imprese': 'grandi-imprese' };
+      var compat = { 'aspiranti-imprenditori': 'aspiranti-imprenditori', startup: 'startup', pmi: 'pmi', professionisti: 'professionisti', 'imprese-agricole': 'imprese-agricole', 'terzo-settore': 'terzo-settore', 'grandi-imprese': 'grandi-imprese', cittadini: 'cittadini' };
       params.set('beneficiari', compat[r('profilo')]);
       params.set('stato', 'aperto,in-scadenza,in-arrivo');
       root.querySelector('[data-catalogo]').href = '/bandi/?' + params.toString();
