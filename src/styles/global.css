@@ -12,10 +12,10 @@
   --c-primary-100: #e3f2f0;
   --c-primary-50: #f2f9f8;
 
-  /* Accento per le call to action */
-  --c-accent-700: #b4410f; /* bianco su questo: 5.5:1 */
-  --c-accent-800: #933510;
-  --c-accent-100: #fdeee6;
+  /* Accento per le call to action: blu notte */
+  --c-accent-700: #1e3a8a; /* blu notte: bianco su questo 10.4:1 */
+  --c-accent-800: #172554;
+  --c-accent-100: #e8edfb;
 
   /* Neutri */
   --c-ink: #13201f; /* testo principale */
