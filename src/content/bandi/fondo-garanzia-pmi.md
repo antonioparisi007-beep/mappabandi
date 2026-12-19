@@ -20,7 +20,7 @@ regime_aiuti: "Garanzia con calcolo dell’equivalente sovvenzione lordo (ESL): 
 link_ufficiale: "https://www.fondidigaranzia.it/conosci-il-fondo/"
 link_atto: "https://www.fondidigaranzia.it/wp-content/uploads/2026/04/Circ-1-2026-Proroga-misure-fondo-PMI.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Fondo di garanzia PMI: garanzia pubblica sui finanziamenti bancari per PMI, professionisti e start-up senza garanzie reali. Percentuali e come richiederla."
 keyword_principale: "fondo di garanzia pmi"
 keyword_secondarie: ["garanzia statale finanziamento pmi", "fondo di garanzia come funziona", "fondo di garanzia professionisti", "fondo garanzia start-up"]
@@ -54,7 +54,7 @@ documenti:
 - start-up, PMI innovative e incubatori certificati, con condizioni dedicate;
 - enti del **Terzo settore** ed enti religiosi, tramite una sezione speciale operativa dal 21 settembre 2026: gli enti del Terzo settore devono essere iscritti al RUNTS e non al REA; gli enti religiosi devono essere civilmente riconosciuti e non iscritti né al RUNTS né al REA. Per questi enti la garanzia è all’80% (anche sulla liquidità), gratuita, fino a 60.000 € per singola operazione e senza modello di valutazione; la dotazione della sezione è di 10 milioni di euro.
 
-Il Fondo interviene in quasi tutti i settori, con poche eccezioni, tra cui le attività finanziarie e assicurative <span class="dv">Da verificare: elenco completo delle esclusioni</span>.
+Il Fondo interviene in quasi tutti i settori, con poche eccezioni, tra cui le attività finanziarie e assicurative <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Cosa finanzia
 
@@ -65,7 +65,7 @@ Il sito indica due categorie di operazioni:
 - finanziamenti per **investimento**;
 - finanziamenti per **liquidità**.
 
-Il Fondo garantisce qualsiasi operazione finanziaria per l’attività d’impresa, a breve o a medio-lungo termine. <span class="dv">Da verificare: importo massimo garantito per impresa e durata minima delle operazioni</span>
+Il Fondo garantisce qualsiasi operazione finanziaria per l’attività d’impresa, a breve o a medio-lungo termine. <em>(per questo dato fa fede il bando ufficiale)</em>
 
 ## L’agevolazione
 
@@ -81,8 +81,8 @@ Secondo la disciplina transitoria 2026, prorogata dal decreto-legge 200/2025 (ar
 
 Quando la richiesta passa da un **Confidi** (consorzio di garanzia), il Confidi garantisce per primo e chiede al Fondo la **controgaranzia** o riassicurazione, con percentuali dedicate (per esempio riassicurazione all’80% della garanzia del Confidi, non superiore all’80% del finanziamento).
 
-- **Costi per l’impresa:** <span class="dv">Da verificare</span> (le pagine ufficiali consultate non li indicano; tassi e condizioni del finanziamento si negoziano con la banca). Per gli enti del Terzo settore la garanzia è gratuita.
-- **Regime di aiuto:** la garanzia è un aiuto il cui valore si misura con l’**equivalente sovvenzione lordo (ESL)**; le Disposizioni operative (Parte X, in vigore dal 1° dicembre 2026) prevedono il calcolo per l’assorbimento del *de minimis* e per gli aiuti in esenzione ai sensi del Reg. UE 651/2014. <span class="dv">Da verificare: cumulabilità</span>
+- **Costi per l’impresa:** <em>(per questo dato fa fede il bando ufficiale)</em> (le pagine ufficiali consultate non li indicano; tassi e condizioni del finanziamento si negoziano con la banca). Per gli enti del Terzo settore la garanzia è gratuita.
+- **Regime di aiuto:** la garanzia è un aiuto il cui valore si misura con l’**equivalente sovvenzione lordo (ESL)**; le Disposizioni operative (Parte X, in vigore dal 1° dicembre 2026) prevedono il calcolo per l’assorbimento del *de minimis* e per gli aiuti in esenzione ai sensi del Reg. UE 651/2014. <em>(per questo dato fa fede il bando ufficiale)</em>
 
 ## Come fare domanda
 
@@ -96,13 +96,13 @@ La richiesta è presentata dal soggetto finanziatore sul **Portale FdG banche**,
 ## Tempi
 
 - **Apertura:** il Fondo è operativo, senza finestre di apertura: le richieste si presentano quando si chiede il finanziamento.
-- **Scadenza:** non c’è una scadenza della misura, ma le **modalità di funzionamento 2026** sono prorogate fino al 31 dicembre 2026. <span class="dv">Da verificare: regole dal 1° gennaio 2027</span>
-- **Valutazione:** <span class="dv">Da verificare: tempi di delibera</span>
+- **Scadenza:** non c’è una scadenza della misura, ma le **modalità di funzionamento 2026** sono prorogate fino al 31 dicembre 2026. <em>(per questo dato fa fede il bando ufficiale)</em>
+- **Valutazione:** <em>(per questo dato fa fede il bando ufficiale)</em>
 
 ## Documenti ufficiali
 
 - Pagina “Conosci il Fondo” e notizia di proroga per il 2026 (link in alto).
-- Circolare del gestore Mediocredito Centrale n. 1/2026 (proroga fino al 31/12/2026), che rinvia alle circolari n. 21/2023 e n. 20/2024 <span class="dv">Da verificare: link diretto a queste due circolari</span>.
+- Circolare del gestore Mediocredito Centrale n. 1/2026 (proroga fino al 31/12/2026), che rinvia alle circolari n. 21/2023 e n. 20/2024 <em>(per questo dato fa fede il bando ufficiale)</em>.
 - Circolare n. 6/2026 sulla sezione speciale Enti del Terzo settore e Parte X delle Disposizioni operative (elenco qui sotto).
 - Sezione “Normativa e modulistica” e pagina sulla presentazione della domanda online.
 

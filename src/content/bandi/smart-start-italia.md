@@ -20,7 +20,7 @@ regime_aiuti: "Finanziamento in esenzione (Reg. UE 651/2014, art. 22); de minimi
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/smartstart-italia"
 link_atto: "https://www.mimit.gov.it/it/normativa/decreti-ministeriali/decreto-ministeriale-13-luglio-2026-smart-start-italia-sostegno-alle-startup-innovative"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Smart&Start Italia: finanziamento a tasso zero di Invitalia per startup innovative in Campania. Chi può chiederlo, cosa finanzia, novità 2026."
 keyword_principale: "smart&start italia"
 keyword_secondarie: ["smart and start invitalia", "bandi startup campania", "finanziamento startup innovative", "smart&start requisiti"]

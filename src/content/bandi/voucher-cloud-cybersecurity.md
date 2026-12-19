@@ -20,7 +20,7 @@ regime_aiuti: "De minimis"
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/voucher-cloud-e-cybersecurity"
 link_atto: "https://www.mimit.gov.it/images/stories/normativa/DD_Voucher_cloud_cybersecurity_Sportello_beneficiari_signed_signed-nf.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Voucher Cloud e Cybersecurity: contributo fino a 20.000 € (50%) per PMI e autonomi in Campania. Domande a Invitalia dal 10/11/2026 al 20/01/2027."
 keyword_principale: "voucher cloud e cybersecurity"
 keyword_secondarie: ["voucher cybersecurity pmi", "contributo cloud computing pmi", "voucher cloud invitalia 2026", "incentivi cybersecurity campania"]

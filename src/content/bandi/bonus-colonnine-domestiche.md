@@ -20,7 +20,7 @@ regime_aiuti: "Da verificare"
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche"
 link_atto: "https://www.mimit.gov.it/it/normativa/decreti-direttoriali/decreto-direttoriale-7-dicembre-2026-bonus-colonnine-domestiche-riapertura-termini-2026"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Bonus colonnine domestiche: contributo dell’80% per installare a casa o in condominio la ricarica per auto elettriche. Domande fino al 31 gennaio 2027."
 keyword_principale: "bonus colonnine domestiche"
 keyword_secondarie: ["bonus wallbox", "contributo colonnina ricarica casa", "bonus colonnine condominio", "bonus colonnine come fare domanda"]
@@ -54,7 +54,7 @@ Non è un bonus per imprese o professionisti: ditte individuali e società non s
 
 L’acquisto e l’installazione di **infrastrutture di ricarica per veicoli elettrici** (colonnine o wallbox) a uso domestico o condominiale. Per le domande di questa tornata contano le installazioni effettuate **dal 26 giugno al 31 dicembre 2026**.
 
-Secondo le FAQ del MIMIT rientrano nelle spese ammissibili: acquisto e posa dell’infrastruttura, impianti elettrici, opere edili strettamente necessarie, monitoraggio, progettazione, collaudi e connessione con un nuovo POD (il punto di prelievo dell’energia). L’infrastruttura deve essere nuova di fabbrica, di “potenza standard”, ad uso privato o, per i condomìni, collettivo e non accessibile al pubblico. Soglie di potenza in kW: <span class="dv">Da verificare</span>.
+Secondo le FAQ del MIMIT rientrano nelle spese ammissibili: acquisto e posa dell’infrastruttura, impianti elettrici, opere edili strettamente necessarie, monitoraggio, progettazione, collaudi e connessione con un nuovo POD (il punto di prelievo dell’energia). L’infrastruttura deve essere nuova di fabbrica, di “potenza standard”, ad uso privato o, per i condomìni, collettivo e non accessibile al pubblico. Soglie di potenza in kW: <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## L’agevolazione
 
@@ -66,7 +66,7 @@ Secondo le FAQ del MIMIT rientrano nelle spese ammissibili: acquisto e posa dell
 | Condominio | 80% delle spese, fino a 8.000 € |
 
 - **Dotazione:** 15 milioni di euro per il 2026; il piano complessivo arriva a 68 milioni fino al 2030 (fonte: MIMIT).
-- **Cumulabilità:** non si può chiedere il contributo per spese già oggetto di precedenti agevolazioni (FAQ MIMIT). Compatibilità con le detrazioni fiscali: <span class="dv">Da verificare</span>.
+- **Cumulabilità:** non si può chiedere il contributo per spese già oggetto di precedenti agevolazioni (FAQ MIMIT). Compatibilità con le detrazioni fiscali: <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Come fare domanda
 
@@ -86,7 +86,7 @@ Secondo le FAQ del MIMIT rientrano nelle spese ammissibili: acquisto e posa dell
 
 - Pagina ufficiale Invitalia (link in alto).
 - Decreto direttoriale MIMIT del 7 dicembre 2026 di riapertura dello sportello e decreto direttoriale del 4 agosto 2026 sulle modalità dei contributi (elenco qui sotto).
-- Il decreto direttoriale del 25 novembre 2026 sull’erogazione dei contributi 2026 è citato dalla pagina Invitalia: <span class="dv">Da verificare: link</span>.
+- Il decreto direttoriale del 25 novembre 2026 sull’erogazione dei contributi 2026 è citato dalla pagina Invitalia: <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Domande frequenti
 

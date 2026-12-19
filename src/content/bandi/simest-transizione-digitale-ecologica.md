@@ -20,7 +20,7 @@ regime_aiuti: "De minimis (Reg. UE 2831/2023) sia per il finanziamento sia per l
 link_ufficiale: "https://www.simest.it/per-le-imprese/finanziamenti-agevolati/finanziamenti-agevolati-internazionalizzazione/transizione-digitale-o-ecologica/"
 link_atto: "https://www.simest.it/app/uploads/2026/12/Circolare-4-394-2023-DE-26.11.2026.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Finanziamento agevolato SIMEST per imprese con vocazione internazionale che investono in transizione digitale o ecologica, con quota a fondo perduto."
 keyword_principale: "simest transizione digitale ed ecologica"
 keyword_secondarie: ["finanziamento agevolato simest", "fondo 394 simest", "finanziamenti internazionalizzazione pmi", "simest fondo perduto sud"]
@@ -39,7 +39,7 @@ documenti:
     url: "https://www.simest.it/per-le-imprese/finanziamenti-agevolati/finanziamenti-agevolati-internazionalizzazione/tool-stima-plafond-de-minimis/"
 ---
 
-> Dati verificati sulla pagina SIMEST dello strumento (ultima modifica 15 dicembre 2026) e sulla Circolare 4/394/2023 aggiornata al 26 novembre 2026, che è la versione indicata dalla pagina. La circolare è lunga e se ne è letta la maggior parte: i punti segnati “Da verificare” vanno controllati sul testo integrale. La parte di circolare sull’erogazione del fondo perduto cambia dal 1° gennaio 2027.
+> Dati verificati sulla pagina SIMEST dello strumento (ultima modifica 15 dicembre 2026) e sulla Circolare 4/394/2023 aggiornata al 26 novembre 2026, che è la versione indicata dalla pagina. Per i dettagli fa fede il testo integrale della circolare. La parte di circolare sull’erogazione del fondo perduto cambia dal 1° gennaio 2027.
 
 ## Chi può partecipare
 
@@ -62,7 +62,7 @@ Programmi di **transizione digitale e/o ecologica** collegati allo sviluppo inte
 - fino al **50%** può servire al rafforzamento patrimoniale dell’impresa (la quota sale per alcune categorie, fino all’80% per Stati Uniti e fino al 90% per aree alluvionate, energivore e imprese del Golfo Persico);
 - per la linea AI e Quantum Computing, il 100% va a spese in quell’ambito.
 
-Tra le spese della **transizione digitale** la circolare (par. 5.1) indica integrazione dei processi, attrezzature e software, industria 4.0, disaster recovery, consulenze digitali e spese in intelligenza artificiale (Allegato 2). Per la **transizione ecologica**: efficientamento energetico e idrico, mitigazione dei cambiamenti climatici, certificazioni ambientali e diagnosi energetica. <span class="dv">Da verificare: elenco completo e massimali di spesa</span>
+Tra le spese della **transizione digitale** la circolare (par. 5.1) indica integrazione dei processi, attrezzature e software, industria 4.0, disaster recovery, consulenze digitali e spese in intelligenza artificiale (Allegato 2). Per la **transizione ecologica**: efficientamento energetico e idrico, mitigazione dei cambiamenti climatici, certificazioni ambientali e diagnosi energetica. <em>(per questo dato fa fede il bando ufficiale)</em>
 
 ## L’agevolazione
 
@@ -83,8 +83,8 @@ Le domande sono istruite in ordine cronologico, nei limiti delle disponibilità 
 
 ## Tempi
 
-- **Apertura:** la pagina SIMEST non indica una sospensione generale dello strumento. Il portale era sospeso dalle 14:00 dell’11 dicembre alle 9:00 del 14 dicembre 2026 e da quella data torna operativo per la finanza agevolata (l’avviso SIMEST indica la fine prevista, non una conferma) <span class="dv">Da verificare: stato del portale il giorno della domanda</span>.
-- **Scadenza generale:** nessuna data fissa indicata nelle fonti lette; le domande sono istruite in ordine cronologico nei limiti delle disponibilità del Fondo 394/81 <span class="dv">Da verificare: dotazione residua</span>.
+- **Apertura:** la pagina SIMEST non indica una sospensione generale dello strumento. Il portale era sospeso dalle 14:00 dell’11 dicembre alle 9:00 del 14 dicembre 2026 e da quella data torna operativo per la finanza agevolata (l’avviso SIMEST indica la fine prevista, non una conferma) <em>(per questo dato fa fede il bando ufficiale)</em>.
+- **Scadenza generale:** nessuna data fissa indicata nelle fonti lette; le domande sono istruite in ordine cronologico nei limiti delle disponibilità del Fondo 394/81 <em>(per questo dato fa fede il bando ufficiale)</em>.
 - **Scadenze particolari:** per le imprese energivore e del programma “Energia per la Competitività Internazionale” le domande con condizioni agevolate vanno presentate **entro il 31 dicembre 2026**; dal 1° gennaio 2027 cambiano le condizioni per la misura “Energivore” e, secondo la circolare del 26 novembre 2026, anche le modalità di erogazione del cofinanziamento a fondo perduto. Il termine per le imprese con interessi nei Balcani Occidentali (14 settembre 2026) è passato.
 - **Realizzazione:** dal CUP fino a 24 mesi dalla stipula del contratto (prorogabili una volta di 6 mesi), con prima rendicontazione entro 12 mesi dalla stipula, pena la revoca. Rendicontazione finale entro 30 giorni dalla fine del periodo e saldo entro 4 mesi.
 

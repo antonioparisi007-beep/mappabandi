@@ -67,10 +67,10 @@ Per confrontare le misure aperte parti dall'elenco completo dei [bandi](/bandi/)
 
 - **Sottovalutare la rendicontazione.** La **rendicontazione** è la presentazione delle spese con fatture e prove di pagamento. Pagamenti non tracciabili o documenti mancanti possono far ridurre il contributo. Leggi subito le regole di ammissibilità.
 - **Dimenticare il cofinanziamento.** Se il contributo non copre tutto, la quota restante va coperta, e talvolta occorre dimostrarlo. Prepara per tempo il piano finanziario.
-- **Non considerare i tempi di erogazione.** Tra domanda, concessione ed erogazione possono passare mesi: i tempi effettivi cambiano da bando a bando, <span class="dv">Da verificare</span> sull'avviso.
+- **Non considerare i tempi di erogazione.** Tra domanda, concessione ed erogazione possono passare mesi: i tempi effettivi cambiano da bando a bando e vanno letti nell'avviso.
 - **Spendere prima del via libera.** Alcuni bandi ammettono solo spese successive alla domanda o alla concessione. Controlla le date di decorrenza prima di firmare ordini o fatture.
 - **Ignorare il cumulo.** Combinare più agevolazioni sulle stesse spese è possibile solo se il bando lo consente e entro i limiti di aiuto.
-- **Trascurare la fiscalità.** Il trattamento fiscale e contabile del contributo, ad esempio la differenza tra contributo in conto impianti e in conto esercizio, è <span class="dv">Da verificare</span> con il proprio commercialista caso per caso.
+- **Trascurare la fiscalità.** Il trattamento fiscale e contabile del contributo, ad esempio la differenza tra contributo in conto impianti e in conto esercizio, va valutato con il proprio commercialista caso per caso.
 - **Dimenticare il de minimis.** Se il bando si basa sul regime **de minimis**, gli aiuti già ricevuti negli ultimi tre anni contano nel limite (massimale generale: 300.000 euro per impresa unica nell'arco di tre anni).
 
 Se vuoi un parere sul tuo caso, puoi chiedere un confronto alla società di consulenza che cura il sito, compilando la pagina [consulenza](/consulenza/). Nessun contributo è garantito: l'esito dipende dalla valutazione dell'ente.
@@ -92,7 +92,7 @@ Sì, in molti casi, perché si evitano gli interessi che si pagherebbero sul mer
 <details>
 <summary>Nei bandi misti posso scegliere quanta parte avere a fondo perduto?</summary>
 
-Di norma no: le quote sono stabilite dal bando. In alcuni casi dipendono dal punteggio, dalla dimensione dell'impresa o dal tipo di spesa; leggi l'avviso per i dettagli, <span class="dv">Da verificare</span> per ogni misura.
+Di norma no: le quote sono stabilite dal bando. In alcuni casi dipendono dal punteggio, dalla dimensione dell'impresa o dal tipo di spesa; leggi l'avviso per i dettagli.
 </details>
 
 <details>

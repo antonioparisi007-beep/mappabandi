@@ -19,6 +19,7 @@ import {
   giorniAllaScadenza,
   DA_VERIFICARE,
   OGGI,
+  valore,
   type Bando,
 } from '../../lib/bandi';
 import { fitTitle, fitDescription, parseEuro } from '../../lib/seo';
@@ -42,7 +43,8 @@ const bozza = isBozza(bando);
 const giorni = giorniAllaScadenza(bando);
 const anno = attivo ? OGGI.getFullYear() : (d.apertura ?? d.ultima_verifica).getFullYear();
 const correlati = simili(bando, tutti, 3);
-const isDv = (v: string) => v.includes(DA_VERIFICARE);
+const isDv = (v: string) => bozza && v.includes(DA_VERIFICARE);
+const V = (v: string) => valore(bando, v);
 
 const title = fitTitle([
   `${d.titolo} ${anno}: requisiti, importi e scadenza`,
@@ -126,8 +128,8 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
             </div>
             <div>
               <dt>Quanto si ottiene</dt>
-              <dd class:list={{ dv: isDv(d.importo_max_eur) }}>{d.importo_max_eur}</dd>
-              {d.intensita !== d.importo_max_eur && <dd class:list={['sub', { dv: isDv(d.intensita) }]}>{d.intensita}</dd>}
+              <dd class:list={{ dv: isDv(d.importo_max_eur) }}>{V(d.importo_max_eur)}</dd>
+              {d.intensita !== d.importo_max_eur && <dd class:list={['sub', { dv: isDv(d.intensita) }]}>{V(d.intensita)}</dd>}
             </div>
             <div>
               <dt>{stato === 'in-arrivo' ? 'Apertura' : 'Scadenza'}</dt>
@@ -149,11 +151,11 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
             </div>
             <div>
               <dt>Dotazione</dt>
-              <dd class:list={{ dv: isDv(d.dotazione_eur) }}>{d.dotazione_eur}</dd>
+              <dd class:list={{ dv: isDv(d.dotazione_eur) }}>{V(d.dotazione_eur)}</dd>
             </div>
             <div>
               <dt>Regime di aiuto</dt>
-              <dd class:list={{ dv: isDv(d.regime_aiuti) }}>{REGIMI[d.regime_aiuti] ?? d.regime_aiuti}</dd>
+              <dd class:list={{ dv: isDv(d.regime_aiuti) }}>{REGIMI[d.regime_aiuti] ?? V(d.regime_aiuti)}</dd>
             </div>
             <div>
               <dt>Territorio</dt>

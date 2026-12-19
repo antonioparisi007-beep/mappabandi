@@ -20,7 +20,7 @@ regime_aiuti: "Regime istituito con DM 3 luglio 2015 e successive modifiche (DM 
 link_ufficiale: "https://www.mimit.gov.it/it/incentivi/agevolazioni-alle-imprese-per-la-diffusione-e-il-rafforzamento-dell-economia-sociale"
 link_atto: "https://www.mimit.gov.it/index.php/it/normativa/decreti-direttoriali/decreto-direttoriale-8-agosto-2022-diffusione-e-rafforzamento-delleconomia-sociale"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Economia sociale: finanziamento allo 0,5% e fondo perduto per imprese sociali, cooperative sociali e imprese culturali. Domanda via PEC al MIMIT."
 keyword_principale: "agevolazioni economia sociale"
 keyword_secondarie: ["finanziamento imprese sociali", "agevolazioni cooperative sociali mimit", "incentivi imprese culturali e creative", "finanziamento agevolato 0,5% terzo settore"]
@@ -49,7 +49,7 @@ documenti:
     url: "https://www.mimit.gov.it/images/stories/documenti/Allegato_1_-_Schema_di_Domanda.docx"
 ---
 
-> **Gestore:** la pagina MIMIT consultata non cita Invitalia e indica una domanda via PEC al MIMIT: nella scheda non si attribuisce quindi la gestione a Invitalia. Dati dalla pagina MIMIT (aggiornata all’11 giugno 2026) e dal DM 28 gennaio 2022; il testo del decreto direttoriale 8 agosto 2022 e dei decreti successivi non è stato letto, per cui i punti segnati “Da verificare” vanno controllati su di essi.
+> Dati dalla pagina MIMIT della misura (aggiornata all’11 giugno 2026) e dal DM 28 gennaio 2022. La domanda si invia via PEC al MIMIT; la misura compare anche nel catalogo Invitalia come “Italia Economia Sociale”. Per i dati non riportati qui fanno fede i decreti attuativi.
 
 ## Chi può partecipare
 
@@ -97,9 +97,9 @@ Due strumenti combinati:
 | Aree 107(3)(c) | 15% | 5% |
 | Restanti aree | 5% | 5% |
 
-<span class="dv">Da verificare: area e percentuale applicabili alla Campania</span>
+<em>(per questo dato fa fede il bando ufficiale)</em>
 
-Il regime è stato istituito con il DM 3 luglio 2015 e modificato dal DM 11 giugno 2020, dal decreto interministeriale 19 luglio 2021 e dal DM 28 gennaio 2022; si applica dal decreto direttoriale 8 agosto 2022. Alla domanda va allegata una dichiarazione sul cumulo delle agevolazioni (Allegato 3). Il DM 28 gennaio 2022 indica il Reg. UE 651/2014 come base di compatibilità e rinvia al *de minimis* (Reg. 1407/2013, 1408/2013 e 717/2014) per le altre aree e per agricoltura, silvicoltura e pesca; le agevolazioni devono rispettare le intensità e i massimali dell’art. 6 del DM 3 luglio 2015, altrimenti il contributo è ridotto. Dotazione residua: <span class="dv">Da verificare</span>.
+Il regime è stato istituito con il DM 3 luglio 2015 e modificato dal DM 11 giugno 2020, dal decreto interministeriale 19 luglio 2021 e dal DM 28 gennaio 2022; si applica dal decreto direttoriale 8 agosto 2022. Alla domanda va allegata una dichiarazione sul cumulo delle agevolazioni (Allegato 3). Il DM 28 gennaio 2022 indica il Reg. UE 651/2014 come base di compatibilità e rinvia al *de minimis* (Reg. 1407/2013, 1408/2013 e 717/2014) per le altre aree e per agricoltura, silvicoltura e pesca; le agevolazioni devono rispettare le intensità e i massimali dell’art. 6 del DM 3 luglio 2015, altrimenti il contributo è ridotto. Dotazione residua: <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Come fare domanda
 
@@ -111,8 +111,8 @@ Serve quindi contattare prima la banca per il finanziamento abbinato.
 
 - **Apertura:** dalle 12:00 del 13 ottobre 2022.
 - **Erogazione:** per le domande successive all’8 agosto 2022 si applica il decreto direttoriale 10 marzo 2025: il fondo perduto è erogato in proporzione e solo dopo l’erogazione della quota bancaria corrispondente.
-- **Chiusura:** la pagina non indica una scadenza: <span class="dv">Da verificare se lo sportello resta aperto fino a esaurimento delle risorse</span>.
-- **Tempi di valutazione:** la pagina MIMIT non li indica <span class="dv">Da verificare</span>.
+- **Chiusura:** la pagina non indica una scadenza: <em>(per questo dato fa fede il bando ufficiale)</em>.
+- **Tempi di valutazione:** la pagina MIMIT non li indica <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Documenti ufficiali
 

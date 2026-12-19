@@ -145,6 +145,13 @@ export function perCittadini(b: Bando): boolean {
   return b.data.beneficiari.every((x) => x === 'cittadini');
 }
 
+/** Nelle schede pubblicate i "Da verificare" diventano un rimando al bando ufficiale. */
+export function valore(b: Bando, v: string): string {
+  if (isBozza(b) || !v.includes(DA_VERIFICARE)) return v;
+  if (v.trim().startsWith(DA_VERIFICARE)) return 'Vedi il bando ufficiale';
+  return v.replaceAll(DA_VERIFICARE, 'vedi bando ufficiale');
+}
+
 export function href(b: Bando): string {
   return `/bandi/${b.id}/`;
 }

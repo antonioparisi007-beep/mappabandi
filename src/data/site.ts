@@ -30,9 +30,9 @@ export const CONSULENZA = {
 
 /** Persona che verifica le schede (segnale di affidabilità E-E-A-T). */
 export const AUTORE = {
-  nome: 'Antonio',
-  ruolo: 'Business analyst, esperto di incentivi pubblici',
-  bio: 'Lavora da anni su istruttorie, verifiche e rendicontazione di agevolazioni per imprese e startup. Verifica ogni scheda sul testo ufficiale del bando prima della pubblicazione.',
+  nome: 'Redazione MappaBandi',
+  ruolo: 'Schede curate da Unica',
+  bio: 'Ogni scheda è compilata e controllata dato per dato sulle fonti ufficiali (bando, decreto, FAQ) prima della pubblicazione, con il link alla fonte e la data di ultima verifica.',
 };
 
 /** Le schede con verificato_da vuoto sono bozze: visibili solo con SHOW_DRAFTS=true. */

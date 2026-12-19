@@ -29,7 +29,7 @@ export const GLOSSARIO: Voce[] = [
     slug: 'conto-impianti',
     termine: 'Conto impianti',
     definizione:
-      'Si parla di contributo “in conto impianti” (o in conto capitale) quando l’aiuto serve ad acquistare o realizzare beni durevoli, come macchinari, attrezzature o impianti. Si distingue dal contributo “in conto esercizio”, che copre costi di gestione. Il trattamento contabile e fiscale è diverso nei due casi: <span class="dv">Da verificare</span> con il proprio commercialista.',
+      'Si parla di contributo “in conto impianti” (o in conto capitale) quando l’aiuto serve ad acquistare o realizzare beni durevoli, come macchinari, attrezzature o impianti. Si distingue dal contributo “in conto esercizio”, che copre costi di gestione. Il trattamento contabile e fiscale è diverso nei due casi: da valutare con il proprio commercialista.',
   },
   {
     slug: 'credito-d-imposta',
@@ -167,7 +167,7 @@ export const GLOSSARIO: Voce[] = [
     slug: 'startup-innovativa',
     termine: 'Startup innovativa',
     definizione:
-      'È una società di capitali, non quotata, di recente costituzione e con oggetto sociale legato a prodotti o servizi ad alto valore tecnologico, iscritta alla sezione speciale del Registro delle imprese (disciplina nel DL 179/2012). I requisiti puntuali, come soglie di spese in ricerca e sviluppo o composizione del team, sono: <span class="dv">Da verificare</span> sulla fonte normativa aggiornata.',
+      'È una società di capitali, non quotata, di recente costituzione e con oggetto sociale legato a prodotti o servizi ad alto valore tecnologico, iscritta alla sezione speciale del Registro delle imprese (disciplina nel DL 179/2012). I requisiti puntuali, come soglie di spese in ricerca e sviluppo o composizione del team, sono: da controllare sulla norma aggiornata sulla fonte normativa aggiornata.',
   },
   {
     slug: 'voucher',
@@ -179,6 +179,6 @@ export const GLOSSARIO: Voce[] = [
     slug: 'zes-unica',
     termine: 'ZES Unica',
     definizione:
-      'È la Zona Economica Speciale unica per il Mezzogiorno, istituita dal DL 124/2023 e operativa dal 2024, che riunisce le regioni meridionali, Campania compresa. Prevede procedure semplificate e misure dedicate alle imprese che investono nell’area, tra cui un credito d’imposta: condizioni, importi e scadenze vanno verificati sulle fonti ufficiali, <span class="dv">Da verificare</span> per ogni misura.',
+      'È la Zona Economica Speciale unica per il Mezzogiorno, istituita dal DL 124/2023 e operativa dal 2024, che riunisce le regioni meridionali, Campania compresa. Prevede procedure semplificate e misure dedicate alle imprese che investono nell’area, tra cui un credito d’imposta: condizioni, importi e scadenze vanno verificati sulle fonti ufficiali, da controllare sulla norma aggiornata per ogni misura.',
   },
 ];

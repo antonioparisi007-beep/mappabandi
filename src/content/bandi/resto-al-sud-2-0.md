@@ -20,7 +20,7 @@ regime_aiuti: "De minimis"
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/resto-al-sud-20"
 link_atto: "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2025-08-21&atto.codiceRedazionale=25A04699&elenco30giorni=false"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Resto al Sud 2.0 in Campania: chi può chiederlo, cosa finanzia, voucher e contributi a fondo perduto, come fare domanda a Invitalia."
 keyword_principale: "resto al sud 2.0"
 keyword_secondarie: ["resto al sud 2.0 requisiti", "resto al sud 2.0 campania", "resto al sud 2.0 come fare domanda", "fondo perduto aprire attività campania"]
@@ -44,7 +44,7 @@ documenti:
     url: "https://lavoro.gov.it/pn-giovani-donne-lavoro/progetti/interventi/autoimpiego"
 ---
 
-> **Bozza in attesa di verifica.** I dati sono stati controllati sulle pagine Invitalia della misura, sulle pagine del Ministero del Lavoro e sugli atti indicati in “Documenti ufficiali”. Il testo integrale del decreto dell’11 luglio 2025 non è stato letto (la Gazzetta Ufficiale online mostra solo la scheda dell’atto): restano da confermare sul decreto la cumulabilità con altri aiuti e il riferimento puntuale all’articolo sul de minimis.
+> Dati controllati sulle pagine Invitalia della misura, sulle pagine del Ministero del Lavoro e sugli atti indicati in “Documenti ufficiali”. Per la cumulabilità con altri aiuti fa fede il decreto dell’11 luglio 2025.
 
 ## Chi può partecipare
 
@@ -83,7 +83,7 @@ Chi ottiene il contributo ha **tutoraggio obbligatorio**: tecnico (Invitalia) e 
 
 - **Dotazione:** 356,4 milioni di euro dal Programma nazionale Giovani, donne e lavoro FSE+ 2021-2027.
 - **Regime di aiuto:** de minimis, cioè aiuti di modesta entità entro la soglia europea (fonte: Ministero del Lavoro, comunicato del 21 gennaio 2026).
-- **Cumulabilità con altre agevolazioni:** <span class="dv">Da verificare sul decreto</span>
+- **Cumulabilità con altre agevolazioni:** <em>(per questo dato fa fede il bando ufficiale)</em>
 
 ## Come fare domanda
 

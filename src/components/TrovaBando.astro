@@ -6,7 +6,7 @@
  */
 import LeadBreve from './LeadBreve.astro';
 import { FORME, STATI, label } from '../data/taxonomy';
-import { getBandi, isAttivo, statoEffettivo, testoScadenza } from '../lib/bandi';
+import { getBandi, isAttivo, statoEffettivo, testoScadenza, valore } from '../lib/bandi';
 
 interface Props {
   /** h2 in home, h1 nella pagina dedicata */
@@ -31,7 +31,7 @@ const bandi = (await getBandi()).filter(isAttivo).map((b) => ({
   statoLabel: STATI[statoEffettivo(b)].label,
   tone: STATI[statoEffettivo(b)].tone,
   scadenza: testoScadenza(b),
-  importo: b.data.importo_max_eur,
+  importo: valore(b, b.data.importo_max_eur),
 }));
 
 const domande = [

@@ -1,7 +1,7 @@
 ---
 import StatusBadge from './StatusBadge.astro';
 import { FORME, BENEFICIARI, label } from '../data/taxonomy';
-import { type Bando, perCittadini, statoEffettivo, giorniAllaScadenza, testoScadenza, href, isBozza, DA_VERIFICARE } from '../lib/bandi';
+import { type Bando, valore, perCittadini, statoEffettivo, giorniAllaScadenza, testoScadenza, href, isBozza, DA_VERIFICARE } from '../lib/bandi';
 
 interface Props {
   bando: Bando;
@@ -13,7 +13,7 @@ const stato = statoEffettivo(bando);
 const giorni = giorniAllaScadenza(bando);
 const attivo = stato === 'aperto' || stato === 'in-scadenza';
 const H = headingLevel;
-const importo = d.importo_max_eur;
+const importo = valore(bando, d.importo_max_eur);
 
 // Attributi per i filtri lato client del catalogo
 const dataAttrs = {
@@ -43,7 +43,7 @@ const dataAttrs = {
   <dl class="facts">
     <div>
       <dt>Importo massimo</dt>
-      <dd class:list={[{ dv: importo === DA_VERIFICARE }]}>{importo}</dd>
+      <dd class:list={[{ dv: importo.includes(DA_VERIFICARE) }]}>{importo}</dd>
     </div>
     <div>
       <dt>{stato === 'in-arrivo' ? 'Apertura' : 'Scadenza'}</dt>

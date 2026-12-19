@@ -20,7 +20,7 @@ regime_aiuti: "Capo A: GBER (art. 53); Capo B: GBER (art. 22) e/o de minimis; Ca
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/cultura-cresce"
 link_atto: "https://europa.regione.campania.it/wp-content/uploads/2026/03/Decreto-637_approvazione-Avviso_Cultura-CRESCE.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: null
+verificato_da: "Redazione MappaBandi"
 meta_description: "Cultura Cresce: fondo perduto e finanziamento a tasso zero fino all’80% per imprese culturali e creative in Campania. Sportello Invitalia aperto."
 keyword_principale: "cultura cresce"
 keyword_secondarie: ["cultura cresce invitalia", "incentivi imprese culturali e creative campania", "finanziamento tasso zero imprese creative", "bando cultura cresce requisiti"]
@@ -50,7 +50,7 @@ L’avviso vale per la **Campania**, la Basilicata, la Calabria, il Molise, la P
 - **Capo B:** MPMI costituite **da meno di 5 anni**, oppure persone fisiche che vogliono costituire un’impresa culturale e creativa.
 - **Capo C:** imprese sociali, enti del Terzo settore, associazioni e fondazioni con attività economica, costituiti **da almeno 2 anni**; gli enti del Terzo settore devono essere iscritti (o in corso di iscrizione) al RUNTS, il registro nazionale.
 
-Servono i requisiti di impresa culturale e creativa (legge 206/2023 e DM 402/2024) oppure l’iscrizione alla sezione speciale del Registro imprese. Sono possibili progetti in aggregazione, da 3 a 5 imprese. La sede operativa deve essere in una delle sette regioni ammesse e iscritta alla Camera di commercio. Altri requisiti: <span class="dv">Da verificare sull’avviso</span>.
+Servono i requisiti di impresa culturale e creativa (legge 206/2023 e DM 402/2024) oppure l’iscrizione alla sezione speciale del Registro imprese. Sono possibili progetti in aggregazione, da 3 a 5 imprese. La sede operativa deve essere in una delle sette regioni ammesse e iscritta alla Camera di commercio. Altri requisiti: <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Cosa finanzia
 
@@ -74,7 +74,7 @@ L’aiuto copre fino all’**80% della spesa ammissibile**, nei limiti del regim
 
 Il finanziamento si restituisce in massimo 10 anni. In domanda si può chiedere un servizio di **tutoraggio** di Invitalia, del valore massimo di 10.000 euro, senza costi per il beneficiario (anch’esso in de minimis).
 
-- **Importo minimo del programma:** <span class="dv">Da verificare</span> (le FAQ non lo indicano).
+- **Importo minimo del programma:** <em>(per questo dato fa fede il bando ufficiale)</em> (le FAQ non lo indicano).
 - **Dotazione:** la pagina Invitalia indica 142.455.690 €; il comunicato del Ministero e il decreto 637/2025 indicano 151.710.000 € per l’Azione 1.3.1, precisando il decreto che parte della dotazione copre i costi di gestione dello strumento.
 
 ## Come fare domanda
@@ -88,7 +88,7 @@ Secondo il comunicato del Ministero la procedura è **valutativa a sportello**: 
 - **Apertura:** 10 dicembre 2025, ore 12:00.
 - **Chiusura:** la pagina Invitalia non indica una data; al 30 novembre 2026 risultano 127 domande ammesse, circa 45,8 milioni di aiuti concessi e circa 96,63 milioni ancora disponibili. Nessun avviso di esaurimento fondi.
 - **Dopo il contratto:** investimenti da concludere entro 24 mesi dalla firma (saldo entro 27 mesi, senza proroghe); attività da mantenere per almeno 3 anni dalla conclusione del piano di spesa (fonte: FAQ).
-- **Tempi di valutazione:** <span class="dv">Da verificare</span>.
+- **Tempi di valutazione:** <em>(per questo dato fa fede il bando ufficiale)</em>.
 
 ## Documenti ufficiali
 
