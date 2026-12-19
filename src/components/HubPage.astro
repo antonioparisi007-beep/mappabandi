@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BandoCard from './BandoCard.astro';
+import CtaConsulenza from './CtaConsulenza.astro';
+import type { Crumb } from './Breadcrumb.astro';
+import { type Bando, isAttivo, hubNoindex } from '../lib/bandi';
+import { fitTitle, fitDescription } from '../lib/seo';
+
+interface Props {
+  h1: string;
+  eyebrow: string;
+  intro: string;
+  titleVarianti: string[];
+  description: string;
+  breadcrumb: Crumb[];
+  bandi: Bando[];
+  /** Link agli hub fratelli, per il linking interno. */
+  correlati: { href: string; label: string }[];
+  correlatiTitolo: string;
+  /** Link al catalogo già filtrato. */
+  catalogoHref: string;
+}
+const { h1, eyebrow, intro, titleVarianti, description, breadcrumb, bandi, correlati, correlatiTitolo, catalogoHref } = Astro.props;
+const attivi = bandi.filter(isAttivo);
+const chiusi = bandi.filter((b) => !isAttivo(b));
+const noindex = hubNoindex(bandi);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: h1,
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: attivi.length,
+    itemListElement: attivi.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(`/bandi/${b.id}/`, Astro.site).href,
+      name: b.data.titolo,
+    })),
+  },
+};
+---
+
+<BaseLayout title={fitTitle(titleVarianti)} description={fitDescription(description)} breadcrumb={breadcrumb} noindex={noindex} jsonLd={jsonLd}>
+  <section class="container head">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{h1}</h1>
+    <p class="lead">{intro}</p>
+    <p class="muted">
+      {attivi.length === 1 ? '1 bando attivo' : `${attivi.length} bandi attivi`}{chiusi.length > 0 && ` · ${chiusi.length} chiusi o esauriti`}
+      · <a href={catalogoHref}>Apri nel catalogo con i filtri</a>
+    </p>
+    <slot name="dopo-intro" />
+  </section>
+
+  <section class="container lista" aria-labelledby="attivi">
+    <h2 id="attivi">Bandi aperti e in arrivo</h2>
+    {
+      attivi.length > 0 ? (
+        <div class="grid grid--3">
+          {attivi.map((b) => (
+            <BandoCard bando={b} />
+          ))}
+        </div>
+      ) : (
+        <div class="empty">
+          <p>Al momento non ci sono bandi attivi in questa categoria. Attiva gli alert: ti scriviamo quando ne esce uno.</p>
+          <a class="btn btn--primary" href="/alert/">Attiva gli alert</a>
+        </div>
+      )
+    }
+  </section>
+
+  {
+    chiusi.length > 0 && (
+      <section class="container lista" aria-labelledby="chiusi">
+        <h2 id="chiusi">Bandi chiusi o con risorse esaurite</h2>
+        <p class="muted">Restano consultabili per requisiti, esiti e possibili nuove edizioni.</p>
+        <div class="grid grid--3">
+          {chiusi.map((b) => (
+            <BandoCard bando={b} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <slot />
+
+  <section class="container lista" aria-labelledby="correlati">
+    <h2 id="correlati">{correlatiTitolo}</h2>
+    <ul class="chips">
+      {correlati.map((c) => <li><a class="tag" href={c.href}>{c.label}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="container" style="padding-block: 16px 64px">
+    <CtaConsulenza />
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-top: 20px;
+    padding-bottom: 8px;
+  }
+  .lista {
+    padding-block: 24px;
+  }
+  .lista h2 {
+    font-size: 1.25rem;
+  }
+  .empty {
+    padding: 28px;
+    border: 1px dashed var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-bg-soft);
+  }
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+</style>

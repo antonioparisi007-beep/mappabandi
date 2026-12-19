@@ -1,0 +1,10 @@
+---
+import { STATI, type Stato } from '../data/taxonomy';
+interface Props {
+  stato: Stato;
+}
+const { stato } = Astro.props;
+const s = STATI[stato];
+---
+
+<span class={`badge badge--${s.tone}`} data-stato={stato}>{s.label}</span>

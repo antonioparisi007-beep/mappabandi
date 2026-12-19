@@ -1,0 +1,49 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+const fonti = [
+  ['incentivi.gov.it', 'Catalogo nazionale degli incentivi (MIMIT, supporto Invitalia)', 'https://www.incentivi.gov.it/'],
+  ['invitalia.it', 'Resto al Sud 2.0, Smart&Start Italia, ON, contratti di sviluppo', 'https://www.invitalia.it/'],
+  ['mimit.gov.it', 'Decreti e aperture degli sportelli ministeriali', 'https://www.mimit.gov.it/'],
+  ['agenziaentrate.gov.it', 'Crediti d’imposta, tra cui il credito ZES Unica', 'https://www.agenziaentrate.gov.it/'],
+  ['gazzettaufficiale.it', 'Decreti attuativi e testi normativi', 'https://www.gazzettaufficiale.it/'],
+  ['regione.campania.it', 'Avvisi e bandi regionali, delibere di Giunta', 'https://www.regione.campania.it/'],
+  ['burc.regione.campania.it', 'Bollettino ufficiale: bandi e graduatorie', 'https://burc.regione.campania.it/'],
+  ['europa.regione.campania.it', 'Programmazione europea in Campania (PR FESR e FSE+ 2021-2027)', 'https://europa.regione.campania.it/'],
+  ['prfesr2127.regione.campania.it', 'Avvisi del PR Campania FESR 2021-2027', 'https://prfesr2127.regione.campania.it/'],
+  ['sviluppocampania.it', 'Società in house della Regione per le misure alle imprese', 'https://www.sviluppocampania.it/'],
+  ['agricoltura.regione.campania.it', 'Bandi del CSR Campania 2023-2027', 'https://agricoltura.regione.campania.it/'],
+  ['Camere di Commercio', 'Napoli, Salerno, Caserta, Irpinia Sannio: voucher e bandi locali', ''],
+  ['Funding & Tenders Portal', 'Bandi europei diretti della Commissione europea', 'https://ec.europa.eu/info/funding-tenders/opportunities/portal/'],
+];
+---
+
+<TextPage
+  title="Metodo e fonti: come verifichiamo i bandi"
+  description="Da dove prendiamo i dati, come compiliamo e verifichiamo ogni scheda bando e cosa significano gli stati Aperto, In scadenza, In arrivo e Chiuso."
+  h1="Metodo e fonti"
+  lead="Ogni scheda segue lo stesso percorso: fonte ufficiale, bozza, verifica di una persona, pubblicazione."
+>
+  <h2>1. Solo fonti ufficiali</h2>
+  <p>I dati di ogni scheda (importi, percentuali, scadenze, requisiti) vengono solo dal testo del bando e dalle pagine degli enti. Giornali, blog e aggregatori ci servono al massimo per scoprire una novità, mai come fonte di un dato.</p>
+  <table>
+    <thead><tr><th>Fonte</th><th>Cosa contiene</th></tr></thead>
+    <tbody>{fonti.map(([n, d, u]) => <tr><td>{u ? <a href={u} rel="noopener" target="_blank">{n}</a> : n}</td><td>{d}</td></tr>)}</tbody>
+  </table>
+  <h2>2. Bozza, verifica, pubblicazione</h2>
+  <ol>
+    <li><strong>Bozza:</strong> la scheda viene compilata dal testo ufficiale secondo uno schema fisso. Se un dato non c’è, resta scritto “Da verificare”.</li>
+    <li><strong>Verifica:</strong> una persona controlla importi, scadenze e requisiti sull’atto ufficiale. Una scheda non verificata non va mai online.</li>
+    <li><strong>Pubblicazione:</strong> la scheda riporta il link al bando, il link all’atto e la data di ultima verifica.</li>
+  </ol>
+  <h2>3. Cosa significano gli stati</h2>
+  <ul>
+    <li><strong>In arrivo:</strong> apertura annunciata, domande non ancora possibili.</li>
+    <li><strong>Aperto:</strong> si può presentare domanda.</li>
+    <li><strong>In scadenza:</strong> mancano 15 giorni o meno alla chiusura.</li>
+    <li><strong>Chiuso:</strong> termini scaduti. La scheda resta online con esiti e bandi simili.</li>
+    <li><strong>Risorse esaurite:</strong> sportello chiuso prima del termine perché i fondi sono finiti.</li>
+  </ul>
+  <p>Lo stato si aggiorna in automatico ogni giorno in base alle date. Proroghe, riaperture ed esaurimento delle risorse vengono controllati ogni settimana.</p>
+  <h2>4. Errori e correzioni</h2>
+  <p>Se trovi un dato non aggiornato, <a href="/contatti/">scrivici</a> indicando la fonte: verifichiamo e correggiamo, aggiornando la data di ultima verifica.</p>
+</TextPage>

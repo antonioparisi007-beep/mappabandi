@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SETTORI } from '../../data/taxonomy';
+import { getBandi, filtri, isAttivo } from '../../lib/bandi';
+const bandi = await getBandi();
+const voci = SETTORI.map((t) => ({ t, n: bandi.filter(filtri.settore(t.slug)).filter(isAttivo).length }));
+---
+
+<BaseLayout title="Bandi per settore in Campania" description="Bandi e contributi in Campania per settore: commercio, turismo, artigianato, agricoltura, digitale, energia, ricerca e servizi." breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: 'Settore' }]}>
+  <section class="container section" style="padding-top:20px">
+    <p class="eyebrow">Settore</p>
+    <h1>Bandi per settore in Campania</h1>
+    <p class="lead">Bandi e contributi in Campania per settore: commercio, turismo, artigianato, agricoltura, digitale, energia, ricerca e servizi.</p>
+    <div class="grid grid--3" style="margin-top:24px">
+      {
+        voci.map(({ t, n }) => (
+          <a class="card card--link" href={`/settori/${t.slug}/`}>
+            <h2 style="font-size:1.125rem">{t.label}</h2>
+            <p class="muted" style="margin:0">{n === 1 ? '1 bando attivo' : `${n} bandi attivi`}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

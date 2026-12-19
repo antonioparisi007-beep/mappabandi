@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Cerca un bando" description="Cerca tra bandi, guide e glossario di MappaBandi Campania." breadcrumb={[{ label: 'Cerca' }]} noindex>
+  <link slot="head" href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <section class="container" style="padding-block: 20px 72px; max-width: 860px">
+    <h1>Cerca un bando</h1>
+    <p class="muted">Scrivi cosa ti serve, per esempio “fondo perduto bar Napoli” o “macchinari”.</p>
+    <div id="search"></div>
+    <noscript><p>La ricerca richiede JavaScript. Usa il <a href="/bandi/">catalogo con i filtri</a>.</p></noscript>
+  </section>
+</BaseLayout>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!window.PagefindUI) {
+      document.getElementById('search').innerHTML = '<p class="notice">L’indice di ricerca viene creato con <code>npm run build</code>. In sviluppo usa il <a href="/bandi/">catalogo con i filtri</a>.</p>';
+      return;
+    }
+    var ui = new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      showImages: false,
+      translations: { placeholder: 'Cerca un bando', zero_results: 'Nessun risultato per [SEARCH_TERM]' },
+    });
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  });
+</script>
+
+<style>
+  #search { --pagefind-ui-primary: #0f5e59; --pagefind-ui-border-radius: 12px; --pagefind-ui-font: inherit; margin-top: 16px; }
+</style>

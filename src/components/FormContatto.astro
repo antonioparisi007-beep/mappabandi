@@ -1,0 +1,123 @@
+---
+import { FORM_ENDPOINTS } from '../data/site';
+import { BENEFICIARI, PROVINCE } from '../data/taxonomy';
+import { getBandi } from '../lib/bandi';
+interface Props {
+  origine: string;
+}
+const { origine } = Astro.props;
+const bandi = await getBandi();
+---
+
+<form class="form" method="post" action={FORM_ENDPOINTS.contatto} data-form-contatto>
+  <input type="hidden" name="origine" value={origine} />
+  <div class="hp" aria-hidden="true">
+    <label>Non compilare questo campo <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="nome">Nome e cognome *</label>
+      <input id="nome" name="nome" required autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="email" required autocomplete="email" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="telefono">Telefono <span class="muted">(facoltativo)</span></label>
+      <input id="telefono" name="telefono" type="tel" autocomplete="tel" />
+    </div>
+    <div class="field">
+      <label for="provincia">Provincia</label>
+      <select id="provincia" name="provincia">
+        <option value="">Seleziona</option>
+        {PROVINCE.map((p) => <option value={p.slug}>{p.label}</option>)}
+        <option value="altro">Fuori Campania</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="profilo">Chi sei</label>
+      <select id="profilo" name="profilo">
+        <option value="">Seleziona</option>
+        {BENEFICIARI.map((b) => <option value={b.slug}>{b.label}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="bando">Bando di interesse</label>
+      <select id="bando" name="bando" data-bando-select>
+        <option value="">Non lo so ancora</option>
+        {bandi.map((b) => <option value={b.id}>{b.data.titolo}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="messaggio">Il tuo progetto *</label>
+    <textarea id="messaggio" name="messaggio" rows="5" required placeholder="Che attività hai o vuoi avviare, cosa vuoi finanziare, budget indicativo, tempi."></textarea>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" name="privacy" value="si" required />
+    <span>Ho letto l’<a href="/privacy/" target="_blank">informativa privacy</a> e acconsento al trattamento dei dati per ricevere una risposta. *</span>
+  </label>
+  <label class="check">
+    <input type="checkbox" name="marketing" value="si" />
+    <span>Voglio ricevere anche la newsletter con i nuovi bandi (facoltativo).</span>
+  </label>
+
+  <button class="btn btn--primary" type="submit">Invia la richiesta</button>
+  <p class="muted small">Ti rispondiamo entro 2 giorni lavorativi. La prima valutazione non ti impegna in alcun modo.</p>
+  <p class="notice notice--warn" role="alert" hidden data-errore></p>
+</form>
+
+<script>
+  // Preseleziona il bando da ?bando=slug e invia in AJAX con fallback al POST classico.
+  const form = document.querySelector<HTMLFormElement>('[data-form-contatto]');
+  if (form) {
+    const p = new URLSearchParams(location.search).get('bando');
+    const sel = form.querySelector<HTMLSelectElement>('[data-bando-select]');
+    if (p && sel && [...sel.options].some((o) => o.value === p)) sel.value = p;
+    const err = form.querySelector<HTMLElement>('[data-errore]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      btn.textContent = 'Invio in corso…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.errore || 'Invio non riuscito');
+        location.href = '/grazie/';
+      } catch (ex) {
+        err.textContent = `${(ex as Error).message}. Riprova o scrivici via email.`;
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'Invia la richiesta';
+      }
+    });
+  }
+</script>
+
+<style>
+  .form {
+    position: relative;
+  }
+  .row {
+    display: grid;
+    gap: 0 16px;
+  }
+  @media (min-width: 640px) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .small {
+    font-size: 0.875rem;
+    margin-top: 12px;
+  }
+</style>

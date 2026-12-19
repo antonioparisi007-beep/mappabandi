@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BandoCard from '../components/BandoCard.astro';
+import CtaConsulenza from '../components/CtaConsulenza.astro';
+import { SITE, CONSULENZA } from '../data/site';
+import { FORME, BENEFICIARI, PROVINCE } from '../data/taxonomy';
+import { getBandi, isAttivo, statoEffettivo, filtri, data } from '../lib/bandi';
+
+const bandi = await getBandi();
+const attivi = bandi.filter(isAttivo);
+const inEvidenza = attivi.slice(0, 6);
+const inScadenza = bandi.filter((b) => statoEffettivo(b) === 'in-scadenza').length;
+const ultimaVerifica = bandi.reduce<Date | null>((max, b) => (!max || b.data.ultima_verifica > max ? b.data.ultima_verifica : max), null);
+const contaForma = (slug: string) => bandi.filter(filtri.forma(slug)).filter(isAttivo).length;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: 'it-IT',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${new URL('/cerca/', Astro.site).href}?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: CONSULENZA.brand,
+    description: 'Consulenza su bandi, finanza agevolata e incentivi per imprese in Campania.',
+    areaServed: 'Campania',
+    url: new URL('/consulenza/', Astro.site).href,
+  },
+];
+const esempi = ['fondo perduto bar Napoli', 'startup innovativa', 'macchinari PMI', 'under 35'];
+---
+
+<BaseLayout
+  title="Bandi Campania: fondo perduto e agevolazioni"
+  description="Tutti i bandi aperti in Campania per imprese, startup e professionisti: fondo perduto, finanziamenti agevolati e crediti d’imposta, verificati sulle fonti."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Bandi e agevolazioni in Campania</p>
+      <h1>Trova il bando giusto per la tua impresa, senza perderti tra decine di siti</h1>
+      <p class="lead">
+        Raccogliamo in un solo posto i bandi regionali, nazionali, europei e camerali validi in Campania. Ogni scheda è scritta in modo
+        semplice e controllata sul testo ufficiale.
+      </p>
+
+      <form class="hero-search" action="/cerca/" method="get" role="search">
+        <label for="q" class="sr-only">Cerca un bando</label>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+          ><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5" stroke-linecap="round"></path></svg
+        >
+        <input id="q" name="q" type="search" placeholder="Es. fondo perduto bar Napoli" autocomplete="off" />
+        <button class="btn btn--primary" type="submit">Cerca</button>
+      </form>
+      <p class="examples">
+        Prova: {esempi.map((e, i) => <>{i > 0 && ' · '}<a href={`/cerca/?q=${encodeURIComponent(e)}`}>{e}</a></>)}
+      </p>
+
+      <ul class="quick" aria-label="Filtri rapidi">
+        {FORME.slice(0, 4).map((f) => <li><a href={`/${f.slug}/`}>{f.label}</a></li>)}
+        <li><a href="/beneficiari/startup/">Startup</a></li>
+        <li><a href="/beneficiari/giovani/">Giovani</a></li>
+        <li><a href="/scadenze/">In scadenza</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Perché fidarsi">
+    <div class="container trust-grid">
+      <div><strong>{bandi.length}</strong><span>misure monitorate</span></div>
+      <div><strong>{attivi.length}</strong><span>aperte o in arrivo</span></div>
+      <div><strong>{inScadenza}</strong><span>in scadenza nei prossimi 15 giorni</span></div>
+      <div><strong>{ultimaVerifica ? data(ultimaVerifica, true) : '—'}</strong><span>ultimo aggiornamento</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">In evidenza</p>
+          <h2>Bandi aperti e in arrivo</h2>
+        </div>
+        <a href="/bandi/" class="btn btn--secondary">Tutti i bandi</a>
+      </div>
+      <div class="grid grid--3">{inEvidenza.map((b) => <BandoCard bando={b} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <p class="eyebrow">Come funziona</p>
+      <h2>Tre passi, dal bando alla domanda</h2>
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <h3>Trova il bando</h3>
+          <p>Cerca per parola o filtra per forma di aiuto, beneficiario, settore e provincia.</p>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <h3>Verifica se ti spetta</h3>
+          <p>Leggi la scheda in linguaggio semplice oppure rispondi a poche domande nella verifica guidata.</p>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <h3>Chiedi assistenza</h3>
+          <p>Se vuoi partecipare, un consulente di {CONSULENZA.brand} controlla i requisiti e ti accompagna nella domanda.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Esplora</p>
+      <h2>Per forma di aiuto</h2>
+      <div class="grid grid--4 hubs">
+        {
+          FORME.map((f) => (
+            <a class="card card--link" href={`/${f.slug}/`}>
+              <h3>{f.plural}</h3>
+              <p>{f.intro.split('. ')[0].replace(/\.+$/, '')}.</p>
+              <span class="muted">{contaForma(f.slug)} attivi</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="two">
+        <div>
+          <h2>Per chi sei</h2>
+          <ul class="chips">{BENEFICIARI.map((b) => <li><a class="tag" href={`/beneficiari/${b.slug}/`}>{b.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>Per provincia</h2>
+          <ul class="chips">{PROVINCE.map((p) => <li><a class="tag" href={`/province/${p.slug}/`}>Bandi {p.label}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container fonti">
+      <div>
+        <p class="eyebrow">Metodo</p>
+        <h2>Solo fonti ufficiali, sempre linkate</h2>
+        <p>
+          Ogni dato viene dal testo del bando o dalla pagina dell’ente: Regione Campania e BURC, Sviluppo Campania, Invitalia, MIMIT,
+          incentivi.gov.it, Agenzia delle Entrate, Gazzetta Ufficiale, Camere di Commercio, Commissione europea. Nessuna scheda va online
+          senza il controllo di una persona.
+        </p>
+        <a href="/metodo-e-fonti/">Leggi come lavoriamo</a>
+      </div>
+      <div class="alert-box">
+        <h3>Ricevi i nuovi bandi per email</h3>
+        <p>Un messaggio a settimana con i bandi aperti per il tuo settore e la tua provincia. Ti cancelli quando vuoi.</p>
+        <a class="btn btn--primary" href="/alert/">Attiva gli alert gratuiti</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 56px 72px">
+    <CtaConsulenza />
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgb(19 122 115 / 0.16), transparent 60%),
+      radial-gradient(700px 300px at -10% 110%, rgb(180 65 15 / 0.08), transparent 60%),
+      var(--c-primary-50);
+    border-bottom: 1px solid var(--c-primary-100);
+  }
+  .hero-inner {
+    padding-block: clamp(40px, 8vw, 88px);
+    max-width: 880px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+  }
+  .hero-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid #9fb2b0;
+    border-radius: 999px;
+    padding: 6px 6px 6px 18px;
+    margin-top: 28px;
+    box-shadow: var(--shadow);
+    color: var(--c-ink-3);
+  }
+  .hero-search:focus-within {
+    border-color: var(--c-primary-700);
+    outline: 3px solid rgb(15 94 89 / 0.2);
+  }
+  .hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 1.0625rem;
+    background: transparent;
+    color: var(--c-ink);
+    min-height: 44px;
+  }
+  .examples {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    color: var(--c-ink-3);
+  }
+  .quick {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 20px 0 0;
+  }
+  .quick a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    color: var(--c-ink);
+    font-weight: 550;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .quick a:hover {
+    border-color: var(--c-primary-700);
+    color: var(--c-primary-700);
+  }
+  .trust {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding-block: 24px;
+  }
+  @media (min-width: 760px) {
+    .trust-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .trust-grid div {
+    display: grid;
+  }
+  .trust-grid strong {
+    font-size: 1.6rem;
+    font-weight: 750;
+    color: var(--c-primary-700);
+    letter-spacing: -0.02em;
+  }
+  .trust-grid span {
+    font-size: 0.875rem;
+    color: var(--c-ink-3);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .sec-head h2 {
+    margin: 0;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 860px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .steps li {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--c-primary-700);
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hubs {
+    margin: 16px 0 48px;
+  }
+  .hubs p {
+    color: var(--c-ink-2);
+    font-size: 0.9375rem;
+    margin-bottom: 8px;
+  }
+  .two {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 860px) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+  .fonti {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 860px) {
+    .fonti {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+    }
+  }
+  .alert-box {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+</style>

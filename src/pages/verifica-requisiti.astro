@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BENEFICIARI, PROVINCE, OBIETTIVI, FORME, label } from '../data/taxonomy';
+import { getBandi, isAttivo, statoEffettivo, testoScadenza } from '../lib/bandi';
+import { STATI } from '../data/taxonomy';
+
+// Dati minimi per il quiz lato client (solo bandi attivi).
+const bandi = (await getBandi()).filter(isAttivo).map((b) => ({
+  id: b.id,
+  titolo: b.data.titolo,
+  ente: b.data.ente,
+  sintesi: b.data.sintesi ?? '',
+  beneficiari: b.data.beneficiari,
+  obiettivi: b.data.obiettivi,
+  territori: b.data.territori,
+  forme: b.data.forma_aiuto.map((f) => label(FORME, f)),
+  stato: STATI[statoEffettivo(b)].label,
+  scadenza: testoScadenza(b),
+}));
+const profili = BENEFICIARI.filter((b) => b.slug !== 'giovani' && b.slug !== 'donne');
+---
+
+<BaseLayout
+  title="Verifica requisiti bandi: quiz guidato gratuito"
+  description="Rispondi a 5 domande e scopri quali bandi aperti in Campania possono fare al caso tuo. Gratis, senza registrazione."
+  breadcrumb={[{ label: 'Verifica requisiti' }]}
+>
+  <section class="container wrap">
+    <p class="eyebrow">Verifica guidata</p>
+    <h1>Quali bandi fanno per te?</h1>
+    <p class="lead">Cinque domande, meno di un minuto. Il risultato è un primo orientamento: i requisiti vanno sempre controllati sul testo ufficiale.</p>
+
+    <form class="quiz card" data-quiz>
+      <fieldset>
+        <legend>1. Chi sei?</legend>
+        <div class="opts">
+          {profili.map((b, i) => <label class="opt"><input type="radio" name="profilo" value={b.slug} required={i === 0} /> {b.label}</label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Dove si trova (o si troverà) l’attività?</legend>
+        <div class="opts">
+          {PROVINCE.map((p, i) => <label class="opt"><input type="radio" name="provincia" value={p.slug} required={i === 0} /> {p.label}</label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Cosa vuoi finanziare?</legend>
+        <div class="opts">
+          {OBIETTIVI.map((o) => <label class="opt"><input type="checkbox" name="obiettivi" value={o.slug} /> {o.label}</label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. Hai meno di 35 anni (tu o la maggioranza dei soci)?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="giovani" value="si" /> Sì</label>
+          <label class="opt"><input type="radio" name="giovani" value="no" /> No</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>5. L’impresa è (o sarà) a prevalenza femminile?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="donne" value="si" /> Sì</label>
+          <label class="opt"><input type="radio" name="donne" value="no" /> No</label>
+        </div>
+      </fieldset>
+      <button class="btn btn--primary" type="submit">Mostra i bandi adatti</button>
+    </form>
+
+    <div class="risultati" aria-live="polite" data-risultati hidden>
+      <h2 data-titolo-risultati></h2>
+      <ul class="lista" data-lista></ul>
+      <div class="card next">
+        <h3>Vuoi una verifica sul tuo caso?</h3>
+        <p>Un consulente controlla i requisiti sul testo ufficiale e ti dice cosa serve per partecipare.</p>
+        <a class="btn btn--primary" href="/consulenza/" data-cta>Parla con un consulente</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ bandi }} is:inline>
+  (function () {
+    var form = document.querySelector('[data-quiz]');
+    var out = document.querySelector('[data-risultati]');
+    var lista = document.querySelector('[data-lista]');
+    var titolo = document.querySelector('[data-titolo-risultati]');
+    var cta = document.querySelector('[data-cta]');
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var profilo = fd.get('profilo');
+      var prov = fd.get('provincia');
+      var ob = fd.getAll('obiettivi');
+      var giovani = fd.get('giovani') === 'si';
+      var donne = fd.get('donne') === 'si';
+      var punteggi = bandi
+        .map(function (b) {
+          var okTerr = b.territori.indexOf('campania') > -1 || b.territori.indexOf(prov) > -1;
+          if (!okTerr) return null;
+          var okProf =
+            b.beneficiari.indexOf(profilo) > -1 ||
+            (profilo === 'aspiranti-imprenditori' && b.beneficiari.indexOf('startup') > -1) ||
+            (profilo === 'startup' && b.beneficiari.indexOf('pmi') > -1);
+          if (!okProf) return null;
+          // Requisiti di età: se il bando è solo per giovani e la risposta è no, lo escludiamo
+          var soloGiovani = b.beneficiari.indexOf('giovani') > -1 && b.beneficiari.indexOf('pmi') === -1 && b.beneficiari.indexOf('startup') === -1;
+          if (soloGiovani && fd.get('giovani') === 'no') return null;
+          var p = 1;
+          ob.forEach(function (o) {
+            if (b.obiettivi.indexOf(o) > -1) p += 2;
+          });
+          if (giovani && b.beneficiari.indexOf('giovani') > -1) p += 1;
+          if (donne && b.beneficiari.indexOf('donne') > -1) p += 1;
+          return { b: b, p: p };
+        })
+        .filter(Boolean)
+        .sort(function (a, b) {
+          return b.p - a.p;
+        });
+      titolo.textContent = punteggi.length
+        ? punteggi.length + (punteggi.length === 1 ? ' bando potrebbe fare al caso tuo' : ' bandi potrebbero fare al caso tuo')
+        : 'Nessun bando aperto corrisponde alle tue risposte';
+      lista.innerHTML = punteggi
+        .map(function (x) {
+          var b = x.b;
+          return (
+            '<li class="card"><p class="muted">' + esc(b.stato) + ' · ' + esc(b.ente) + ' · ' + esc(b.forme.join(', ')) +
+            '</p><h3><a href="/bandi/' + esc(b.id) + '/">' + esc(b.titolo) + '</a></h3><p>' + esc(b.sintesi) +
+            '</p><p class="muted">Scadenza: ' + esc(b.scadenza) + '</p></li>'
+          );
+        })
+        .join('');
+      if (!punteggi.length) lista.innerHTML = '<li class="card"><p>Attiva gli <a href="/alert/">alert</a>: ti avvisiamo quando esce un bando adatto, oppure chiedi a un consulente di valutare il tuo caso.</p></li>';
+      cta.href = '/consulenza/' + (punteggi[0] ? '?bando=' + encodeURIComponent(punteggi[0].b.id) : '');
+      out.hidden = false;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    // Arrivo da una scheda: ?bando=slug
+    var pre = new URLSearchParams(location.search).get('bando');
+    if (pre) {
+      var b = bandi.find(function (x) { return x.id === pre; });
+      if (b) {
+        var n = document.createElement('p');
+        n.className = 'notice';
+        n.innerHTML = 'Stai verificando i requisiti per <strong>' + esc(b.titolo) + '</strong>. Rispondi alle domande: se il bando non compare tra i risultati, probabilmente non rientri tra i beneficiari.';
+        form.parentNode.insertBefore(n, form);
+      }
+    }
+  })();
+</script>
+
+<style>
+  .wrap {
+    padding-block: 20px 72px;
+    max-width: 860px;
+  }
+  .quiz {
+    margin-top: 24px;
+    padding: clamp(20px, 4vw, 32px);
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 24px;
+  }
+  legend {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    margin-bottom: 10px;
+  }
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    min-height: 44px;
+    border: 1.5px solid #b9c8c6;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 550;
+    font-size: 0.9375rem;
+  }
+  .opt:has(input:checked) {
+    border-color: var(--c-primary-700);
+    background: var(--c-primary-50);
+  }
+  .opt input {
+    accent-color: var(--c-primary-700);
+    width: 18px;
+    height: 18px;
+  }
+  .risultati {
+    margin-top: 40px;
+    scroll-margin-top: 90px;
+  }
+  .lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .lista :global(h3) {
+    margin: 4px 0;
+  }
+  .lista :global(p) {
+    margin: 0 0 4px;
+  }
+  .next {
+    margin-top: 24px;
+    background: var(--c-primary-50);
+    border-color: var(--c-primary-100);
+  }
+  .wrap :global(.notice) {
+    margin-top: 16px;
+  }
+</style>

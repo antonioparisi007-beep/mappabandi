@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GLOSSARIO } from '../data/glossario';
+const lettere = [...new Set(GLOSSARIO.map((v) => v.termine[0].toUpperCase()))];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Glossario della finanza agevolata',
+  hasDefinedTerm: GLOSSARIO.map((v) => ({
+    '@type': 'DefinedTerm',
+    name: v.termine,
+    description: v.definizione.replace(/<[^>]+>/g, ''),
+    url: new URL(`/glossario/#${v.slug}`, Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout
+  title="Glossario finanza agevolata: de minimis, GBER, SAL"
+  description="I termini dei bandi spiegati semplici: de minimis, GBER, SAL, click day, intensità di aiuto, conto impianti, rendicontazione e molti altri."
+  breadcrumb={[{ label: 'Glossario' }]}
+  jsonLd={jsonLd}
+  indicizza
+>
+  <section class="container" style="padding-block: 20px 72px">
+    <p class="eyebrow">Capire</p>
+    <h1>Glossario della finanza agevolata</h1>
+    <p class="lead">Le parole che trovi in ogni bando, spiegate in una o due frasi.</p>
+    <nav class="lettere" aria-label="Indice alfabetico">{lettere.map((l) => <a href={`#lettera-${l}`}>{l}</a>)}</nav>
+    <dl class="voci prose">
+      {
+        GLOSSARIO.map((v, i) => (
+          <>
+            {(i === 0 || GLOSSARIO[i - 1].termine[0].toUpperCase() !== v.termine[0].toUpperCase()) && (
+              <h2 id={`lettera-${v.termine[0].toUpperCase()}`} class="lettera">{v.termine[0].toUpperCase()}</h2>
+            )}
+            <dt id={v.slug}>{v.termine}</dt>
+            <dd>
+              <span set:html={v.definizione} />
+              {v.fonte && (
+                <span class="fonte">
+                  {' '}Fonte: <a href={v.fonte.url} rel="noopener" target="_blank">{v.fonte.titolo}</a>
+                </span>
+              )}
+            </dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+</BaseLayout>
+
+<style>
+  .lettere { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0; }
+  .lettere a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--c-line); border-radius: 8px; text-decoration: none; font-weight: 650; }
+  .lettere a:hover { border-color: var(--c-primary-700); }
+  .lettera { color: var(--c-primary-700); border-bottom: 1px solid var(--c-line); padding-bottom: 4px; }
+  dt { font-weight: 700; font-size: 1.0625rem; margin-top: 18px; scroll-margin-top: 90px; }
+  dd { margin: 4px 0 0; color: var(--c-ink-2); }
+  .fonte { font-size: .875rem; color: var(--c-ink-3); }
+</style>

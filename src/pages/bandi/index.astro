@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BandoCard from '../../components/BandoCard.astro';
+import CtaConsulenza from '../../components/CtaConsulenza.astro';
+import { FORME, BENEFICIARI, SETTORI, PROVINCE, STATI } from '../../data/taxonomy';
+import { getBandi, isAttivo } from '../../lib/bandi';
+
+const bandi = await getBandi();
+const attivi = bandi.filter(isAttivo).length;
+
+const gruppi = [
+  { key: 'stato', label: 'Stato', options: Object.entries(STATI).map(([slug, s]) => ({ slug, label: s.label })) },
+  { key: 'forma', label: 'Forma di aiuto', options: FORME.map((f) => ({ slug: f.slug, label: f.label })) },
+  { key: 'beneficiari', label: 'Per chi', options: BENEFICIARI.map((b) => ({ slug: b.slug, label: b.label })) },
+  { key: 'settori', label: 'Settore', options: SETTORI.map((s) => ({ slug: s.slug, label: s.label })) },
+  { key: 'territori', label: 'Provincia', options: PROVINCE.map((p) => ({ slug: p.slug, label: p.label })) },
+];
+---
+
+<BaseLayout
+  title="Bandi Campania aperti: catalogo con filtri"
+  description="Catalogo dei bandi validi in Campania per imprese, startup e professionisti. Filtra per stato, forma di aiuto, beneficiari, settore e provincia."
+  breadcrumb={[{ label: 'Bandi' }]}
+>
+  <section class="container intro">
+    <p class="eyebrow">Catalogo</p>
+    <h1>Bandi e agevolazioni in Campania</h1>
+    <p class="lead">
+      {bandi.length} misure monitorate, di cui {attivi} aperte o in arrivo. Regionali, nazionali, europee e camerali, ciascuna con link alla
+      fonte ufficiale e data di ultima verifica.
+    </p>
+  </section>
+
+  <section class="container catalogo" data-catalogo>
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Cerca nel catalogo</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+          ><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5" stroke-linecap="round"></path></svg
+        >
+        <input type="search" name="q" placeholder="Es. startup, macchinari, Invitalia…" autocomplete="off" data-q />
+      </label>
+      <button type="button" class="btn btn--secondary filters-toggle" aria-expanded="false" aria-controls="filtri" data-toggle>
+        Filtri <span data-count-active></span>
+      </button>
+    </div>
+
+    <div class="cols">
+      <form id="filtri" class="filters" aria-label="Filtri" data-filters>
+        {
+          gruppi.map((g) => (
+            <fieldset>
+              <legend>{g.label}</legend>
+              <div class="chips">
+                {g.options.map((o) => (
+                  <button type="button" class="chip" aria-pressed="false" data-group={g.key} data-value={o.slug}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+        <button type="button" class="btn btn--ghost" data-reset>Azzera filtri</button>
+      </form>
+
+      <div>
+        <p class="risultati" aria-live="polite"><span data-n>{bandi.length}</span> bandi trovati</p>
+        <div class="grid grid--2" data-list>
+          {bandi.map((b) => <BandoCard bando={b} headingLevel="h2" />)}
+        </div>
+        <div class="empty" hidden data-empty>
+          <h2>Nessun bando con questi filtri</h2>
+          <p>Prova ad allargare la ricerca, oppure lasciaci i tuoi dati: ti avvisiamo quando esce un bando adatto.</p>
+          <a class="btn btn--primary" href="/alert/">Attiva gli alert</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 24px 64px">
+    <CtaConsulenza titolo="Tanti bandi, poco tempo?" testo="Ti diciamo quali misure aperte si adattano davvero al tuo progetto e cosa serve per partecipare." />
+  </section>
+</BaseLayout>
+
+<script>
+  // Filtri lato client: nessuna libreria, URL condivisibili (?forma=fondo-perduto&territori=napoli)
+  const root = document.querySelector<HTMLElement>('[data-catalogo]');
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLElement>('.bcard')];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+    const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+    const n = root.querySelector('[data-n]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const countActive = root.querySelector('[data-count-active]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const panel = root.querySelector<HTMLElement>('[data-filters]')!;
+
+    const attr: Record<string, string> = {
+      stato: 'data-stato',
+      forma: 'data-forma',
+      beneficiari: 'data-beneficiari',
+      settori: 'data-settori',
+      territori: 'data-territori',
+    };
+
+    function selected() {
+      const sel: Record<string, string[]> = {};
+      chips.forEach((c) => {
+        if (c.getAttribute('aria-pressed') === 'true') (sel[c.dataset.group!] ??= []).push(c.dataset.value!);
+      });
+      return sel;
+    }
+
+    function apply(push = true) {
+      const sel = selected();
+      const text = q.value.trim().toLowerCase();
+      let visibili = 0;
+      cards.forEach((card) => {
+        const ok =
+          Object.entries(sel).every(([g, values]) => {
+            const have = (card.getAttribute(attr[g]) ?? '').split(' ');
+            // Un bando "campania" vale per ogni provincia
+            if (g === 'territori' && have.includes('campania')) return true;
+            return values.some((v) => have.includes(v));
+          }) && (!text || text.split(/\s+/).every((w) => (card.dataset.testo ?? '').includes(w)));
+        card.hidden = !ok;
+        if (ok) visibili++;
+      });
+      n.textContent = String(visibili);
+      empty.hidden = visibili > 0;
+      const tot = Object.values(sel).flat().length;
+      countActive.textContent = tot ? `(${tot})` : '';
+      if (push) {
+        const params = new URLSearchParams();
+        Object.entries(sel).forEach(([g, v]) => params.set(g, v.join(',')));
+        if (text) params.set('q', text);
+        history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
+      }
+    }
+
+    // Stato iniziale dall'URL
+    const params = new URLSearchParams(location.search);
+    chips.forEach((c) => {
+      const v = params.get(c.dataset.group!)?.split(',') ?? [];
+      if (v.includes(c.dataset.value!)) c.setAttribute('aria-pressed', 'true');
+    });
+    q.value = params.get('q') ?? '';
+
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+        apply();
+      }),
+    );
+    q.addEventListener('input', () => apply());
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+      q.value = '';
+      apply();
+    });
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('open', open);
+    });
+    apply(false);
+  }
+</script>
+
+<style>
+  .intro {
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid #9fb2b0;
+    border-radius: 999px;
+    padding: 0 16px;
+    min-height: 50px;
+    background: #fff;
+    color: var(--c-ink-3);
+  }
+  .search:focus-within {
+    border-color: var(--c-primary-700);
+    outline: 3px solid rgb(15 94 89 / 0.2);
+  }
+  .search input {
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 1rem;
+    width: 100%;
+    background: transparent;
+    color: var(--c-ink);
+  }
+  .cols {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+  .filters {
+    display: none;
+    background: var(--c-bg-soft);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .filters.open {
+    display: block;
+  }
+  @media (min-width: 1000px) {
+    .cols {
+      grid-template-columns: 280px minmax(0, 1fr);
+      align-items: start;
+    }
+    .filters {
+      display: block;
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 100px);
+      overflow: auto;
+    }
+    .filters-toggle {
+      display: none;
+    }
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 18px;
+  }
+  legend {
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 550;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #b9c8c6;
+    background: #fff;
+    color: var(--c-ink-2);
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--c-primary-700);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--c-primary-700);
+    border-color: var(--c-primary-700);
+    color: #fff;
+  }
+  .risultati {
+    font-size: 0.9375rem;
+    color: var(--c-ink-3);
+    margin-bottom: 12px;
+  }
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px dashed var(--c-line);
+    border-radius: var(--radius);
+  }
+  :global(.bcard[hidden]) {
+    display: none;
+  }
+</style>

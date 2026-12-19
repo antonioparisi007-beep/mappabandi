@@ -1,0 +1,19 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { SITE, CONSULENZA, AUTORE } from '../data/site';
+---
+
+<TextPage
+  title="Chi siamo"
+  description="MappaBandi Campania è un portale indipendente curato da Unica, società di consulenza su finanza agevolata e trasformazione digitale."
+  h1="Chi siamo"
+  lead={`${SITE.name} nasce per rendere semplice una cosa che oggi è complicata: capire quali bandi sono aperti in Campania e se fanno al caso tuo.`}
+>
+  <h2>Perché esiste questo portale</h2>
+  <p>Le informazioni sui bandi sono sparse su decine di siti istituzionali, scritte in linguaggio tecnico e difficili da confrontare. Qui le raccogliamo in un solo catalogo, aggiornato e filtrabile, con schede in italiano semplice e il link alla fonte ufficiale.</p>
+  <h2>Chi c’è dietro</h2>
+  <p>Il portale è curato da <strong>{CONSULENZA.brand}</strong>, società di consulenza su finanza agevolata e trasformazione digitale per le imprese. Il sito è gratuito: se ti serve aiuto per partecipare a un bando, puoi chiedere una <a href="/consulenza/">consulenza</a>.</p>
+  <p><strong>{AUTORE.nome}</strong> · {AUTORE.ruolo}. {AUTORE.bio}</p>
+  <h2>Cosa non siamo</h2>
+  <p>Non siamo un sito istituzionale e non siamo collegati alla Regione Campania, a Invitalia, ai ministeri o ad altri enti. Non decidiamo chi ottiene un contributo e non possiamo garantirlo a nessuno: per ogni bando fa fede il testo ufficiale.</p>
+</TextPage>

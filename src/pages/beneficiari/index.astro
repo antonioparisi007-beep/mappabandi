@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BENEFICIARI } from '../../data/taxonomy';
+import { getBandi, filtri, isAttivo } from '../../lib/bandi';
+const bandi = await getBandi();
+const voci = BENEFICIARI.map((t) => ({ t, n: bandi.filter(filtri.beneficiario(t.slug)).filter(isAttivo).length }));
+---
+
+<BaseLayout title="Bandi per beneficiario in Campania" description="Trova i bandi validi in Campania in base a chi sei: aspiranti imprenditori, startup, PMI, professionisti, imprese agricole, terzo settore." breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: 'Per chi' }]}>
+  <section class="container section" style="padding-top:20px">
+    <p class="eyebrow">Per chi</p>
+    <h1>Bandi per beneficiario in Campania</h1>
+    <p class="lead">Trova i bandi validi in Campania in base a chi sei: aspiranti imprenditori, startup, PMI, professionisti, imprese agricole, terzo settore.</p>
+    <div class="grid grid--3" style="margin-top:24px">
+      {
+        voci.map(({ t, n }) => (
+          <a class="card card--link" href={`/beneficiari/${t.slug}/`}>
+            <h2 style="font-size:1.125rem">{t.label}</h2>
+            <p class="muted" style="margin:0">{n === 1 ? '1 bando attivo' : `${n} bandi attivi`}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

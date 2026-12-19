@@ -1,0 +1,43 @@
+# Build e pubblicazione su Cloudflare Pages:
+# - a ogni push su main (nuova scheda verificata = pubblicazione automatica);
+# - ogni giorno alle 05:17 UTC, per aggiornare gli stati (In scadenza, Chiuso) e i conti alla rovescia.
+# Segreti richiesti (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+# Variabili (stessa pagina, scheda Variables): PUBLIC_SITE_URL, PUBLIC_GA_ID (facoltativa)
+name: Build e deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Controllo schede
+        run: npm run verifica-bandi
+      - name: Build
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+          TZ: Europe/Rome
+      - name: Deploy su Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=mappabandi --branch=main

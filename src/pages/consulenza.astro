@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormContatto from '../components/FormContatto.astro';
+import { CONSULENZA, AUTORE } from '../data/site';
+---
+
+<BaseLayout
+  title="Consulenza bandi Campania e finanza agevolata"
+  description="Consulenza su bandi e finanza agevolata in Campania: verifica dei requisiti, scelta della misura, domanda e rendicontazione. Prima valutazione senza impegno."
+  breadcrumb={[{ label: 'Consulenza' }]}
+>
+  <section class="container wrap">
+    <div class="testo">
+      <p class="eyebrow">Consulenza {CONSULENZA.brand}</p>
+      <h1>Dal bando giusto alla domanda, con un consulente al tuo fianco</h1>
+      <p class="lead">
+        Partecipare a un bando richiede tempo, documenti e attenzione ai dettagli. Ti aiutiamo a capire se e dove conviene candidarti, e
+        a farlo bene.
+      </p>
+      <h2>Cosa facciamo</h2>
+      <ul class="lista">
+        <li><strong>Verifica dei requisiti</strong> sul testo ufficiale: dimensione, codice ATECO, sede, aiuti già ricevuti (de minimis).</li>
+        <li><strong>Scelta della misura</strong> più adatta tra quelle aperte, con i pro e i contro di ciascuna.</li>
+        <li><strong>Preparazione della domanda</strong>: piano d’impresa, preventivi, allegati, invio sulla piattaforma.</li>
+        <li><strong>Dopo la concessione</strong>: avanzamento lavori (SAL), rendicontazione delle spese, risposte all’ente.</li>
+      </ul>
+      <h2>Come lavoriamo</h2>
+      <ol class="lista">
+        <li>Ci racconti il progetto con il modulo qui accanto.</li>
+        <li>Entro 2 giorni lavorativi ti diciamo se ci sono bandi adatti e cosa servirebbe.</li>
+        <li>Se decidi di procedere, ricevi una proposta scritta con attività, tempi e costi chiari.</li>
+      </ol>
+      <p class="notice">
+        <strong>Trasparenza.</strong> Nessuno può garantire l’ottenimento di un contributo: la decisione spetta sempre all’ente. Ti diremo
+        con franchezza anche quando un bando non fa per te. Prezzi ed eventuale compenso a successo sono indicati per iscritto prima di
+        iniziare.
+      </p>
+      <div class="chi">
+        <div class="avatar" aria-hidden="true">{AUTORE.nome[0]}</div>
+        <p><strong>{AUTORE.nome}</strong>, {AUTORE.ruolo.toLowerCase()}. {AUTORE.bio}</p>
+      </div>
+    </div>
+    <div class="card modulo">
+      <h2>Richiedi una prima valutazione</h2>
+      <FormContatto origine="consulenza" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap {
+    display: grid;
+    gap: 40px;
+    padding-block: 20px 72px;
+  }
+  @media (min-width: 1000px) {
+    .wrap {
+      grid-template-columns: 1fr 480px;
+      align-items: start;
+    }
+    .modulo {
+      position: sticky;
+      top: 84px;
+    }
+  }
+  .lista {
+    padding-left: 1.2em;
+  }
+  .lista li {
+    margin-bottom: 8px;
+  }
+  .testo h2 {
+    margin-top: 32px;
+  }
+  .modulo {
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .modulo h2 {
+    font-size: 1.25rem;
+  }
+  .chi {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+    align-items: flex-start;
+  }
+  .chi p {
+    margin: 0;
+    color: var(--c-ink-2);
+    font-size: 0.9375rem;
+  }
+  .avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--c-primary-700);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+</style>

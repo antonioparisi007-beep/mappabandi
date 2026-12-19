@@ -1,0 +1,116 @@
+---
+/**
+ * Banner cookie conforme alle linee guida del Garante (10 giugno 2021):
+ * - nessun cookie di analisi/marketing prima del consenso (Consent Mode v2: default "denied");
+ * - "Rifiuta" con la stessa evidenza di "Accetta";
+ * - preferenze modificabili dal footer.
+ * GA4 si carica solo se PUBLIC_GA_ID è impostato e l'utente accetta.
+ */
+import { GA_ID } from '../data/site';
+---
+
+<div class="cookie" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferenze cookie" hidden>
+  <div class="inner">
+    <p>
+      Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso useremo anche cookie di analisi per capire quali
+      pagine sono utili. <a href="/cookie/">Cookie policy</a>
+    </p>
+    <div class="btns">
+      <button type="button" class="btn btn--secondary" data-consent="denied">Rifiuta</button>
+      <button type="button" class="btn btn--secondary" data-consent="granted">Accetta</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ GA_ID }}>
+  (function () {
+    var KEY = 'mb-consent-v1';
+    var banner = document.getElementById('cookie-banner');
+    function read() {
+      try {
+        return localStorage.getItem(KEY);
+      } catch (e) {
+        return null;
+      }
+    }
+    function save(v) {
+      try {
+        localStorage.setItem(KEY, v);
+      } catch (e) {}
+    }
+    function loadGA() {
+      if (!GA_ID || window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        dataLayer.push(arguments);
+      };
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted',
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', GA_ID, { anonymize_ip: true });
+    }
+    var current = read();
+    if (current === 'granted') loadGA();
+    if (!current && banner) banner.hidden = false;
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!(t instanceof Element)) return;
+      var btn = t.closest('[data-consent]');
+      if (btn) {
+        var v = btn.getAttribute('data-consent');
+        save(v);
+        banner.hidden = true;
+        if (v === 'granted') loadGA();
+        else if (window.__gaLoaded) location.reload();
+      }
+      if (t.closest('[data-cookie-open]')) banner.hidden = false;
+    });
+  })();
+</script>
+
+<style>
+  .cookie {
+    position: fixed;
+    inset: auto 12px 12px 12px;
+    z-index: 90;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 16px 18px;
+  }
+  .inner {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .btns {
+    display: flex;
+    gap: 8px;
+  }
+  .btns .btn {
+    min-height: 44px;
+    flex: 1;
+  }
+</style>

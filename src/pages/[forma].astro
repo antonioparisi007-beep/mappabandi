@@ -1,0 +1,33 @@
+---
+// Hub per forma di aiuto, alla radice come da mappa del sito: /fondo-perduto/, /agevolato/, /misto/…
+import HubPage from '../components/HubPage.astro';
+import { FORME, type Term } from '../data/taxonomy';
+import { getBandi, filtri, type Bando } from '../lib/bandi';
+
+export async function getStaticPaths() {
+  const bandi = await getBandi();
+  return FORME.map((forma) => ({
+    params: { forma: forma.slug },
+    props: { forma, bandi: bandi.filter(filtri.forma(forma.slug)) },
+  }));
+}
+interface Props {
+  forma: Term;
+  bandi: Bando[];
+}
+const { forma, bandi } = Astro.props;
+const nome = forma.plural ?? forma.label;
+---
+
+<HubPage
+  eyebrow="Forma di aiuto"
+  h1={`${nome} in Campania`}
+  intro={forma.intro}
+  titleVarianti={[`${nome} Campania: bandi aperti`, `${nome} Campania`, nome]}
+  description={`${nome} per imprese, startup e professionisti in Campania: bandi aperti, in arrivo e scadenze, con link alle fonti ufficiali.`}
+  breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: nome }]}
+  bandi={bandi}
+  catalogoHref={`/bandi/?forma=${forma.slug}`}
+  correlatiTitolo="Altre forme di aiuto"
+  correlati={FORME.filter((f) => f.slug !== forma.slug).map((f) => ({ href: `/${f.slug}/`, label: f.plural ?? f.label }))}
+/>

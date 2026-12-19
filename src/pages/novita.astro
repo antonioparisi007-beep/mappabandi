@@ -1,0 +1,84 @@
+---
+// Novità generate dalle schede stesse (ultima verifica, stato): nessuna pagina "notizia" vuota da mantenere.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { getBandi, statoEffettivo, data, isoDate } from '../lib/bandi';
+import { STATI } from '../data/taxonomy';
+
+const bandi = (await getBandi()).sort((a, b) => b.data.ultima_verifica.getTime() - a.data.ultima_verifica.getTime());
+const frase = (s: keyof typeof STATI) =>
+  ({
+    aperto: 'Bando aperto: domande in corso',
+    'in-scadenza': 'In scadenza: mancano meno di 15 giorni',
+    'in-arrivo': 'In arrivo: apertura annunciata',
+    chiuso: 'Bando chiuso',
+    'risorse-esaurite': 'Sportello chiuso per esaurimento delle risorse',
+  })[s];
+---
+
+<BaseLayout
+  title="Novità sui bandi in Campania: aperture e chiusure"
+  description="Gli ultimi aggiornamenti sui bandi validi in Campania: nuove aperture, proroghe, chiusure e risorse esaurite, in ordine di verifica."
+  breadcrumb={[{ label: 'Novità' }]}
+>
+  <section class="container" style="padding-block: 20px 72px">
+    <p class="eyebrow">Aggiornamenti</p>
+    <h1>Novità sui bandi</h1>
+    <p class="lead">Ogni volta che verifichiamo una scheda (nuova apertura, proroga, chiusura, esiti) la trovi qui in cima.</p>
+    <ol class="timeline">
+      {
+        bandi.map((b) => (
+          <li>
+            <time datetime={isoDate(b.data.ultima_verifica)}>{data(b.data.ultima_verifica)}</time>
+            <div>
+              <StatusBadge stato={statoEffettivo(b)} />
+              <h2>
+                <a href={`/bandi/${b.id}/`}>{b.data.titolo}</a>
+              </h2>
+              <p>
+                {frase(statoEffettivo(b))}. {b.data.sintesi}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p><a class="btn btn--primary" href="/alert/">Ricevi le novità per email</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0;
+    border-left: 2px solid var(--c-primary-100);
+  }
+  .timeline li {
+    position: relative;
+    padding: 0 0 28px 24px;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--c-primary-700);
+  }
+  time {
+    font-size: 0.875rem;
+    color: var(--c-ink-3);
+    font-weight: 600;
+  }
+  h2 {
+    font-size: 1.125rem;
+    margin: 8px 0 4px;
+  }
+  .timeline p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+</style>

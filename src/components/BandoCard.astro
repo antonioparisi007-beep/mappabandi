@@ -1,0 +1,159 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import { FORME, BENEFICIARI, label } from '../data/taxonomy';
+import { type Bando, statoEffettivo, giorniAllaScadenza, testoScadenza, href, isBozza, DA_VERIFICARE } from '../lib/bandi';
+
+interface Props {
+  bando: Bando;
+  headingLevel?: 'h2' | 'h3';
+}
+const { bando, headingLevel = 'h3' } = Astro.props;
+const d = bando.data;
+const stato = statoEffettivo(bando);
+const giorni = giorniAllaScadenza(bando);
+const attivo = stato === 'aperto' || stato === 'in-scadenza';
+const H = headingLevel;
+const importo = d.importo_max_eur;
+
+// Attributi per i filtri lato client del catalogo
+const dataAttrs = {
+  'data-forma': d.forma_aiuto.join(' '),
+  'data-beneficiari': d.beneficiari.join(' '),
+  'data-settori': d.settori.join(' '),
+  'data-territori': d.territori.join(' '),
+  'data-livello': d.livello,
+  'data-stato': stato,
+  'data-testo': `${d.titolo} ${d.ente} ${d.programma ?? ''} ${d.sintesi ?? ''}`.toLowerCase(),
+};
+---
+
+<article class="bcard" {...dataAttrs}>
+  <div class="top">
+    <StatusBadge stato={stato} />
+    {isBozza(bando) && <span class="badge badge--amber">Bozza</span>}
+    <span class="ente">{d.ente}</span>
+  </div>
+  <H class="title"><a href={href(bando)}>{d.titolo}</a></H>
+  {d.sintesi && <p class="sintesi">{d.sintesi}</p>}
+  <ul class="tags" aria-label="Forma di aiuto e beneficiari">
+    {d.forma_aiuto.map((f) => <li class="tag">{label(FORME, f)}</li>)}
+    {d.beneficiari.slice(0, 2).map((b) => <li class="tag tag--soft">{label(BENEFICIARI, b)}</li>)}
+  </ul>
+  <dl class="facts">
+    <div>
+      <dt>Importo massimo</dt>
+      <dd class:list={[{ dv: importo === DA_VERIFICARE }]}>{importo}</dd>
+    </div>
+    <div>
+      <dt>{stato === 'in-arrivo' ? 'Apertura' : 'Scadenza'}</dt>
+      <dd>
+        {testoScadenza(bando)}
+        {
+          attivo && giorni !== null && giorni >= 0 && (
+            <span class="countdown" data-scadenza={d.scadenza?.toISOString()}>
+              {giorni === 0 ? 'scade oggi' : `mancano ${giorni} giorni`}
+            </span>
+          )
+        }
+      </dd>
+    </div>
+  </dl>
+</article>
+
+<style>
+  .bcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .bcard:hover,
+  .bcard:focus-within {
+    box-shadow: var(--shadow-lg);
+    border-color: #c6d4d2;
+  }
+  .bcard:hover {
+    transform: translateY(-2px);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ente {
+    font-size: 0.8125rem;
+    color: var(--c-ink-3);
+    font-weight: 550;
+  }
+  .title {
+    font-size: 1.125rem;
+    margin: 2px 0 0;
+  }
+  .title a {
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+  /* Tutta la card cliccabile, senza annidare link */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .title a:hover {
+    color: var(--c-primary-700);
+  }
+  .sintesi {
+    margin: 0;
+    color: var(--c-ink-2);
+    font-size: 0.9375rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .tag--soft {
+    background: var(--c-bg-soft);
+    color: var(--c-ink-2);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: auto 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--c-line);
+  }
+  dt {
+    font-size: 0.75rem;
+    color: var(--c-ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-weight: 650;
+    font-size: 0.9375rem;
+  }
+  .countdown {
+    display: block;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: var(--s-amber-fg);
+  }
+</style>

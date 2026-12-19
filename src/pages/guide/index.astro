@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SHOW_DRAFTS } from '../../data/site';
+import { data } from '../../lib/bandi';
+const guide = (await getCollection('guide')).filter((g) => SHOW_DRAFTS || !g.data.bozza).sort((a, b) => b.data.aggiornata.getTime() - a.data.aggiornata.getTime());
+---
+
+<BaseLayout
+  title="Guide alla finanza agevolata in Campania"
+  description="Guide pratiche su bandi e agevolazioni: come funzionano fondo perduto, finanziamenti agevolati e crediti d’imposta, come fare domanda e rendicontare."
+  breadcrumb={[{ label: 'Guide' }]}
+  noindex={guide.length < 3}
+>
+  <section class="container" style="padding-block: 20px 72px">
+    <p class="eyebrow">Capire</p>
+    <h1>Guide pratiche</h1>
+    <p class="lead">Spiegazioni chiare sui concetti che ritornano in ogni bando. Per i termini tecnici c’è anche il <a href="/glossario/">glossario</a>.</p>
+    <div class="grid grid--3" style="margin-top: 24px">
+      {
+        guide.map((g) => (
+          <a class="card card--link" href={`/guide/${g.id}/`}>
+            <h2 style="font-size: 1.125rem">{g.data.titolo}</h2>
+            <p class="muted" style="margin:0">{g.data.meta_description}</p>
+            <p class="muted" style="margin: 8px 0 0; font-size: .8125rem">Aggiornata il {data(g.data.aggiornata)}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

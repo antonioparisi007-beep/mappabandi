@@ -1,0 +1,29 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { PROVINCE, type Term } from '../../data/taxonomy';
+import { getBandi, filtri, type Bando } from '../../lib/bandi';
+
+export async function getStaticPaths() {
+  const bandi = await getBandi();
+  return PROVINCE.map((t) => ({ params: { slug: t.slug }, props: { t, bandi: bandi.filter(filtri.provincia(t.slug)) } }));
+}
+interface Props {
+  t: Term;
+  bandi: Bando[];
+}
+const { t, bandi } = Astro.props;
+const h1 = `Bandi ${t.label}: contributi per imprese`;
+---
+
+<HubPage
+  eyebrow="Provincia"
+  h1={h1}
+  intro={t.intro}
+  titleVarianti={[`Bandi ${t.label} fondo perduto e contributi imprese`, `Bandi ${t.label}: contributi imprese`, `Bandi ${t.label}`]}
+  description={`${h1}: bandi aperti, in arrivo e chiusi, con requisiti, importi, scadenze e link alle fonti ufficiali.`}
+  breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: 'Provincia', href: '/province/' }, { label: t.label }]}
+  bandi={bandi}
+  catalogoHref={`/bandi/?territori=${t.slug}`}
+  correlatiTitolo="Altre province"
+  correlati={PROVINCE.filter((x) => x.slug !== t.slug).map((x) => ({ href: `/province/${x.slug}/`, label: x.label }))}
+/>

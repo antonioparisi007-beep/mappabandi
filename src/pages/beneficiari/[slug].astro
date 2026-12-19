@@ -1,0 +1,29 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { BENEFICIARI, type Term } from '../../data/taxonomy';
+import { getBandi, filtri, type Bando } from '../../lib/bandi';
+
+export async function getStaticPaths() {
+  const bandi = await getBandi();
+  return BENEFICIARI.map((t) => ({ params: { slug: t.slug }, props: { t, bandi: bandi.filter(filtri.beneficiario(t.slug)) } }));
+}
+interface Props {
+  t: Term;
+  bandi: Bando[];
+}
+const { t, bandi } = Astro.props;
+const h1 = `Bandi per ${t.label.toLowerCase()} in Campania`;
+---
+
+<HubPage
+  eyebrow="Per chi"
+  h1={h1}
+  intro={t.intro}
+  titleVarianti={[`Bandi ${t.label.toLowerCase()} Campania: aperti e in arrivo`, `Bandi ${t.label.toLowerCase()} Campania`]}
+  description={`${h1}: bandi aperti, in arrivo e chiusi, con requisiti, importi, scadenze e link alle fonti ufficiali.`}
+  breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: 'Per chi', href: '/beneficiari/' }, { label: t.label }]}
+  bandi={bandi}
+  catalogoHref={`/bandi/?beneficiari=${t.slug}`}
+  correlatiTitolo="Altri beneficiari"
+  correlati={BENEFICIARI.filter((x) => x.slug !== t.slug).map((x) => ({ href: `/beneficiari/${x.slug}/`, label: x.label }))}
+/>

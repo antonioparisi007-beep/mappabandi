@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FORM_ENDPOINTS } from '../data/site';
+import { BENEFICIARI, PROVINCE, SETTORI } from '../data/taxonomy';
+---
+
+<BaseLayout
+  title="Alert nuovi bandi Campania: newsletter gratuita"
+  description="Ricevi per email i nuovi bandi aperti in Campania per il tuo settore e la tua provincia. Gratis, una email a settimana, ti cancelli quando vuoi."
+  breadcrumb={[{ label: 'Alert' }]}
+>
+  <section class="container wrap">
+    <div>
+      <p class="eyebrow">Alert gratuiti</p>
+      <h1>I nuovi bandi, direttamente nella tua email</h1>
+      <p class="lead">Una email a settimana con i bandi appena aperti, quelli in scadenza e le novità che ti riguardano. Niente spam.</p>
+      <ul class="pro">
+        <li>Solo bandi validi in Campania, verificati sulle fonti ufficiali</li>
+        <li>Filtrati per i tuoi interessi</li>
+        <li>Ti cancelli con un clic da ogni email</li>
+      </ul>
+    </div>
+    <form class="card form" method="post" action={FORM_ENDPOINTS.newsletter} data-form-alert>
+      <div class="hp" aria-hidden="true"><label>Non compilare <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="field">
+        <label for="a-email">Email *</label>
+        <input id="a-email" type="email" name="email" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="a-nome">Nome <span class="muted">(facoltativo)</span></label>
+        <input id="a-nome" name="nome" autocomplete="given-name" />
+      </div>
+      <div class="field">
+        <label for="a-profilo">Chi sei</label>
+        <select id="a-profilo" name="profilo"><option value="">Tutti i profili</option>{BENEFICIARI.map((b) => <option value={b.slug}>{b.label}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="a-settore">Settore</label>
+        <select id="a-settore" name="settore"><option value="">Tutti i settori</option>{SETTORI.map((s) => <option value={s.slug}>{s.label}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="a-prov">Provincia</label>
+        <select id="a-prov" name="provincia"><option value="">Tutta la Campania</option>{PROVINCE.map((p) => <option value={p.slug}>{p.label}</option>)}</select>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="marketing" value="si" required />
+        <span>Acconsento a ricevere la newsletter con i nuovi bandi secondo l’<a href="/privacy/" target="_blank">informativa privacy</a>. *</span>
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Attiva gli alert</button>
+      <p class="muted small">Riceverai un’email per confermare l’iscrizione (doppio opt-in).</p>
+      <p class="notice" role="status" hidden data-ok>Fatto! Controlla la tua casella e conferma l’iscrizione dal link che ti abbiamo inviato.</p>
+      <p class="notice notice--warn" role="alert" hidden data-err></p>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-form-alert]');
+  f?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ok = f.querySelector<HTMLElement>('[data-ok]')!;
+    const err = f.querySelector<HTMLElement>('[data-err]')!;
+    err.hidden = true;
+    try {
+      const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.errore || 'Iscrizione non riuscita');
+      ok.hidden = false;
+      f.querySelector('button')!.setAttribute('disabled', '');
+    } catch (ex) {
+      err.textContent = `${(ex as Error).message}. Riprova tra poco.`;
+      err.hidden = false;
+    }
+  });
+</script>
+
+<style>
+  .wrap {
+    display: grid;
+    gap: 40px;
+    padding-block: 20px 72px;
+  }
+  @media (min-width: 960px) {
+    .wrap {
+      grid-template-columns: 1fr 440px;
+      align-items: start;
+    }
+  }
+  .pro {
+    padding-left: 1.2em;
+  }
+  .pro li {
+    margin-bottom: 6px;
+  }
+  .form {
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .small {
+    font-size: 0.875rem;
+    margin: 10px 0 0;
+  }
+  .form .notice {
+    margin-top: 12px;
+  }
+</style>

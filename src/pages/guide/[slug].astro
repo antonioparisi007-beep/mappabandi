@@ -1,0 +1,36 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaConsulenza from '../../components/CtaConsulenza.astro';
+import { SHOW_DRAFTS, AUTORE, SITE } from '../../data/site';
+import { data, isoDate } from '../../lib/bandi';
+
+export async function getStaticPaths() {
+  const guide = (await getCollection('guide')).filter((g) => SHOW_DRAFTS || !g.data.bozza);
+  return guide.map((guida) => ({ params: { slug: guida.id }, props: { guida } }));
+}
+const { guida } = Astro.props as { guida: CollectionEntry<'guide'> };
+const { Content } = await render(guida);
+const g = guida.data;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.titolo,
+  description: g.meta_description,
+  datePublished: isoDate(g.pubblicata),
+  dateModified: isoDate(g.aggiornata),
+  author: { '@type': 'Person', name: AUTORE.nome, jobTitle: AUTORE.ruolo },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  inLanguage: 'it-IT',
+};
+---
+
+<BaseLayout title={g.title_seo} description={g.meta_description} ogType="article" breadcrumb={[{ label: 'Guide', href: '/guide/' }, { label: g.titolo }]} jsonLd={jsonLd} indicizza>
+  <article class="container" style="padding-block: 20px 40px">
+    <p class="eyebrow">Guida</p>
+    <h1 style="max-width: 24ch">{g.titolo}</h1>
+    <p class="muted">Di {AUTORE.nome}, {AUTORE.ruolo.toLowerCase()} · aggiornata il <time datetime={isoDate(g.aggiornata)}>{data(g.aggiornata)}</time></p>
+    <div class="prose" style="margin-top: 24px"><Content /></div>
+  </article>
+  <section class="container" style="padding-bottom: 72px"><CtaConsulenza /></section>
+</BaseLayout>

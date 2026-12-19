@@ -1,0 +1,29 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { SETTORI, type Term } from '../../data/taxonomy';
+import { getBandi, filtri, type Bando } from '../../lib/bandi';
+
+export async function getStaticPaths() {
+  const bandi = await getBandi();
+  return SETTORI.map((t) => ({ params: { slug: t.slug }, props: { t, bandi: bandi.filter(filtri.settore(t.slug)) } }));
+}
+interface Props {
+  t: Term;
+  bandi: Bando[];
+}
+const { t, bandi } = Astro.props;
+const h1 = `Bandi ${t.label.toLowerCase()} in Campania`;
+---
+
+<HubPage
+  eyebrow="Settore"
+  h1={h1}
+  intro={t.intro}
+  titleVarianti={[`Bandi ${t.label.toLowerCase()} Campania: aperti e in arrivo`, `Bandi ${t.label.toLowerCase()} Campania`]}
+  description={`${h1}: bandi aperti, in arrivo e chiusi, con requisiti, importi, scadenze e link alle fonti ufficiali.`}
+  breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: 'Settore', href: '/settori/' }, { label: t.label }]}
+  bandi={bandi}
+  catalogoHref={`/bandi/?settori=${t.slug}`}
+  correlatiTitolo="Altri settori"
+  correlati={SETTORI.filter((x) => x.slug !== t.slug).map((x) => ({ href: `/settori/${x.slug}/`, label: x.label }))}
+/>

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import CtaConsulenza from '../components/CtaConsulenza.astro';
+import { FORME, label } from '../data/taxonomy';
+import { getBandi, statoEffettivo, giorniAllaScadenza, data, isoDate, type Bando } from '../lib/bandi';
+
+const bandi = await getBandi();
+const conScadenza = bandi
+  .filter((b) => ['aperto', 'in-scadenza'].includes(statoEffettivo(b)) && b.data.scadenza)
+  .sort((a, b) => a.data.scadenza!.getTime() - b.data.scadenza!.getTime());
+const inArrivo = bandi
+  .filter((b) => statoEffettivo(b) === 'in-arrivo')
+  .sort((a, b) => (a.data.apertura?.getTime() ?? Infinity) - (b.data.apertura?.getTime() ?? Infinity));
+const sportello = bandi.filter((b) => ['aperto', 'in-scadenza'].includes(statoEffettivo(b)) && !b.data.scadenza);
+
+// Raggruppa per mese
+const fmtMese = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' });
+const perMese = new Map<string, Bando[]>();
+for (const b of conScadenza) {
+  const k = fmtMese.format(b.data.scadenza!);
+  perMese.set(k, [...(perMese.get(k) ?? []), b]);
+}
+---
+
+<BaseLayout
+  title="Scadenze bandi Campania: calendario aggiornato"
+  description="Calendario delle scadenze dei bandi in Campania: bandi in scadenza, aperture in arrivo e misure a sportello. Esporta le date sul tuo calendario."
+  breadcrumb={[{ label: 'Scadenze' }]}
+>
+  <section class="container head">
+    <p class="eyebrow">Calendario</p>
+    <h1>Scadenze dei bandi in Campania</h1>
+    <p class="lead">Le prossime date utili, mese per mese. Aggiornato ogni giorno: i bandi scaduti passano automaticamente tra i chiusi.</p>
+    <p><a class="btn btn--secondary" href="/scadenze.ics">Aggiungi tutte le scadenze al tuo calendario</a></p>
+  </section>
+
+  <section class="container blocco" aria-labelledby="prossime">
+    <h2 id="prossime">Prossime scadenze</h2>
+    {
+      perMese.size === 0 ? (
+        <p class="muted">Nessun bando con scadenza fissa in questo momento.</p>
+      ) : (
+        [...perMese.entries()].map(([mese, lista]) => (
+          <div class="mese">
+            <h3>{mese}</h3>
+            <ul class="agenda">
+              {lista.map((b) => {
+                const g = giorniAllaScadenza(b)!;
+                return (
+                  <li>
+                    <time datetime={isoDate(b.data.scadenza!)} class="giorno">
+                      <strong>{b.data.scadenza!.getDate()}</strong>
+                      <span>{data(b.data.scadenza!, true).split(' ')[1]}</span>
+                    </time>
+                    <div>
+                      <a href={`/bandi/${b.id}/`}>{b.data.titolo}</a>
+                      <p class="muted">
+                        {b.data.ente} · {b.data.forma_aiuto.map((f) => label(FORME, f)).join(', ')} · {g === 0 ? 'scade oggi' : `tra ${g} giorni`}
+                      </p>
+                    </div>
+                    <StatusBadge stato={statoEffettivo(b)} />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      )
+    }
+  </section>
+
+  <section class="container blocco" aria-labelledby="arrivo">
+    <h2 id="arrivo">In arrivo</h2>
+    {
+      inArrivo.length === 0 ? (
+        <p class="muted">Nessuna apertura annunciata.</p>
+      ) : (
+        <ul class="semplice">
+          {inArrivo.map((b) => (
+            <li>
+              <StatusBadge stato="in-arrivo" /> <a href={`/bandi/${b.id}/`}>{b.data.titolo}</a>
+              <span class="muted"> · {b.data.apertura ? `apre il ${data(b.data.apertura)}` : 'data di apertura da definire'}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <section class="container blocco" aria-labelledby="sportello">
+    <h2 id="sportello">A sportello, senza scadenza fissa</h2>
+    <p class="muted">Restano aperti finché ci sono risorse: conviene muoversi presto.</p>
+    <ul class="semplice">
+      {sportello.map((b) => <li><a href={`/bandi/${b.id}/`}>{b.data.titolo}</a> <span class="muted">· {b.data.ente}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="container" style="padding-block: 24px 72px">
+    <CtaConsulenza titolo="Una scadenza vicina?" testo="Se il tempo stringe, ti aiutiamo a capire subito se hai i requisiti e cosa preparare." />
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-top: 20px;
+  }
+  .blocco {
+    padding-block: 20px;
+  }
+  .mese h3 {
+    text-transform: capitalize;
+    color: var(--c-ink-2);
+    font-size: 1rem;
+    margin-top: 16px;
+  }
+  .agenda,
+  .semplice {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .agenda li {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .agenda a {
+    font-weight: 650;
+  }
+  .agenda p {
+    margin: 2px 0 0;
+  }
+  .giorno {
+    display: grid;
+    place-items: center;
+    background: var(--c-primary-50);
+    border: 1px solid var(--c-primary-100);
+    border-radius: 10px;
+    padding: 6px 0;
+    line-height: 1.1;
+  }
+  .giorno strong {
+    font-size: 1.25rem;
+  }
+  .giorno span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--c-ink-3);
+  }
+  .semplice li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+</style>

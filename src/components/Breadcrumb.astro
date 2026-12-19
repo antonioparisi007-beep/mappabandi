@@ -1,0 +1,73 @@
+---
+import JsonLd from './JsonLd.astro';
+
+export type Crumb = { label: string; href?: string };
+interface Props {
+  items: Crumb[];
+  /** true = stampa solo il JSON-LD (usato nell'<head>). */
+  schemaOnly?: boolean;
+}
+const { items, schemaOnly = false } = Astro.props;
+const all: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href ?? Astro.url.pathname, Astro.site).href,
+  })),
+};
+---
+
+{
+  schemaOnly ? (
+    <JsonLd data={schema} />
+  ) : (
+    <nav aria-label="Percorso" class="crumbs">
+      <ol>
+        {all.map((c, i) => (
+          <li>
+            {i < all.length - 1 && c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .crumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--c-ink-3);
+  }
+  .crumbs li:not(:last-child)::after {
+    content: '›';
+    margin-left: 6px;
+    color: #94a3a2;
+  }
+  .crumbs a {
+    color: var(--c-ink-2);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    text-decoration: underline;
+  }
+  .crumbs [aria-current] {
+    color: var(--c-ink-3);
+    max-width: min(40ch, 55vw);
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

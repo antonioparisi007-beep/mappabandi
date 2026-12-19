@@ -1,0 +1,495 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import BandoCard from '../../components/BandoCard.astro';
+import CtaConsulenza from '../../components/CtaConsulenza.astro';
+import { FORME, BENEFICIARI, SETTORI, TERRITORI, PROVINCE, MODALITA, REGIMI, label } from '../../data/taxonomy';
+import { AUTORE, SITE } from '../../data/site';
+import {
+  getBandi,
+  statoEffettivo,
+  isAttivo,
+  isBozza,
+  simili,
+  data,
+  isoDate,
+  testoScadenza,
+  giorniAllaScadenza,
+  DA_VERIFICARE,
+  OGGI,
+  type Bando,
+} from '../../lib/bandi';
+import { fitTitle, fitDescription, parseEuro } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const bandi = await getBandi();
+  return bandi.map((bando) => ({ params: { slug: bando.id }, props: { bando, tutti: bandi } }));
+}
+
+interface Props {
+  bando: Bando;
+  tutti: Bando[];
+}
+const { bando, tutti } = Astro.props;
+const d = bando.data;
+const { Content } = await render(bando);
+
+const stato = statoEffettivo(bando);
+const attivo = isAttivo(bando);
+const bozza = isBozza(bando);
+const giorni = giorniAllaScadenza(bando);
+const anno = attivo ? OGGI.getFullYear() : (d.apertura ?? d.ultima_verifica).getFullYear();
+const correlati = simili(bando, tutti, 3);
+const isDv = (v: string) => v.includes(DA_VERIFICARE);
+
+const title = fitTitle([
+  `${d.titolo} ${anno}: requisiti, importi e scadenza`,
+  `${d.titolo} ${anno}: requisiti e scadenza`,
+  `${d.titolo}: requisiti e scadenza`,
+  d.titolo,
+]);
+const description = fitDescription(
+  d.meta_description ?? `${d.titolo}: ${d.sintesi ?? 'requisiti, importi, scadenze e come fare domanda'}. Scheda verificata sulle fonti ufficiali.`,
+);
+
+// Province collegate: se il bando vale in tutta la Campania, le linkiamo tutte.
+const province = d.territori.includes('campania') ? PROVINCE : PROVINCE.filter((p) => d.territori.includes(p.slug));
+const territorioTesto = d.territori.map((t) => label(TERRITORI, t)).join(', ');
+
+const importo = parseEuro(d.importo_max_eur);
+const grantSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'MonetaryGrant',
+  name: d.titolo,
+  description: d.sintesi ?? description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  funder: { '@type': 'Organization', name: d.ente },
+  ...(d.link_ufficiale !== DA_VERIFICARE ? { sameAs: d.link_ufficiale } : {}),
+  ...(importo ? { amount: { '@type': 'MonetaryAmount', currency: 'EUR', maxValue: importo } } : {}),
+  areaServed: { '@type': 'AdministrativeArea', name: 'Campania' },
+  dateModified: isoDate(d.ultima_verifica),
+};
+
+const fonti = [
+  d.link_ufficiale !== DA_VERIFICARE && { titolo: 'Pagina ufficiale della misura', url: d.link_ufficiale },
+  d.link_atto !== DA_VERIFICARE && { titolo: 'Atto ufficiale (decreto, avviso o delibera)', url: d.link_atto },
+  d.link_faq && { titolo: 'FAQ ufficiali', url: d.link_faq },
+  ...d.documenti,
+].filter(Boolean) as { titolo: string; url: string }[];
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  breadcrumb={[{ label: 'Bandi', href: '/bandi/' }, { label: d.titolo }]}
+  jsonLd={grantSchema}
+  indicizza
+>
+  <article class="scheda">
+    <header class="container head">
+      <div class="badges">
+        <StatusBadge stato={stato} />
+        {d.forma_aiuto.map((f) => <a class="tag" href={`/${f}/`}>{label(FORME, f)}</a>)}
+        <span class="tag tag--soft">{label([{ slug: d.livello, label: d.livello[0].toUpperCase() + d.livello.slice(1), intro: '' }], d.livello)}</span>
+      </div>
+      <h1 data-pagefind-weight="10">{d.titolo} {anno}</h1>
+      {d.sintesi && <p class="lead">{d.sintesi}</p>}
+      <p class="meta">
+        <span>Ente: <strong>{d.ente}</strong></span>
+        <span>
+          Ultima verifica: <time datetime={isoDate(d.ultima_verifica)}>{data(d.ultima_verifica)}</time>
+          {bozza ? <strong class="dv">· bozza non verificata</strong> : <> · a cura di {d.verificato_da}</>}
+        </span>
+      </p>
+      {
+        bozza && (
+          <p class="notice notice--warn draft">
+            <strong>Bozza.</strong> Questa scheda non è ancora stata verificata sul testo ufficiale: non è pubblicabile. Imposta
+            <code>verificato_da</code> dopo il controllo.
+          </p>
+        )
+      }
+    </header>
+
+    <div class="container layout">
+      <aside class="sintesi" aria-labelledby="in-sintesi">
+        <div class="box">
+          <h2 id="in-sintesi">In sintesi</h2>
+          <dl>
+            <div>
+              <dt>A chi si rivolge</dt>
+              <dd>{d.beneficiari_testo ?? d.beneficiari.map((b) => label(BENEFICIARI, b)).join(', ')}</dd>
+            </div>
+            <div>
+              <dt>Quanto si ottiene</dt>
+              <dd class:list={{ dv: isDv(d.importo_max_eur) }}>{d.importo_max_eur}</dd>
+              {d.intensita !== d.importo_max_eur && <dd class:list={['sub', { dv: isDv(d.intensita) }]}>{d.intensita}</dd>}
+            </div>
+            <div>
+              <dt>{stato === 'in-arrivo' ? 'Apertura' : 'Scadenza'}</dt>
+              <dd>
+                {testoScadenza(bando)}
+                {
+                  attivo && giorni !== null && giorni >= 0 && (
+                    <span class="countdown">{giorni === 0 ? 'scade oggi' : `mancano ${giorni} giorni`}</span>
+                  )
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Modalità</dt>
+              <dd>
+                {MODALITA[d.modalita]?.label}
+                <span class="sub">{MODALITA[d.modalita]?.spiegazione}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Dotazione</dt>
+              <dd class:list={{ dv: isDv(d.dotazione_eur) }}>{d.dotazione_eur}</dd>
+            </div>
+            <div>
+              <dt>Regime di aiuto</dt>
+              <dd class:list={{ dv: isDv(d.regime_aiuti) }}>{REGIMI[d.regime_aiuti] ?? d.regime_aiuti}</dd>
+            </div>
+            <div>
+              <dt>Territorio</dt>
+              <dd>{territorioTesto}</dd>
+            </div>
+          </dl>
+          <div class="box-cta">
+            <a class="btn btn--primary btn--block" href={`/consulenza/?bando=${bando.id}`}>Parla con un consulente</a>
+            <a class="btn btn--secondary btn--block" href={`/verifica-requisiti/?bando=${bando.id}`}>Verifica i requisiti</a>
+            {
+              d.link_ufficiale !== DA_VERIFICARE && (
+                <a class="official" href={d.link_ufficiale} rel="noopener" target="_blank">
+                  Vai al bando ufficiale ↗
+                </a>
+              )
+            }
+            {d.scadenza && attivo && <a class="official" href={`/bandi/${bando.id}.ics`}>Aggiungi la scadenza al calendario</a>}
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <nav class="toc" aria-label="In questa pagina">
+          <a href="#chi-può-partecipare">Chi può partecipare</a>
+          <a href="#cosa-finanzia">Cosa finanzia</a>
+          <a href="#lagevolazione">L’agevolazione</a>
+          <a href="#come-fare-domanda">Come fare domanda</a>
+          <a href="#tempi">Tempi</a>
+          <a href="#fonti">Fonti</a>
+        </nav>
+
+        {
+          !attivo && correlati.some(isAttivo) && (
+            <div class="notice">
+              Questo bando non accetta domande. Bandi simili ancora attivi:{' '}
+              {correlati
+                .filter(isAttivo)
+                .map((c, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={`/bandi/${c.id}/`}>{c.data.titolo}</a>
+                  </>
+                ))}
+              .
+            </div>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+
+          <h2 id="fonti">Fonti ufficiali consultate</h2>
+          {
+            fonti.length > 0 ? (
+              <ul class="fonti">
+                {fonti.map((f) => (
+                  <li>
+                    <a href={f.url} rel="noopener" target="_blank">
+                      {f.titolo}
+                    </a>{' '}
+                    <span class="muted">({host(f.url)})</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="dv">Fonti ufficiali da inserire prima della pubblicazione.</p>
+            )
+          }
+          {
+            (d.link_ufficiale === DA_VERIFICARE || d.link_atto === DA_VERIFICARE) && (
+              <p class="muted">
+                {d.link_ufficiale === DA_VERIFICARE && <span class="dv">Link al bando ufficiale: Da verificare</span>}{' '}
+                {d.link_atto === DA_VERIFICARE && <span class="dv">Link all’atto: Da verificare</span>}
+              </p>
+            )
+          }
+
+          <h2 id="prossimo-passo">Prossimo passo</h2>
+          <p>
+            Prima di preparare la domanda conviene controllare i requisiti sul tuo caso concreto: dimensione d’impresa, codice ATECO, sede,
+            spese previste e altri aiuti già ricevuti. Puoi farlo da solo con la <a href="/verifica-requisiti/">verifica guidata</a> oppure
+            chiedere a un consulente.
+          </p>
+        </div>
+
+        <div data-pagefind-ignore><CtaConsulenza bando={bando.id} /></div>
+
+        <section class="collegati" aria-labelledby="esplora" data-pagefind-ignore>
+          <h2 id="esplora">Esplora bandi simili</h2>
+          <ul class="chips">
+            {d.forma_aiuto.map((f) => <li><a class="tag" href={`/${f}/`}>{FORME.find((x) => x.slug === f)?.plural}</a></li>)}
+            {d.beneficiari.map((b) => <li><a class="tag" href={`/beneficiari/${b}/`}>{label(BENEFICIARI, b)}</a></li>)}
+            {d.settori.slice(0, 4).map((s) => <li><a class="tag" href={`/settori/${s}/`}>{label(SETTORI, s)}</a></li>)}
+            {province.map((p) => <li><a class="tag tag--soft" href={`/province/${p.slug}/`}>Bandi {p.label}</a></li>)}
+          </ul>
+          {
+            correlati.length > 0 && (
+              <div class="grid grid--3 related">
+                {correlati.map((c) => (
+                  <BandoCard bando={c} />
+                ))}
+              </div>
+            )
+          }
+        </section>
+
+        <aside class="autore" aria-label="Chi verifica le schede" data-pagefind-ignore>
+          <div class="avatar" aria-hidden="true">{AUTORE.nome[0]}</div>
+          <div>
+            <p class="who"><strong>{AUTORE.nome}</strong> · {AUTORE.ruolo}</p>
+            <p>{AUTORE.bio} <a href="/metodo-e-fonti/">Come verifichiamo i bandi</a></p>
+          </div>
+        </aside>
+
+        <p class="nota">
+          <strong>Nota.</strong> Questa è una sintesi informativa redatta da {SITE.name}, portale non collegato agli enti pubblici: fa fede
+          sempre il testo ufficiale del bando. Le informazioni possono cambiare dopo la data di ultima verifica.
+        </p>
+      </div>
+    </div>
+
+    <div class="sticky-cta" aria-label="Azioni rapide">
+      <a class="btn btn--secondary" href={`/verifica-requisiti/?bando=${bando.id}`}>Verifica requisiti</a>
+      <a class="btn btn--primary" href={`/consulenza/?bando=${bando.id}`}>Consulente</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .head {
+    padding-top: 20px;
+    padding-bottom: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tag--soft {
+    background: var(--c-bg-soft);
+    color: var(--c-ink-2);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 0.9375rem;
+    color: var(--c-ink-3);
+  }
+  .draft code {
+    background: rgb(255 255 255 / 0.6);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-bottom: 96px;
+  }
+  .main,
+  .sintesi {
+    min-width: 0;
+  }
+  @media (min-width: 1000px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      align-items: start;
+      gap: 48px;
+    }
+    .sintesi {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 84px;
+    }
+    .main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  .box {
+    background: var(--c-primary-50);
+    border: 1px solid var(--c-primary-100);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .box h2 {
+    font-size: 1.125rem;
+    margin-bottom: 12px;
+  }
+  .box dl {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .box dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--c-ink-3);
+    font-weight: 650;
+  }
+  .box dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+  .box dd.sub,
+  .box .sub {
+    display: block;
+    font-weight: 450;
+    font-size: 0.875rem;
+    color: var(--c-ink-2);
+  }
+  .box dd.dv,
+  .box dd.sub.dv {
+    display: inline-block;
+  }
+  .countdown {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--s-amber-fg);
+    font-weight: 500;
+  }
+  .box-cta {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .official {
+    font-size: 0.9375rem;
+    text-align: center;
+    font-weight: 550;
+  }
+  .toc {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    scrollbar-width: thin;
+  }
+  .toc a {
+    flex: none;
+    font-size: 0.875rem;
+    padding: 6px 12px;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    color: var(--c-ink-2);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    border-color: var(--c-primary-700);
+    color: var(--c-primary-700);
+  }
+  .fonti li {
+    word-break: break-word;
+  }
+  .collegati {
+    margin-top: 48px;
+  }
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 24px;
+  }
+  .related {
+    margin-top: 8px;
+  }
+  @media (min-width: 960px) {
+    .related {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .main :global(.cta) {
+    margin-top: 40px;
+    grid-template-columns: 1fr;
+  }
+  .autore {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+  .autore p {
+    margin: 0 0 4px;
+    font-size: 0.9375rem;
+    color: var(--c-ink-2);
+  }
+  .autore .who {
+    color: var(--c-ink);
+  }
+  .avatar {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--c-primary-700);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  .nota {
+    margin-top: 24px;
+    font-size: 0.875rem;
+    color: var(--c-ink-3);
+  }
+  .sticky-cta {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 0.96);
+    border-top: 1px solid var(--c-line);
+    box-shadow: 0 -4px 16px rgb(19 32 31 / 0.08);
+  }
+  .sticky-cta .btn {
+    min-height: 46px;
+    padding-inline: 0.8em;
+  }
+  @media (min-width: 1000px) {
+    .sticky-cta {
+      display: none;
+    }
+    .layout {
+      padding-bottom: 64px;
+    }
+  }
+</style>
