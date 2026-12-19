@@ -1,8 +1,81 @@
 ---
 import TextPage from '../layouts/TextPage.astro';
-import { Content } from '../legal/privacy.md';
+import { CONSULENZA, SITE, datiSocietari } from '../data/site';
+const agg = '19 dicembre 2026';
 ---
 
-<TextPage title="Privacy policy" description="Informativa sul trattamento dei dati personali di MappaBandi Campania: form contatti, newsletter, hosting e diritti degli interessati." h1="Privacy policy" noindex>
-  <Content />
+<TextPage
+  title="Privacy policy"
+  description="Come MappaBandi Campania, portale curato da Unica, tratta i dati personali di chi lo visita e usa i moduli di contatto e newsletter."
+  h1="Privacy policy"
+  noindex
+>
+  <p>Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR) sul trattamento dei dati personali di chi visita {SITE.name} e ne usa i servizi. Ultimo aggiornamento: {agg}.</p>
+
+  <h2>Titolare del trattamento</h2>
+  <p>
+    Il titolare è <strong>{datiSocietari()}</strong>. Per qualsiasi richiesta sulla privacy puoi scrivere a
+    <a href={`mailto:${CONSULENZA.emailPrivacy}`}>{CONSULENZA.emailPrivacy}</a>. Il titolare non ha designato un Responsabile della protezione dei dati (DPO), non essendo obbligato a farlo.
+  </p>
+
+  <h2>Quali dati trattiamo e perché</h2>
+  <table>
+    <thead><tr><th>Attività</th><th>Dati</th><th>Finalità</th><th>Base giuridica</th><th>Conservazione</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Navigazione del sito</td>
+        <td>Dati tecnici (indirizzo IP, browser, pagine richieste, data e ora)</td>
+        <td>Far funzionare il sito, garantirne la sicurezza, prevenire abusi</td>
+        <td>Legittimo interesse (art. 6.1.f)</td>
+        <td>Log tecnici per il tempo strettamente necessario, di norma non oltre 30 giorni</td>
+      </tr>
+      <tr>
+        <td>Richiesta di consulenza o contatto</td>
+        <td>Nome, email e/o telefono, profilo, provincia, bando di interesse, messaggio, risposte al questionario se inviate</td>
+        <td>Rispondere alla richiesta e valutare la consulenza</td>
+        <td>Misure precontrattuali su richiesta dell’interessato (art. 6.1.b)</td>
+        <td>24 mesi dall’ultimo contatto, salvo instaurazione di un rapporto contrattuale</td>
+      </tr>
+      <tr>
+        <td>Alert e newsletter</td>
+        <td>Email, nome (facoltativo), profilo, settore, provincia</td>
+        <td>Invio di aggiornamenti sui bandi</td>
+        <td>Consenso (art. 6.1.a), raccolto con doppia conferma (doppio opt-in)</td>
+        <td>Fino alla revoca del consenso; i contatti inattivi da 24 mesi vengono cancellati</td>
+      </tr>
+      <tr>
+        <td>Statistiche di visita</td>
+        <td>Dati di navigazione pseudonimi raccolti da Google Analytics 4</td>
+        <td>Capire quali pagine sono utili e migliorarle</td>
+        <td>Consenso tramite il banner cookie (art. 6.1.a)</td>
+        <td>14 mesi</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Il conferimento dei dati nei moduli è facoltativo, ma senza i dati contrassegnati come obbligatori non possiamo rispondere. Non prendiamo decisioni basate unicamente su trattamenti automatizzati, compresa la profilazione. Il questionario “Scopri il bando che fa per te” funziona nel tuo browser: le risposte ci arrivano solo se scegli di inviare il modulo di contatto.</p>
+
+  <h2>A chi comunichiamo i dati</h2>
+  <p>I dati sono trattati da personale autorizzato di {CONSULENZA.brand} e da fornitori nominati responsabili del trattamento (art. 28 GDPR):</p>
+  <ul>
+    <li><strong>Cloudflare, Inc.</strong>: hosting del sito e invio tecnico dei moduli;</li>
+    <li><strong>Sendinblue SAS (Brevo)</strong>, Francia: gestione dei contatti e invio delle email;</li>
+    <li><strong>Google Ireland Ltd</strong>: statistiche di visita, solo con il tuo consenso.</li>
+  </ul>
+  <p>I dati non sono diffusi né venduti. Possono essere comunicati alle autorità quando la legge lo richiede.</p>
+
+  <h2>Trasferimenti fuori dall’Unione europea</h2>
+  <p>Cloudflare e Google possono trattare dati negli Stati Uniti. Il trasferimento avviene sulla base della decisione di adeguatezza della Commissione europea sull’EU-US Data Privacy Framework, per le società che vi aderiscono, o delle clausole contrattuali standard approvate dalla Commissione.</p>
+
+  <h2>I tuoi diritti</h2>
+  <p>
+    Puoi chiedere in qualsiasi momento l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità e opporti al trattamento basato sul legittimo interesse (artt. 15-22 GDPR). Puoi revocare il consenso alla newsletter con il link presente in ogni email, e quello ai cookie di statistica dal link “Preferenze cookie” in fondo a ogni pagina, senza pregiudicare la liceità del trattamento precedente. Scrivi a
+    <a href={`mailto:${CONSULENZA.emailPrivacy}`}>{CONSULENZA.emailPrivacy}</a>: rispondiamo entro un mese.
+  </p>
+  <p>Hai anche diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener" target="_blank">garanteprivacy.it</a>).</p>
+
+  <h2>Sicurezza</h2>
+  <p>Usiamo connessioni cifrate (HTTPS), accessi ai sistemi limitati alle persone autorizzate e fornitori che offrono garanzie adeguate di sicurezza.</p>
+
+  <h2>Modifiche</h2>
+  <p>Questa informativa può essere aggiornata. La data in alto indica l’ultima versione.</p>
 </TextPage>

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { SITE, CONSULENZA } from '../data/site';
+import { SITE, CONSULENZA, datiSocietari } from '../data/site';
 import { FORME, BENEFICIARI, PROVINCE } from '../data/taxonomy';
 const anno = new Date().getFullYear();
 ---
@@ -48,8 +48,7 @@ const anno = new Date().getFullYear();
 
     <div class="legal">
       <p>
-        © {anno}
-        {CONSULENZA.ragioneSociale} · {CONSULENZA.sede} · P. IVA {CONSULENZA.piva} · REA {CONSULENZA.rea}
+        © {anno} {datiSocietari()} · <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a>
       </p>
       <ul>
         <li><a href="/privacy/">Privacy</a></li>

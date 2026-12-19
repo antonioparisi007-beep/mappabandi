@@ -1,8 +1,51 @@
 ---
 import TextPage from '../layouts/TextPage.astro';
-import { Content } from '../legal/cookie.md';
+import { CONSULENZA, SITE, datiSocietari } from '../data/site';
 ---
 
-<TextPage title="Cookie policy" description="Quali cookie e strumenti di memorizzazione usa MappaBandi Campania, a cosa servono e come gestire il consenso." h1="Cookie policy" noindex>
-  <Content />
+<TextPage
+  title="Cookie policy"
+  description="Quali cookie e strumenti di memorizzazione usa MappaBandi Campania, a cosa servono e come cambiare in ogni momento le tue scelte."
+  h1="Cookie policy"
+  noindex
+>
+  <p>Questa pagina spiega quali cookie e strumenti simili usa {SITE.name}, in linea con le Linee guida del Garante per la protezione dei dati personali del 10 giugno 2021. Titolare: {datiSocietari()}. Ultimo aggiornamento: 19 dicembre 2026.</p>
+
+  <h2>Strumenti tecnici (sempre attivi)</h2>
+  <p>Servono al funzionamento del sito e non richiedono consenso.</p>
+  <table>
+    <thead><tr><th>Nome</th><th>Tipo</th><th>A cosa serve</th><th>Durata</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>mb-consent-v1</code></td>
+        <td>Memoria locale del browser, prima parte</td>
+        <td>Ricordare la tua scelta sul banner dei cookie</td>
+        <td>Finché non cancelli i dati del browser; il banner viene riproposto dopo 6 mesi</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Statistiche (solo con il tuo consenso)</h2>
+  <p>Se accetti, usiamo <strong>Google Analytics 4</strong> per capire in forma aggregata quali pagine vengono visitate. Finché non accetti, il servizio non viene nemmeno caricato.</p>
+  <ul>
+    <li>Gli usi pubblicitari sono sempre disattivati (Consent Mode di Google con <code>ad_storage</code>, <code>ad_user_data</code> e <code>ad_personalization</code> negati).</li>
+    <li>L’indirizzo IP non viene registrato in forma completa.</li>
+    <li>I dati restano in Analytics per 14 mesi.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Nome</th><th>Fornitore</th><th>A cosa serve</th><th>Durata</th></tr></thead>
+    <tbody>
+      <tr><td><code>_ga</code></td><td>Google</td><td>Distinguere i visitatori in forma pseudonima</td><td>2 anni</td></tr>
+      <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google</td><td>Mantenere lo stato della sessione</td><td>2 anni</td></tr>
+    </tbody>
+  </table>
+  <p>Google può trattare i dati negli Stati Uniti sulla base dell’EU-US Data Privacy Framework. Informazioni: <a href="https://policies.google.com/privacy?hl=it" rel="noopener" target="_blank">privacy di Google</a>.</p>
+
+  <h2>Nessun cookie di profilazione</h2>
+  <p>Il sito non usa cookie di profilazione o pubblicitari, né pulsanti social che traccino la navigazione.</p>
+
+  <h2>Come cambiare la tua scelta</h2>
+  <p>Puoi accettare o rifiutare dal banner, con la stessa facilità, e cambiare idea in qualsiasi momento dal link <strong>“Preferenze cookie”</strong> in fondo a ogni pagina. Puoi anche cancellare cookie e dati dei siti dalle impostazioni del tuo browser.</p>
+
+  <p>Per domande: <a href={`mailto:${CONSULENZA.emailPrivacy}`}>{CONSULENZA.emailPrivacy}</a>. Maggiori dettagli nella <a href="/privacy/">privacy policy</a>.</p>
 </TextPage>

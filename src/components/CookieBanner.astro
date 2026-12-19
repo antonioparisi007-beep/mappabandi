@@ -26,16 +26,20 @@ import { GA_ID } from '../data/site';
   (function () {
     var KEY = 'mb-consent-v1';
     var banner = document.getElementById('cookie-banner');
+    var SEI_MESI = 182 * 24 * 3600 * 1000;
+    // La scelta vale 6 mesi, poi il banner viene riproposto.
     function read() {
       try {
-        return localStorage.getItem(KEY);
+        var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!o || !o.v || !o.t || Date.now() - o.t > SEI_MESI) return null;
+        return o.v;
       } catch (e) {
         return null;
       }
     }
     function save(v) {
       try {
-        localStorage.setItem(KEY, v);
+        localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() }));
       } catch (e) {}
     }
     function loadGA() {

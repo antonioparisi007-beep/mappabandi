@@ -1,8 +1,41 @@
 ---
 import TextPage from '../layouts/TextPage.astro';
-import { Content } from '../legal/note-legali.md';
+import { CONSULENZA, SITE, datiSocietari } from '../data/site';
 ---
 
-<TextPage title="Note legali" description="Note legali di MappaBandi Campania: natura informativa delle schede, assenza di legami con gli enti pubblici, responsabilità e diritti." h1="Note legali" noindex>
-  <Content />
+<TextPage
+  title="Note legali"
+  description="Note legali di MappaBandi Campania: natura informativa delle schede, nessun legame con gli enti pubblici, consulenza Unica, diritti e responsabilità."
+  h1="Note legali"
+  noindex
+>
+  <p>Ultimo aggiornamento: 19 dicembre 2026.</p>
+
+  <h2>Chi gestisce il sito</h2>
+  <p>{SITE.name} è un portale informativo curato da <strong>{datiSocietari()}</strong>. Contatti: <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a>.</p>
+
+  <h2>Sito indipendente, non istituzionale</h2>
+  <p>Il sito non è collegato alla Regione Campania, a Invitalia, ai ministeri, alle Camere di Commercio, alla Commissione europea né ad altri enti pubblici, e non ne usa loghi o stemmi. Non riceve né valuta domande di agevolazione: le domande si presentano solo sulle piattaforme ufficiali degli enti.</p>
+
+  <h2>Natura delle informazioni</h2>
+  <p>Schede e guide sono <strong>sintesi informative</strong> scritte dalla redazione a partire dalle fonti ufficiali indicate in ogni pagina. Non sostituiscono bandi, decreti e altri atti ufficiali: in caso di differenza <strong>fa fede sempre il testo ufficiale</strong>. Ogni scheda riporta la data di ultima verifica, dopo la quale le informazioni possono essere cambiate. I contenuti non costituiscono consulenza legale, fiscale o finanziaria personalizzata.</p>
+
+  <h2>Consulenza</h2>
+  <p>La consulenza su bandi e agevolazioni è offerta da {CONSULENZA.brand} solo dopo un incarico scritto, con attività, tempi e compensi indicati in modo chiaro. Nessuno può garantire l’ottenimento di un contributo: la decisione spetta sempre all’ente che gestisce la misura.</p>
+  <p>{CONSULENZA.brand} non svolge attività di mediazione creditizia, riservata agli iscritti all’elenco dell’Organismo Agenti e Mediatori (art. 128-sexies del D.Lgs. 385/1993). Non mette in relazione imprese con banche o intermediari per la concessione di finanziamenti e non riceve compensi da essi. Quando una misura prevede un finanziamento bancario, l’impresa si rivolge direttamente alla banca o all’intermediario di sua scelta.</p>
+
+  <h2>Proprietà intellettuale</h2>
+  <p>Gli atti ufficiali delle pubbliche amministrazioni non sono protetti dal diritto d’autore (art. 5 della Legge 633/1941) e vengono citati e linkati. I testi originali, la grafica, il nome e il marchio del sito sono invece di {CONSULENZA.brand}: è vietato copiarli o riprodurli senza autorizzazione scritta, salvo brevi citazioni con link alla pagina.</p>
+
+  <h2>Link esterni</h2>
+  <p>Il sito rimanda a siti ufficiali e di terzi su cui non ha controllo e di cui non risponde per contenuti, disponibilità e trattamento dei dati.</p>
+
+  <h2>Limitazione di responsabilità</h2>
+  <p>La redazione si impegna a mantenere le informazioni corrette e aggiornate, ma non può escludere errori, omissioni o ritardi. Nei limiti consentiti dalla legge, {CONSULENZA.brand} non risponde di danni derivanti dall’uso delle informazioni del sito senza il controllo dei testi ufficiali. Restano ferme le responsabilità che la legge non consente di escludere.</p>
+
+  <h2>Segnalazioni</h2>
+  <p>Se trovi un dato non aggiornato o un errore, scrivi a <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a> indicando la pagina e la fonte ufficiale: verifichiamo e correggiamo.</p>
+
+  <h2>Legge applicabile</h2>
+  <p>Il sito e queste note sono regolati dalla legge italiana. Per le controversie con i consumatori è competente il foro del luogo di residenza o domicilio del consumatore.</p>
 </TextPage>

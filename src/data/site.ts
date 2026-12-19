@@ -1,7 +1,7 @@
 /**
  * Dati del sito e della società di consulenza.
- * Tutto ciò che è "DA COMPLETARE" va inserito prima del lancio
- * (dati societari obbligatori nel footer: ragione sociale, sede, P. IVA, REA).
+ * I dati societari (sede, P. IVA, REA) vanno inseriti in CONSULENZA appena disponibili:
+ * per legge devono comparire nel footer di un sito aziendale.
  */
 export const SITE = {
   /** Nome provvisorio: si cambia solo qui. */
@@ -18,15 +18,24 @@ export const SITE = {
 
 export const CONSULENZA = {
   brand: 'Unica',
-  /** DA COMPLETARE: dati societari per footer e note legali. */
-  ragioneSociale: 'Unica [forma giuridica – DA COMPLETARE]',
-  sede: '[Indirizzo sede legale – DA COMPLETARE]',
-  piva: '[P. IVA – DA COMPLETARE]',
-  rea: '[REA – DA COMPLETARE]',
-  email: '[email@dominio.it – DA COMPLETARE]',
+  /** Dati societari: lasciare vuoto finché non disponibili (il sito li mostra solo se compilati). */
+  ragioneSociale: 'Unica',
+  sede: '',
+  piva: '',
+  rea: '',
+  email: 'info@mappabandi.it',
+  emailPrivacy: 'privacy@mappabandi.it',
   telefono: '',
   whatsapp: '',
 };
+
+/** Riga dei dati societari per footer e pagine legali (solo i campi compilati). */
+export function datiSocietari(): string {
+  const c = CONSULENZA;
+  return [c.ragioneSociale, c.sede && `Sede legale: ${c.sede}`, c.piva && `P. IVA ${c.piva}`, c.rea && `REA ${c.rea}`]
+    .filter(Boolean)
+    .join(' · ');
+}
 
 /** Persona che verifica le schede (segnale di affidabilità E-E-A-T). */
 export const AUTORE = {
