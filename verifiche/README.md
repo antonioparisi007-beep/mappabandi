@@ -18,5 +18,6 @@ Ogni file di questa cartella confronta, dato per dato, la scheda con la fonte uf
 | Credito ZES Unica | 8 punti aperti | Provvedimento AdE da confermare sull'originale, soglie, intensità, esclusioni |
 
 Note:
+
 - Credito ZES: finestre ufficiali 2027 dal 31/03 al 30/05/2027; integrativa investimenti 2026 dal 3 al 17/01/2027 (a pena di decadenza). 17/01 e 30/05/2027 cadono di domenica: verificare lo slittamento.
 - Il sito dell'Agenzia delle Entrate non era raggiungibile dagli strumenti di verifica: il provvedimento prot. 3882/2026 va riletto sull'originale.
