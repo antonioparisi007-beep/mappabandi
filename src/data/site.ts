@@ -4,16 +4,16 @@
  * per legge devono comparire nel footer di un sito aziendale.
  */
 export const SITE = {
-  /** Nome provvisorio: si cambia solo qui. */
-  name: 'MappaBandi Campania',
-  shortName: 'MappaBandi',
+  /** Marchio del portale (dominio unicabandi.it). */
+  name: 'Unica Bandi',
+  shortName: 'Unica Bandi',
   tagline: 'Bandi e agevolazioni in Campania, spiegati chiaro',
   description:
     'Tutti i bandi per imprese, startup e professionisti validi in Campania: fondo perduto, finanziamenti agevolati, crediti d’imposta. Schede verificate sulle fonti ufficiali.',
   locale: 'it_IT',
   lang: 'it',
   /** Usato nei dati strutturati e nei link assoluti. */
-  url: import.meta.env.SITE ?? 'https://www.mappabandi.it',
+  url: import.meta.env.SITE ?? 'https://www.unicabandi.it',
 };
 
 export const CONSULENZA = {
@@ -23,8 +23,8 @@ export const CONSULENZA = {
   sede: '',
   piva: '',
   rea: '',
-  email: 'info@mappabandi.it',
-  emailPrivacy: 'privacy@mappabandi.it',
+  email: 'info@unicabandi.it',
+  emailPrivacy: 'privacy@unicabandi.it',
   telefono: '',
   whatsapp: '',
 };
@@ -39,7 +39,7 @@ export function datiSocietari(): string {
 
 /** Persona che verifica le schede (segnale di affidabilità E-E-A-T). */
 export const AUTORE = {
-  nome: 'Redazione MappaBandi',
+  nome: 'Redazione Unica Bandi',
   ruolo: 'Schede curate da Unica',
   bio: 'Ogni scheda è compilata e controllata dato per dato sulle fonti ufficiali (bando, decreto, FAQ) prima della pubblicazione, con il link alla fonte e la data di ultima verifica.',
 };

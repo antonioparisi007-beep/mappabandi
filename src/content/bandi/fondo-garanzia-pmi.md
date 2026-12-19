@@ -20,7 +20,7 @@ regime_aiuti: "Garanzia con calcolo dell’equivalente sovvenzione lordo (ESL): 
 link_ufficiale: "https://www.fondidigaranzia.it/conosci-il-fondo/"
 link_atto: "https://www.fondidigaranzia.it/wp-content/uploads/2026/04/Circ-1-2026-Proroga-misure-fondo-PMI.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Fondo di garanzia PMI: garanzia pubblica sui finanziamenti bancari per PMI, professionisti e start-up senza garanzie reali. Percentuali e come richiederla."
 keyword_principale: "fondo di garanzia pmi"
 keyword_secondarie: ["garanzia statale finanziamento pmi", "fondo di garanzia come funziona", "fondo di garanzia professionisti", "fondo garanzia start-up"]

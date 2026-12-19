@@ -1,9 +1,9 @@
-# MappaBandi Campania
+# Unica Bandi
 
 Portale sui bandi e le agevolazioni validi in Campania, curato da **Unica**.
 Stack: **Astro 7** (sito statico) · **Pagefind** (ricerca) · **Cloudflare Pages** + Functions (hosting e form) · **Brevo** (CRM e newsletter).
 
-> Il nome “MappaBandi” e il dominio `mappabandi.it` sono **provvisori**: si cambiano in `src/data/site.ts` e in `PUBLIC_SITE_URL`.
+> Marchio: **Unica Bandi**, dominio `unicabandi.it` (configurabili in `src/data/site.ts` e `PUBLIC_SITE_URL`).
 
 ## Avvio rapido
 
@@ -59,7 +59,7 @@ Mappa del sito: `/`, `/bandi/`, `/bandi/<slug>/`, `/fondo-perduto/` `/agevolato/
 2. Crea un API token con permesso *Cloudflare Pages: Edit*.
 3. Su GitHub, nel repository: **Settings → Secrets and variables → Actions**
    - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
-   - Variables: `PUBLIC_SITE_URL` (es. `https://www.mappabandi.it`), `PUBLIC_GA_ID` (facoltativa)
+   - Variables: `PUBLIC_SITE_URL` (es. `https://www.unicabandi.it`), `PUBLIC_GA_ID` (facoltativa)
 4. Su Cloudflare Pages → progetto → **Settings → Variables and secrets** (servono ai form):
    `BREVO_API_KEY` (secret), `BREVO_LISTA_CONTATTI`, `BREVO_LISTA_NEWSLETTER`, `BREVO_DOI_TEMPLATE_ID`, `NOTIFICA_EMAIL`, `MITTENTE_EMAIL`, `SITE_URL`.
 5. Collega il dominio in **Custom domains**.

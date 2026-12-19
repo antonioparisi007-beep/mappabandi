@@ -20,7 +20,7 @@ regime_aiuti: "Da verificare"
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche"
 link_atto: "https://www.mimit.gov.it/it/normativa/decreti-direttoriali/decreto-direttoriale-7-dicembre-2026-bonus-colonnine-domestiche-riapertura-termini-2026"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Bonus colonnine domestiche: contributo dell’80% per installare a casa o in condominio la ricarica per auto elettriche. Domande fino al 31 gennaio 2027."
 keyword_principale: "bonus colonnine domestiche"
 keyword_secondarie: ["bonus wallbox", "contributo colonnina ricarica casa", "bonus colonnine condominio", "bonus colonnine come fare domanda"]

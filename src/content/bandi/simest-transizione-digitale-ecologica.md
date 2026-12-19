@@ -20,7 +20,7 @@ regime_aiuti: "De minimis (Reg. UE 2831/2023) sia per il finanziamento sia per l
 link_ufficiale: "https://www.simest.it/per-le-imprese/finanziamenti-agevolati/finanziamenti-agevolati-internazionalizzazione/transizione-digitale-o-ecologica/"
 link_atto: "https://www.simest.it/app/uploads/2026/12/Circolare-4-394-2023-DE-26.11.2026.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Finanziamento agevolato SIMEST per imprese con vocazione internazionale che investono in transizione digitale o ecologica, con quota a fondo perduto."
 keyword_principale: "simest transizione digitale ed ecologica"
 keyword_secondarie: ["finanziamento agevolato simest", "fondo 394 simest", "finanziamenti internazionalizzazione pmi", "simest fondo perduto sud"]

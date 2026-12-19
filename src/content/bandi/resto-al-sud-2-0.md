@@ -20,7 +20,7 @@ regime_aiuti: "De minimis"
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/resto-al-sud-20"
 link_atto: "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2025-08-21&atto.codiceRedazionale=25A04699&elenco30giorni=false"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Resto al Sud 2.0 in Campania: chi può chiederlo, cosa finanzia, voucher e contributi a fondo perduto, come fare domanda a Invitalia."
 keyword_principale: "resto al sud 2.0"
 keyword_secondarie: ["resto al sud 2.0 requisiti", "resto al sud 2.0 campania", "resto al sud 2.0 come fare domanda", "fondo perduto aprire attività campania"]

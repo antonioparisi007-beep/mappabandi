@@ -1,7 +1,7 @@
-# MappaBandi Campania – istruzioni per Claude Code
+# Unica Bandi – istruzioni per Claude Code
 
 Portale sui bandi e le agevolazioni validi in Campania, curato da **Unica** (consulenza finanza agevolata). Obiettivi: traffico organico sulle ricerche dei bandi in Campania, schede chiare e affidabili, contatti per la consulenza.
-Rispondi sempre in **italiano**. Il nome "MappaBandi" e il dominio sono provvisori (`src/data/site.ts`).
+Rispondi sempre in **italiano**. Marchio "Unica Bandi", dominio unicabandi.it (`src/data/site.ts`). Sul sito compare solo la società Unica: nessun riferimento a persone fisiche o a datori di lavoro dei soci.
 
 ## Comandi
 - `npm run dev:bozze` – sviluppo con anche le bozze · `npm run dev` – come in produzione
@@ -12,7 +12,7 @@ Rispondi sempre in **italiano**. Il nome "MappaBandi" e il dominio sono provviso
 - Fonti dei dati **solo ufficiali**: Regione Campania, BURC, Sviluppo Campania, Invitalia, MIMIT, incentivi.gov.it, Agenzia delle Entrate, Gazzetta Ufficiale, Camere di Commercio, Commissione europea (più SIMEST, Fondo di garanzia, MiC per le loro misure). Testate e blog servono solo a scoprire novità.
 - **Mai inventare** importi, percentuali, scadenze o requisiti. Dato assente nella fonte → `"Da verificare"` (frontmatter) o `<span class="dv">Da verificare</span>` (testo).
 - Solo bandi **attivi e di peso**: niente misure piccole, troppo ristrette o in chiusura entro pochi giorni. I bonus piccoli ma molto cercati per privati vanno nell'area "Cittadini e famiglie" (`beneficiari: ["cittadini"]`).
-- Flusso: bozza (`verificato_da: null`) → verifica dato per dato con report in `verifiche/<slug>.md` → pubblicazione (`verificato_da: "Redazione MappaBandi"`). Nelle schede pubblicate i dati non confermati non restano come "Da verificare": si rimanda al bando ufficiale.
+- Flusso: bozza (`verificato_da: null`) → verifica dato per dato con report in `verifiche/<slug>.md` → pubblicazione (`verificato_da: "Redazione Unica Bandi"`). Nelle schede pubblicate i dati non confermati non restano come "Da verificare": si rimanda al bando ufficiale.
 - I bandi chiusi non si cancellano se già pubblicati: si aggiorna lo stato e si collegano bandi simili aperti.
 - Tono chiaro, senza burocratese; spiegare i termini tecnici al primo uso. Mai promettere l'ottenimento del contributo. Nessun logo o stemma istituzionale.
 

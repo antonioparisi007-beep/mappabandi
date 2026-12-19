@@ -20,7 +20,7 @@ regime_aiuti: "Capo A: GBER (art. 53); Capo B: GBER (art. 22) e/o de minimis; Ca
 link_ufficiale: "https://www.invitalia.it/incentivi-e-strumenti/cultura-cresce"
 link_atto: "https://europa.regione.campania.it/wp-content/uploads/2026/03/Decreto-637_approvazione-Avviso_Cultura-CRESCE.pdf"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Cultura Cresce: fondo perduto e finanziamento a tasso zero fino all’80% per imprese culturali e creative in Campania. Sportello Invitalia aperto."
 keyword_principale: "cultura cresce"
 keyword_secondarie: ["cultura cresce invitalia", "incentivi imprese culturali e creative campania", "finanziamento tasso zero imprese creative", "bando cultura cresce requisiti"]

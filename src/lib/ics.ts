@@ -29,7 +29,7 @@ export function eventoScadenza(b: Bando, site: URL): string[] {
 }
 
 export function calendario(eventi: string[][], nome: string): string {
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MappaBandi//Scadenze//IT', `X-WR-CALNAME:${esc(nome)}`, ...eventi.flat(), 'END:VCALENDAR']
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Unica Bandi//Scadenze//IT', `X-WR-CALNAME:${esc(nome)}`, ...eventi.flat(), 'END:VCALENDAR']
     .join('\r\n')
     .concat('\r\n');
 }

@@ -7,7 +7,7 @@
  *   BREVO_DOI_TEMPLATE_ID    ID template Brevo di conferma doppio opt-in
  *   NOTIFICA_EMAIL           casella di Unica che riceve le richieste
  *   MITTENTE_EMAIL           mittente verificato su Brevo
- *   SITE_URL                 es. https://www.mappabandi.it
+ *   SITE_URL                 es. https://www.unicabandi.it
  */
 export interface Env {
   BREVO_API_KEY: string;

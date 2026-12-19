@@ -20,7 +20,7 @@ regime_aiuti: "Aiuto in esenzione, non de minimis: GBER (art. 17, c. 6) per i se
 link_ufficiale: "https://www.mimit.gov.it/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini"
 link_atto: "https://www.mimit.gov.it/it/normativa/circolari-note-direttive-e-atti-di-indirizzo/circolare-direttoriale-6-dicembre-2022-n-410823-nuova-sabatini-termini-e-modalita-di-presentazione-delle-domande-per-la-concessione-e-lerogazione-dei-contributi"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Nuova Sabatini per PMI in Campania: contributo MIMIT su macchinari, impianti e software comprati con finanziamento o leasing. Requisiti e domanda."
 keyword_principale: "nuova sabatini"
 keyword_secondarie: ["nuova sabatini requisiti", "contributi macchinari pmi campania", "nuova sabatini 4.0", "nuova sabatini green"]

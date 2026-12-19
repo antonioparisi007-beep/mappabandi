@@ -20,7 +20,7 @@ regime_aiuti: "Regime istituito con DM 3 luglio 2015 e successive modifiche (DM 
 link_ufficiale: "https://www.mimit.gov.it/it/incentivi/agevolazioni-alle-imprese-per-la-diffusione-e-il-rafforzamento-dell-economia-sociale"
 link_atto: "https://www.mimit.gov.it/index.php/it/normativa/decreti-direttoriali/decreto-direttoriale-8-agosto-2022-diffusione-e-rafforzamento-delleconomia-sociale"
 ultima_verifica: 2026-12-19
-verificato_da: "Redazione MappaBandi"
+verificato_da: "Redazione Unica Bandi"
 meta_description: "Economia sociale: finanziamento allo 0,5% e fondo perduto per imprese sociali, cooperative sociali e imprese culturali. Domanda via PEC al MIMIT."
 keyword_principale: "agevolazioni economia sociale"
 keyword_secondarie: ["finanziamento imprese sociali", "agevolazioni cooperative sociali mimit", "incentivi imprese culturali e creative", "finanziamento agevolato 0,5% terzo settore"]

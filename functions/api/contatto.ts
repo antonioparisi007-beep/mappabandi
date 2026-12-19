@@ -53,7 +53,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       .map(([k, v]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(String(v))}</td></tr>`)
       .join('');
     const n = await brevo(env, '/smtp/email', {
-      sender: { email: env.MITTENTE_EMAIL, name: 'MappaBandi' },
+      sender: { email: env.MITTENTE_EMAIL, name: 'Unica Bandi' },
       to: [{ email: env.NOTIFICA_EMAIL }],
       ...(email ? { replyTo: { email, name: nome } } : {}),
       subject: `Nuova richiesta di consulenza${dati.bando ? ` – ${dati.bando}` : ''}`,
