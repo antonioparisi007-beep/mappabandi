@@ -29,4 +29,4 @@ Title ≤ 60 caratteri, meta description ≤ 155, un solo H1, BreadcrumbList ovu
 Prima di cambiare stack, URL, tassonomia o schema dati chiedi conferma ad Antonio.
 
 ## Pubblicazione
-Push su `main` → GitHub Actions (`.github/workflows/deploy.yml`) fa build e deploy su Cloudflare Pages; build automatica anche ogni giorno alle 05:17 UTC per aggiornare gli stati. Form → `functions/api/*` → Brevo (variabili d'ambiente nel README).
+Push su `main` → Cloudflare Pages (collegato al repository) pubblica il sito; GitHub Actions controlla schede e build e ogni giorno alle 05:17 UTC chiede a Cloudflare una nuova build tramite deploy hook. Form → `functions/api/*` → Brevo (variabili d'ambiente nel README).

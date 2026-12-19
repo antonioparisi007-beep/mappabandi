@@ -1,4 +1,5 @@
 ---
+import Recapito from '../components/Recapito.astro';
 import TextPage from '../layouts/TextPage.astro';
 import { CONSULENZA, SITE, datiSocietari } from '../data/site';
 const agg = '19 dicembre 2026';
@@ -14,8 +15,7 @@ const agg = '19 dicembre 2026';
 
   <h2>Titolare del trattamento</h2>
   <p>
-    Il titolare è <strong>{datiSocietari()}</strong>. Per qualsiasi richiesta sulla privacy puoi scrivere a
-    <a href={`mailto:${CONSULENZA.emailPrivacy}`}>{CONSULENZA.emailPrivacy}</a>. Il titolare non ha designato un Responsabile della protezione dei dati (DPO), non essendo obbligato a farlo.
+    Il titolare è <strong>{datiSocietari()}</strong>. Per qualsiasi richiesta sulla privacy puoi scrivere tramite <Recapito privacy />. Il titolare non ha designato un Responsabile della protezione dei dati (DPO), non essendo obbligato a farlo.
   </p>
 
   <h2>Quali dati trattiamo e perché</h2>
@@ -68,8 +68,7 @@ const agg = '19 dicembre 2026';
 
   <h2>I tuoi diritti</h2>
   <p>
-    Puoi chiedere in qualsiasi momento l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità e opporti al trattamento basato sul legittimo interesse (artt. 15-22 GDPR). Puoi revocare il consenso alla newsletter con il link presente in ogni email, e quello ai cookie di statistica dal link “Preferenze cookie” in fondo a ogni pagina, senza pregiudicare la liceità del trattamento precedente. Scrivi a
-    <a href={`mailto:${CONSULENZA.emailPrivacy}`}>{CONSULENZA.emailPrivacy}</a>: rispondiamo entro un mese.
+    Puoi chiedere in qualsiasi momento l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità e opporti al trattamento basato sul legittimo interesse (artt. 15-22 GDPR). Puoi revocare il consenso alla newsletter con il link presente in ogni email, e quello ai cookie di statistica dal link “Preferenze cookie” in fondo a ogni pagina, senza pregiudicare la liceità del trattamento precedente. Scrivi tramite <Recapito privacy />: rispondiamo entro un mese.
   </p>
   <p>Hai anche diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener" target="_blank">garanteprivacy.it</a>).</p>
 

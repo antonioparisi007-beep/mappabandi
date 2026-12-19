@@ -13,7 +13,7 @@ export const SITE = {
   locale: 'it_IT',
   lang: 'it',
   /** Usato nei dati strutturati e nei link assoluti. */
-  url: import.meta.env.SITE ?? 'https://www.unicabandi.it',
+  url: import.meta.env.SITE ?? 'https://unicabandi.pages.dev',
 };
 
 export const CONSULENZA = {
@@ -23,8 +23,9 @@ export const CONSULENZA = {
   sede: '',
   piva: '',
   rea: '',
-  email: 'info@unicabandi.it',
-  emailPrivacy: 'privacy@unicabandi.it',
+  /** Vuote finché non esiste una casella: il sito rimanda al modulo Contatti. */
+  email: '',
+  emailPrivacy: '',
   telefono: '',
   whatsapp: '',
 };

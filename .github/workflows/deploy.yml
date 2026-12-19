@@ -1,10 +1,12 @@
-# Build e pubblicazione su Cloudflare Pages:
-# - a ogni push su main (nuova scheda verificata = pubblicazione automatica);
-# - ogni giorno alle 05:17 UTC, per aggiornare gli stati (In scadenza, Chiuso) e i conti alla rovescia.
-# Segreti richiesti (Settings → Secrets and variables → Actions):
-#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
-# Variabili (stessa pagina, scheda Variables): PUBLIC_SITE_URL, PUBLIC_GA_ID (facoltativa)
-name: Build e deploy
+# La pubblicazione la fa Cloudflare Pages, collegato direttamente a questo repository:
+# ogni push su main viene pubblicato da Cloudflare (build: npm run build, cartella: dist).
+#
+# Questo workflow fa due cose:
+# 1. a ogni push controlla le schede e prova la build (se fallisce, lo vedi qui su GitHub);
+# 2. ogni giorno alle 05:17 UTC chiede a Cloudflare una nuova build, per aggiornare
+#    stati dei bandi (In scadenza, Chiuso) e conti alla rovescia.
+#    Serve il segreto CLOUDFLARE_DEPLOY_HOOK (Cloudflare Pages → Impostazioni → Build → Deploy hooks).
+name: Controllo e rebuild giornaliero
 
 on:
   push:
@@ -15,10 +17,10 @@ on:
 
 permissions:
   contents: read
-  deployments: write
 
 jobs:
-  deploy:
+  controllo:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,15 +31,18 @@ jobs:
       - run: npm ci
       - name: Controllo schede
         run: npm run verifica-bandi
-      - name: Build
+      - name: Build di prova
         run: npm run build
         env:
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
           TZ: Europe/Rome
-      - name: Deploy su Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=unicabandi --branch=main
+
+  rebuild-giornaliero:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chiedi a Cloudflare una nuova build
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Segreto CLOUDFLARE_DEPLOY_HOOK non impostato: salto."; exit 0; fi
+          curl -fsS -X POST "$HOOK"

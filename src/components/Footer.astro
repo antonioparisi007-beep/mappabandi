@@ -1,4 +1,5 @@
 ---
+import Recapito from './Recapito.astro';
 import Logo from './Logo.astro';
 import { SITE, CONSULENZA, datiSocietari } from '../data/site';
 import { FORME, BENEFICIARI, PROVINCE } from '../data/taxonomy';
@@ -48,7 +49,7 @@ const anno = new Date().getFullYear();
 
     <div class="legal">
       <p>
-        © {anno} {datiSocietari()} · <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a>
+        © {anno} {datiSocietari()}{CONSULENZA.email && <> · <Recapito /></>}
       </p>
       <ul>
         <li><a href="/privacy/">Privacy</a></li>

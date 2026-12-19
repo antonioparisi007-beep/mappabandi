@@ -1,4 +1,5 @@
 ---
+import Recapito from '../components/Recapito.astro';
 import TextPage from '../layouts/TextPage.astro';
 import FormContatto from '../components/FormContatto.astro';
 import { CONSULENZA, datiSocietari } from '../data/site';
@@ -10,7 +11,7 @@ import { CONSULENZA, datiSocietari } from '../data/site';
   h1="Contatti"
   lead="Per una consulenza, una segnalazione o una correzione su una scheda, scrivici con il modulo."
 >
-  <p><strong>{datiSocietari()}</strong><br />Email: <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a></p>
+  <p><strong>{datiSocietari()}</strong>{CONSULENZA.email && <><br />Email: <Recapito /></>}</p>
   <p class="notice">Hai trovato un dato non aggiornato in una scheda? Indicalo nel messaggio con il link alla fonte ufficiale: lo verifichiamo e correggiamo la scheda.</p>
   <div class="card" style="margin-top: 24px; padding: 24px"><FormContatto origine="contatti" /></div>
 </TextPage>

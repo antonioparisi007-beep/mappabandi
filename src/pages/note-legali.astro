@@ -1,4 +1,5 @@
 ---
+import Recapito from '../components/Recapito.astro';
 import TextPage from '../layouts/TextPage.astro';
 import { CONSULENZA, SITE, datiSocietari } from '../data/site';
 ---
@@ -12,7 +13,7 @@ import { CONSULENZA, SITE, datiSocietari } from '../data/site';
   <p>Ultimo aggiornamento: 19 dicembre 2026.</p>
 
   <h2>Chi gestisce il sito</h2>
-  <p>{SITE.name} è un portale informativo curato da <strong>{datiSocietari()}</strong>. Contatti: <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a>.</p>
+  <p>{SITE.name} è un portale informativo curato da <strong>{datiSocietari()}</strong>. Contatti: <Recapito />.</p>
 
   <h2>Sito indipendente, non istituzionale</h2>
   <p>Il sito non è collegato alla Regione Campania, a Invitalia, ai ministeri, alle Camere di Commercio, alla Commissione europea né ad altri enti pubblici, e non ne usa loghi o stemmi. Non riceve né valuta domande di agevolazione: le domande si presentano solo sulle piattaforme ufficiali degli enti.</p>
@@ -34,7 +35,7 @@ import { CONSULENZA, SITE, datiSocietari } from '../data/site';
   <p>La redazione si impegna a mantenere le informazioni corrette e aggiornate, ma non può escludere errori, omissioni o ritardi. Nei limiti consentiti dalla legge, {CONSULENZA.brand} non risponde di danni derivanti dall’uso delle informazioni del sito senza il controllo dei testi ufficiali. Restano ferme le responsabilità che la legge non consente di escludere.</p>
 
   <h2>Segnalazioni</h2>
-  <p>Se trovi un dato non aggiornato o un errore, scrivi a <a href={`mailto:${CONSULENZA.email}`}>{CONSULENZA.email}</a> indicando la pagina e la fonte ufficiale: verifichiamo e correggiamo.</p>
+  <p>Se trovi un dato non aggiornato o un errore, scrivi tramite <Recapito /> indicando la pagina e la fonte ufficiale: verifichiamo e correggiamo.</p>
 
   <h2>Legge applicabile</h2>
   <p>Il sito e queste note sono regolati dalla legge italiana. Per le controversie con i consumatori è competente il foro del luogo di residenza o domicilio del consumatore.</p>

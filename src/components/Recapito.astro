@@ -1,0 +1,10 @@
+---
+/** Mostra l'email se configurata, altrimenti rimanda al modulo Contatti. */
+import { CONSULENZA } from '../data/site';
+interface Props {
+  privacy?: boolean;
+}
+const email = Astro.props.privacy ? CONSULENZA.emailPrivacy || CONSULENZA.email : CONSULENZA.email;
+---
+
+{email ? <a href={`mailto:${email}`}>{email}</a> : <a href="/contatti/">il modulo della pagina Contatti</a>}

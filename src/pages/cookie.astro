@@ -1,4 +1,5 @@
 ---
+import Recapito from '../components/Recapito.astro';
 import TextPage from '../layouts/TextPage.astro';
 import { CONSULENZA, SITE, datiSocietari } from '../data/site';
 ---
@@ -47,5 +48,5 @@ import { CONSULENZA, SITE, datiSocietari } from '../data/site';
   <h2>Come cambiare la tua scelta</h2>
   <p>Puoi accettare o rifiutare dal banner, con la stessa facilità, e cambiare idea in qualsiasi momento dal link <strong>“Preferenze cookie”</strong> in fondo a ogni pagina. Puoi anche cancellare cookie e dati dei siti dalle impostazioni del tuo browser.</p>
 
-  <p>Per domande: <a href={`mailto:${CONSULENZA.emailPrivacy}`}>{CONSULENZA.emailPrivacy}</a>. Maggiori dettagli nella <a href="/privacy/">privacy policy</a>.</p>
+  <p>Per domande scrivi tramite <Recapito privacy />. Maggiori dettagli nella <a href="/privacy/">privacy policy</a>.</p>
 </TextPage>

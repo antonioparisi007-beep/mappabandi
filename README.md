@@ -53,18 +53,16 @@ scripts/verifica-bandi.mjs
 
 Mappa del sito: `/`, `/bandi/`, `/bandi/<slug>/`, `/fondo-perduto/` `/agevolato/` `/misto/` `/credito-imposta/` `/voucher/` `/garanzia/` `/equity/`, `/beneficiari/…`, `/settori/…`, `/province/…`, `/scadenze/` (+ `/scadenze.ics`), `/guide/…`, `/glossario/`, `/novita/`, `/verifica-requisiti/`, `/consulenza/`, `/alert/`, `/cerca/`, `/chi-siamo/`, `/metodo-e-fonti/`, `/contatti/`, `/privacy/`, `/cookie/`, `/note-legali/`, `sitemap.xml`, `robots.txt`.
 
-## Messa online (Cloudflare Pages)
+## Messa online (gratis, Cloudflare Pages)
 
-1. Su Cloudflare: **Workers & Pages → Create → Pages → Direct Upload**, nome progetto `mappabandi` (crea solo il progetto).
-2. Crea un API token con permesso *Cloudflare Pages: Edit*.
-3. Su GitHub, nel repository: **Settings → Secrets and variables → Actions**
-   - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
-   - Variables: `PUBLIC_SITE_URL` (es. `https://www.unicabandi.it`), `PUBLIC_GA_ID` (facoltativa)
-4. Su Cloudflare Pages → progetto → **Settings → Variables and secrets** (servono ai form):
-   `BREVO_API_KEY` (secret), `BREVO_LISTA_CONTATTI`, `BREVO_LISTA_NEWSLETTER`, `BREVO_DOI_TEMPLATE_ID`, `NOTIFICA_EMAIL`, `MITTENTE_EMAIL`, `SITE_URL`.
-5. Collega il dominio in **Custom domains**.
-6. Su Brevo: crea due liste, un template di conferma doppio opt-in, verifica il mittente e crea gli attributi `NOME`, `PROVINCIA`, `PROFILO`, `SETTORE`, `BANDO`.
-7. Attiva Google Search Console e invia `https://<dominio>/sitemap.xml`.
+1. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → repository `mappabandi`.
+2. Impostazioni di build: framework **Astro**, comando `npm run build`, cartella `dist`, variabile `NODE_VERSION=22`.
+3. Variabile `PUBLIC_SITE_URL` = indirizzo del sito (es. `https://unica.pages.dev`, poi il dominio definitivo).
+4. Per la build giornaliera: Cloudflare Pages → Impostazioni → Build → **Deploy hooks** → crea un hook e salvalo su GitHub come segreto `CLOUDFLARE_DEPLOY_HOOK`.
+5. Variabili per i form (Cloudflare Pages → Impostazioni → Variabili e segreti): `BREVO_API_KEY` (segreto), `BREVO_LISTA_CONTATTI`, `BREVO_LISTA_NEWSLETTER`, `BREVO_DOI_TEMPLATE_ID`, `NOTIFICA_EMAIL`, `MITTENTE_EMAIL`, `SITE_URL`.
+6. Brevo: due liste, template di conferma doppio opt-in, mittente verificato, attributi `NOME`, `PROVINCIA`, `PROFILO`, `SETTORE`, `BANDO`.
+7. Google Search Console: aggiungi la proprietà e invia `/sitemap.xml`.
+8. Quando ci sarà il dominio: Cloudflare Pages → **Custom domains**, poi aggiorna `PUBLIC_SITE_URL`.
 
 ## Da completare prima del lancio
 
