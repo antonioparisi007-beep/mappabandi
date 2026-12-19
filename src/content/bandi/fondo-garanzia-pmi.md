@@ -16,16 +16,16 @@ scadenza: null
 dotazione_eur: "Da verificare"
 importo_max_eur: "Da verificare"
 intensita: "Garanzia fino all’80% per i finanziamenti per investimento; 50% per quelli di liquidità"
-regime_aiuti: "Da verificare"
+regime_aiuti: "Garanzia con calcolo dell’equivalente sovvenzione lordo (ESL): aiuto de minimis o in esenzione (Reg. UE 651/2014), secondo il caso"
 link_ufficiale: "https://www.fondidigaranzia.it/conosci-il-fondo/"
-link_atto: "https://www.fondidigaranzia.it/prorogate-per-il-2026-le-modalita-di-funzionamento-del-fondo-di-garanzia/"
+link_atto: "https://www.fondidigaranzia.it/wp-content/uploads/2026/04/Circ-1-2026-Proroga-misure-fondo-PMI.pdf"
 ultima_verifica: 2026-12-19
 verificato_da: null
 meta_description: "Fondo di garanzia PMI: garanzia pubblica sui finanziamenti bancari per PMI, professionisti e start-up senza garanzie reali. Percentuali e come richiederla."
 keyword_principale: "fondo di garanzia pmi"
 keyword_secondarie: ["garanzia statale finanziamento pmi", "fondo di garanzia come funziona", "fondo di garanzia professionisti", "fondo garanzia start-up"]
 sintesi: "Garanzia pubblica che sostituisce le garanzie reali o personali chieste dalle banche, per aiutare PMI e professionisti a ottenere credito."
-beneficiari_testo: "Microimprese, PMI, professionisti, start-up e, dal 2026, enti del Terzo settore"
+beneficiari_testo: "Microimprese, PMI, professionisti, start-up e, dal 21 settembre 2026, enti del Terzo settore ed enti religiosi (sezione speciale)"
 documenti:
   - titolo: "Conosci il Fondo (pagina ufficiale)"
     url: "https://www.fondidigaranzia.it/conosci-il-fondo/"
@@ -35,20 +35,26 @@ documenti:
     url: "https://www.fondidigaranzia.it/presentazione-domanda-online/"
   - titolo: "Normativa e modulistica"
     url: "https://www.fondidigaranzia.it/normativa-e-modulistica/"
-  - titolo: "Banche e confidi convenzionati"
-    url: "https://www.fondidigaranzia.it/servizi-online-per-le-imprese/banche-e-confidi-convenzionati/"
+  - titolo: "Circolare MCC n. 1/2026 (proroga delle misure fino al 31/12/2026)"
+    url: "https://www.fondidigaranzia.it/wp-content/uploads/2026/04/Circ-1-2026-Proroga-misure-fondo-PMI.pdf"
+  - titolo: "Circolare MCC n. 6/2026 (Sezione speciale Enti del Terzo settore)"
+    url: "https://www.fondidigaranzia.it/wp-content/uploads/2026/09/20260921_circolare-n.-6-2026_sezione-ETS.pdf"
+  - titolo: "Il Fondo apre agli enti del Terzo settore e agli enti religiosi (21 settembre 2026)"
+    url: "https://www.fondidigaranzia.it/il-fondo-di-garanzia-apre-agli-enti-del-terzo-settore-e-agli-enti-religiosi/"
+  - titolo: "Disposizioni operative, Parte X: calcolo dell’ESL (in vigore dal 1° dicembre 2026)"
+    url: "https://www.fondidigaranzia.it/wp-content/uploads/2026/11/202612_Disposizioni_Operative_FdG_Parte_X.pdf"
 ---
 
-> **Nota sui tempi.** Le percentuali di garanzia in vigore nel 2026 derivano da una disciplina transitoria prorogata fino al **31 dicembre 2026**. Alla data di verifica il sito del Fondo non riporta ancora una proroga o nuove regole per il 2027: va ricontrollato prima di pubblicare e a ridosso della scadenza.
+> **Nota sui tempi.** Le percentuali di garanzia in vigore nel 2026 derivano da una disciplina transitoria prorogata fino al **31 dicembre 2026** (DL 200/2025, art. 14, comma 1). Al 19 dicembre 2026 il sito del Fondo (ultime notizie del 18 dicembre) e la pagina MIMIT non riportano una proroga né nuove regole per il 2027: vanno ricontrollati prima di pubblicare e a ridosso della scadenza.
 
 ## Chi può partecipare
 
 - **Microimprese, piccole e medie imprese (PMI)** iscritte al Registro delle imprese;
-- **professionisti** titolari di partita IVA, iscritti a un ordine o a un’associazione professionale riconosciuta ai sensi della legge 4/2013;
+- **professionisti** titolari di partita IVA, compresi quelli iscritti a ordini o associazioni professionali;
 - start-up, PMI innovative e incubatori certificati, con condizioni dedicate;
-- enti del **Terzo settore** ed enti religiosi: il sito segnala l’apertura del Fondo a questi soggetti nel settembre 2026 <span class="dv">Da verificare: condizioni e decorrenza</span>.
+- enti del **Terzo settore** ed enti religiosi, tramite una sezione speciale operativa dal 21 settembre 2026: gli enti del Terzo settore devono essere iscritti al RUNTS e non al REA; gli enti religiosi devono essere civilmente riconosciuti e non iscritti né al RUNTS né al REA. Per questi enti la garanzia è all’80% (anche sulla liquidità), gratuita, fino a 60.000 € per singola operazione e senza modello di valutazione; la dotazione della sezione è di 10 milioni di euro.
 
-Sono previsti settori esclusi, tra cui le attività finanziarie e assicurative <span class="dv">Da verificare: elenco completo delle esclusioni</span>.
+Il Fondo interviene in quasi tutti i settori, con poche eccezioni, tra cui le attività finanziarie e assicurative <span class="dv">Da verificare: elenco completo delle esclusioni</span>.
 
 ## Cosa finanzia
 
@@ -59,7 +65,7 @@ Il sito indica due categorie di operazioni:
 - finanziamenti per **investimento**;
 - finanziamenti per **liquidità**.
 
-<span class="dv">Da verificare: importo massimo garantito per impresa e durata minima delle operazioni</span>
+Il Fondo garantisce qualsiasi operazione finanziaria per l’attività d’impresa, a breve o a medio-lungo termine. <span class="dv">Da verificare: importo massimo garantito per impresa e durata minima delle operazioni</span>
 
 ## L’agevolazione
 
@@ -71,11 +77,12 @@ Secondo la disciplina transitoria 2026, prorogata dal decreto-legge 200/2025 (ar
 | Finanziamenti per liquidità | garanzia al 50% |
 | Operazioni Nuova Sabatini, importo ridotto e microcredito | 80% |
 | Start-up, start-up innovative, PMI innovative e incubatori certificati | 80% |
+| Enti del Terzo settore ed enti religiosi (sezione speciale, fino a 60.000 € a operazione) | 80% |
 
 Quando la richiesta passa da un **Confidi** (consorzio di garanzia), il Confidi garantisce per primo e chiede al Fondo la **controgaranzia** o riassicurazione, con percentuali dedicate (per esempio riassicurazione all’80% della garanzia del Confidi, non superiore all’80% del finanziamento).
 
-- **Costi per l’impresa:** <span class="dv">Da verificare</span> (la pagina consultata non li indica).
-- **Regime di aiuto e cumulabilità:** <span class="dv">Da verificare</span>
+- **Costi per l’impresa:** <span class="dv">Da verificare</span> (le pagine ufficiali consultate non li indicano; tassi e condizioni del finanziamento si negoziano con la banca). Per gli enti del Terzo settore la garanzia è gratuita.
+- **Regime di aiuto:** la garanzia è un aiuto il cui valore si misura con l’**equivalente sovvenzione lordo (ESL)**; le Disposizioni operative (Parte X, in vigore dal 1° dicembre 2026) prevedono il calcolo per l’assorbimento del *de minimis* e per gli aiuti in esenzione ai sensi del Reg. UE 651/2014. <span class="dv">Da verificare: cumulabilità</span>
 
 ## Come fare domanda
 
@@ -84,18 +91,19 @@ L’impresa **non presenta la richiesta direttamente al Fondo**. Le strade sono 
 1. rivolgersi a una **banca** (o altro intermediario) chiedendo che il finanziamento sia assistito dalla garanzia del Fondo: è la banca a gestire la richiesta sul Portale FdG banche;
 2. rivolgersi a un **Confidi**, che garantisce l’operazione e chiede la controgaranzia al Fondo.
 
-Il Consiglio di gestione delibera due volte a settimana e l’impresa è informata via e-mail sia della presentazione sia dell’esito. Sul sito è disponibile l’elenco di banche e Confidi convenzionati.
+La richiesta è presentata dal soggetto finanziatore sul **Portale FdG banche**, con credenziali richieste in anticipo: per la garanzia diretta da banche e altri intermediari finanziari, per la riassicurazione da Confidi e altri intermediari garanti.
 
 ## Tempi
 
 - **Apertura:** il Fondo è operativo, senza finestre di apertura: le richieste si presentano quando si chiede il finanziamento.
 - **Scadenza:** non c’è una scadenza della misura, ma le **modalità di funzionamento 2026** sono prorogate fino al 31 dicembre 2026. <span class="dv">Da verificare: regole dal 1° gennaio 2027</span>
-- **Valutazione:** delibera del Consiglio di gestione due volte a settimana.
+- **Valutazione:** <span class="dv">Da verificare: tempi di delibera</span>
 
 ## Documenti ufficiali
 
 - Pagina “Conosci il Fondo” e notizia di proroga per il 2026 (link in alto).
-- Circolari del gestore Mediocredito Centrale n. 21/2023, n. 20/2024 e n. 1/2026 richiamate dalla notizia di proroga <span class="dv">Da verificare: link diretto ai testi</span>.
+- Circolare del gestore Mediocredito Centrale n. 1/2026 (proroga fino al 31/12/2026), che rinvia alle circolari n. 21/2023 e n. 20/2024 <span class="dv">Da verificare: link diretto a queste due circolari</span>.
+- Circolare n. 6/2026 sulla sezione speciale Enti del Terzo settore e Parte X delle Disposizioni operative (elenco qui sotto).
 - Sezione “Normativa e modulistica” e pagina sulla presentazione della domanda online.
 
 ## Domande frequenti
@@ -115,7 +123,7 @@ No. La banca decide comunque se concedere il finanziamento. La garanzia riduce i
 <details>
 <summary>Possono usarla anche i liberi professionisti?</summary>
 
-Sì, se titolari di partita IVA e iscritti a un ordine o a un’associazione professionale riconosciuta ai sensi della legge 4/2013.
+Sì, se titolari di partita IVA: la pagina del Fondo include anche i professionisti iscritti a ordini o associazioni professionali.
 </details>
 
 <details>
