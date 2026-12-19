@@ -1,0 +1,130 @@
+---
+/**
+ * Form breve di contatto: nome + email O telefono.
+ * Usato a metà delle schede bando e alla fine del questionario "Scopri il bando che fa per te".
+ */
+import { FORM_ENDPOINTS } from '../data/site';
+interface Props {
+  titolo?: string;
+  testo?: string;
+  bando?: string;
+  bandoTitolo?: string;
+  origine: string;
+  /** id univoco se nella pagina ci sono più form */
+  id?: string;
+}
+const {
+  titolo = 'Vuoi una consulenza su questo bando?',
+  testo = 'Lasciaci nome ed email o telefono: un consulente ti ricontatta per verificare i requisiti sul tuo caso. Gratis e senza impegno.',
+  bando = '',
+  bandoTitolo = '',
+  origine,
+  id = 'lead',
+} = Astro.props;
+---
+
+<aside class="lead-box" aria-labelledby={`${id}-titolo`} data-lead data-pagefind-ignore>
+  <div class="intro">
+    <h2 id={`${id}-titolo`}>{titolo}</h2>
+    <p>{testo}</p>
+  </div>
+  <form method="post" action={FORM_ENDPOINTS.contatto} novalidate>
+    <input type="hidden" name="origine" value={origine} />
+    <input type="hidden" name="bando" value={bando} data-lead-bando />
+    <input type="hidden" name="messaggio" value={bandoTitolo ? `Richiesta di consulenza sul bando: ${bandoTitolo}` : 'Richiesta di consulenza'} data-lead-msg />
+    <div class="hp" aria-hidden="true"><label>Non compilare <input type="text" name="sito_web" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="fields">
+      <div class="field">
+        <label for={`${id}-nome`}>Nome</label>
+        <input id={`${id}-nome`} name="nome" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-contatto`}>Email o telefono</label>
+        <input id={`${id}-contatto`} name="contatto" autocomplete="email" inputmode="email" required placeholder="nome@email.it o 333 1234567" />
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="privacy" value="si" required />
+      <span>Acconsento al trattamento dei dati per essere ricontattato, come descritto nell’<a href="/privacy/" target="_blank">informativa privacy</a>.</span>
+    </label>
+    <button type="submit" class="btn btn--primary">Richiedi la consulenza</button>
+    <p class="msg" role="status" aria-live="polite" hidden></p>
+  </form>
+</aside>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const TEL = /^\+?[\d\s./-]{8,18}$/;
+  document.querySelectorAll<HTMLElement>('[data-lead]').forEach((box) => {
+    const form = box.querySelector('form')!;
+    const msg = box.querySelector<HTMLElement>('.msg')!;
+    const btn = form.querySelector<HTMLButtonElement>('button')!;
+    const show = (t: string, ok = false) => {
+      msg.textContent = t;
+      msg.hidden = false;
+      msg.className = `msg notice ${ok ? '' : 'notice--warn'}`;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const nome = String(fd.get('nome') ?? '').trim();
+      const contatto = String(fd.get('contatto') ?? '').trim();
+      if (!nome) return show('Scrivi il tuo nome.');
+      if (!EMAIL.test(contatto) && !TEL.test(contatto)) return show('Inserisci un’email valida o un numero di telefono.');
+      if (!fd.get('privacy')) return show('Serve il consenso per poterti ricontattare.');
+      btn.disabled = true;
+      btn.textContent = 'Invio…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.errore || 'Invio non riuscito');
+        form.querySelectorAll('input:not([type=hidden]), button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+        show(`Grazie ${nome}! Ti ricontattiamo entro 2 giorni lavorativi.`, true);
+        btn.textContent = 'Richiesta inviata';
+      } catch (ex) {
+        btn.disabled = false;
+        btn.textContent = 'Richiedi la consulenza';
+        show(`${(ex as Error).message}. Riprova oppure usa la pagina Contatti.`);
+      }
+    });
+  });
+</script>
+
+<style>
+  .lead-box {
+    display: grid;
+    gap: 16px;
+    margin: 32px 0;
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--c-accent-100);
+    border: 1px solid #f6cfb9;
+  }
+  .lead-box h2 {
+    font-size: 1.25rem;
+    margin: 0 0 6px;
+    padding: 0;
+  }
+  .intro p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .fields {
+    display: grid;
+    gap: 0 12px;
+  }
+  @media (min-width: 640px) {
+    .fields {
+      grid-template-columns: 1fr 1.3fr;
+    }
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  .check {
+    font-size: 0.875rem;
+  }
+  .msg {
+    margin: 12px 0 0;
+  }
+</style>

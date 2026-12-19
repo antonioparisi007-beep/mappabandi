@@ -23,11 +23,12 @@ for (const f of files) {
   const mancanti = OBBLIGATORI.filter((k) => !get(k) && !new RegExp(`^${k}:`, 'm').test(fm));
   const problemi = [];
   if (get('slug') !== f.replace(/\.md$/, '')) problemi.push('slug diverso dal nome file');
+  if (get('meta_description').length > 155) problemi.push(`meta_description di ${get('meta_description').length} caratteri (max 155)`);
   if (mancanti.length) problemi.push(`campi mancanti: ${mancanti.join(', ')}`);
   if (verificato && (get('link_ufficiale') === 'Da verificare' || get('link_atto') === 'Da verificare')) problemi.push('verificata ma senza link ufficiale/atto');
   const giorni = Math.round((Date.now() - new Date(get('ultima_verifica')).getTime()) / 864e5);
   if (verificato && giorni > 30 && ['aperto', 'in-scadenza', 'in-arrivo'].includes(get('stato'))) problemi.push(`ultima verifica ${giorni} giorni fa: ricontrollare`);
-  if (verificato && problemi.some((p) => !p.startsWith('ultima'))) bloccanti++;
+  if (problemi.some((p) => p.startsWith('meta_description')) || (verificato && problemi.some((p) => !p.startsWith('ultima')))) bloccanti++;
   righe.push({ f, stato: get('stato'), verificato, dvCampi, dvTesto, problemi });
 }
 

@@ -30,6 +30,7 @@ export async function brevo(env: Env, path: string, body: unknown): Promise<Resp
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const TEL_RE = /^\+?[\d\s./-]{8,18}$/;
 
 export function campo(fd: FormData, nome: string, max = 500): string {
   return String(fd.get(nome) ?? '').trim().slice(0, max);

@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import BandoCard from '../../components/BandoCard.astro';
 import CtaConsulenza from '../../components/CtaConsulenza.astro';
+import LeadBreve from '../../components/LeadBreve.astro';
 import { FORME, BENEFICIARI, SETTORI, TERRITORI, PROVINCE, MODALITA, REGIMI, label } from '../../data/taxonomy';
 import { AUTORE, SITE } from '../../data/site';
 import {
@@ -203,6 +204,30 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 
         <div class="prose">
           <Content />
+
+          <div id="lead-scheda">
+            <LeadBreve
+              origine="scheda-meta-pagina"
+              bando={bando.id}
+              bandoTitolo={d.titolo}
+              titolo={`Vuoi partecipare a ${d.titolo}?`}
+              testo="Lasciaci nome ed email o telefono: un consulente di Unica ti ricontatta per verificare i requisiti sul tuo caso e dirti cosa serve. Gratis e senza impegno."
+            />
+          </div>
+          <script is:inline>
+            // Sposta il box a metà scheda (prima di "Come fare domanda", o del secondo H2 dopo la metà). Senza JS resta qui.
+            (function () {
+              var box = document.getElementById('lead-scheda');
+              var prose = box && box.parentElement;
+              if (!prose) return;
+              var target = prose.querySelector('h2#come-fare-domanda');
+              if (!target) {
+                var h2 = [].slice.call(prose.querySelectorAll(':scope > h2'));
+                target = h2[Math.floor(h2.length / 2)];
+              }
+              if (target) prose.insertBefore(box, target);
+            })();
+          </script>
 
           <h2 id="fonti">Fonti ufficiali consultate</h2>
           {

@@ -23,7 +23,7 @@ Il **finanziamento agevolato** è un prestito con condizioni più favorevoli del
 
 ### Misto
 
-Nei bandi **misti** una parte dell'aiuto è a fondo perduto e un'altra è finanziamento agevolato. Le quote cambiano da bando a bando e vanno lette sull'avviso. Li trovi nella pagina [Bandi misti](/misto/); un esempio è [Scoperta imprenditoriale](/bandi/scoperta-imprenditoriale/).
+Nei bandi **misti** una parte dell'aiuto è a fondo perduto e un'altra è finanziamento agevolato. Le quote cambiano da bando a bando e vanno lette sull'avviso. Li trovi nella pagina [Bandi misti](/misto/) e nel [catalogo con i filtri](/bandi/?forma=misto).
 
 ## E le altre forme?
 

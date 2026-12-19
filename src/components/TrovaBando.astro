@@ -1,0 +1,519 @@
+---
+/**
+ * "Scopri il bando che fa per te": 5 domande a scelta multipla, una alla volta.
+ * Alla fine mostra i bandi attivi più adatti e il form breve per la consulenza.
+ * Tutto lato client, nessun dato inviato finché l'utente non compila il form.
+ */
+import LeadBreve from './LeadBreve.astro';
+import { FORME, STATI, label } from '../data/taxonomy';
+import { getBandi, isAttivo, statoEffettivo, testoScadenza } from '../lib/bandi';
+
+interface Props {
+  /** h2 in home, h1 nella pagina dedicata */
+  livelloTitolo?: 'h1' | 'h2';
+  id?: string;
+}
+const { livelloTitolo = 'h2', id = 'trova' } = Astro.props;
+const H = livelloTitolo;
+
+const bandi = (await getBandi()).filter(isAttivo).map((b) => ({
+  id: b.id,
+  titolo: b.data.titolo,
+  ente: b.data.ente,
+  sintesi: b.data.sintesi ?? '',
+  beneficiari: b.data.beneficiari,
+  obiettivi: b.data.obiettivi,
+  settori: b.data.settori,
+  forme: b.data.forma_aiuto,
+  formeLabel: b.data.forma_aiuto.map((f) => label(FORME, f)).join(' · '),
+  territori: b.data.territori,
+  stato: statoEffettivo(b),
+  statoLabel: STATI[statoEffettivo(b)].label,
+  tone: STATI[statoEffettivo(b)].tone,
+  scadenza: testoScadenza(b),
+  importo: b.data.importo_max_eur,
+}));
+
+const domande = [
+  {
+    key: 'profilo',
+    testo: 'Chi sei?',
+    aiuto: 'Scegli la situazione che ti descrive meglio oggi.',
+    opzioni: [
+      ['aspiranti-imprenditori', 'Voglio avviare un’attività'],
+      ['startup', 'Ho una startup'],
+      ['pmi', 'Ho una micro, piccola o media impresa'],
+      ['professionisti', 'Sono un libero professionista'],
+      ['imprese-agricole', 'Ho un’impresa agricola'],
+      ['terzo-settore', 'Ente del terzo settore'],
+      ['grandi-imprese', 'Grande impresa'],
+    ],
+  },
+  {
+    key: 'provincia',
+    testo: 'Dove si trova (o si troverà) l’attività?',
+    aiuto: 'Alcuni bandi valgono solo in una provincia, ad esempio quelli delle Camere di Commercio.',
+    opzioni: [
+      ['napoli', 'Napoli'],
+      ['salerno', 'Salerno'],
+      ['caserta', 'Caserta'],
+      ['avellino', 'Avellino'],
+      ['benevento', 'Benevento'],
+      ['campania', 'In Campania, non ho ancora deciso dove'],
+    ],
+  },
+  {
+    key: 'obiettivo',
+    testo: 'Cosa vuoi finanziare?',
+    aiuto: 'Indica la spesa principale del tuo progetto.',
+    opzioni: [
+      ['avvio-attivita', 'Avviare una nuova attività'],
+      ['investimenti', 'Macchinari, attrezzature, locali'],
+      ['digitalizzazione', 'Digitale, software, e-commerce'],
+      ['energia', 'Fotovoltaico ed efficienza energetica'],
+      ['assunzioni-formazione', 'Assunzioni e formazione'],
+      ['internazionalizzazione', 'Export e fiere'],
+      ['ricerca-sviluppo', 'Ricerca e innovazione'],
+      ['liquidita-garanzie', 'Liquidità e accesso al credito'],
+    ],
+  },
+  {
+    key: 'compagine',
+    testo: 'Com’è composta l’impresa (o il team)?',
+    aiuto: 'Molti bandi danno condizioni migliori a giovani e donne.',
+    opzioni: [
+      ['giovani', 'In maggioranza under 35'],
+      ['donne', 'In maggioranza donne'],
+      ['entrambi', 'Giovani e donne'],
+      ['nessuno', 'Nessuna delle due'],
+    ],
+  },
+  {
+    key: 'forma',
+    testo: 'Che tipo di aiuto preferisci?',
+    aiuto: 'Il fondo perduto non si restituisce; il finanziamento agevolato sì, ma a tasso zero o ridotto.',
+    opzioni: [
+      ['fondo-perduto', 'Fondo perduto'],
+      ['agevolato', 'Finanziamento a tasso zero o agevolato'],
+      ['credito-imposta', 'Credito d’imposta'],
+      ['qualsiasi', 'Mi va bene qualsiasi forma'],
+    ],
+  },
+];
+---
+
+<section class="trova" id={id} aria-labelledby={`${id}-titolo`} data-trova data-pagefind-ignore>
+  <div class="head">
+    <p class="eyebrow">Questionario gratuito · 1 minuto</p>
+    <H id={`${id}-titolo`} class="titolo">Scopri il bando che fa per te</H>
+    <p class="sub">Cinque domande a scelta multipla: ti mostriamo i bandi aperti in Campania più adatti al tuo profilo.</p>
+  </div>
+
+  <div class="box">
+    <div class="progress" aria-hidden="true"><span data-bar></span></div>
+
+    {
+      domande.map((d, i) => (
+        <fieldset class="step" data-step={i} hidden={i !== 0}>
+          <legend>
+            <span class="count">
+              Domanda {i + 1} di {domande.length}
+            </span>
+            <span class="q" tabindex="-1" data-q>
+              {d.testo}
+            </span>
+          </legend>
+          <p class="aiuto">{d.aiuto}</p>
+          <div class="opts">
+            {d.opzioni.map(([v, l]) => (
+              <button type="button" class="opt" data-key={d.key} data-value={v} aria-pressed="false">
+                {l}
+              </button>
+            ))}
+          </div>
+          {i > 0 && (
+            <button type="button" class="back" data-back>
+              ← Indietro
+            </button>
+          )}
+        </fieldset>
+      ))
+    }
+
+    <div class="risultati" data-risultati hidden tabindex="-1">
+      <p class="count">Ecco cosa abbiamo trovato</p>
+      <h3 class="q" data-res-titolo></h3>
+      <p class="aiuto" data-res-nota></p>
+      <ol class="lista" data-lista></ol>
+      <div class="azioni">
+        <a class="btn btn--secondary" href="/bandi/" data-catalogo>Vedi tutti i bandi con questi filtri</a>
+        <button type="button" class="back" data-restart>↺ Ricomincia</button>
+      </div>
+    </div>
+    <noscript><p>Il questionario richiede JavaScript. Usa il <a href="/bandi/">catalogo con i filtri</a>.</p></noscript>
+  </div>
+
+  <div class="lead-wrap" data-lead-wrap hidden>
+    <LeadBreve
+      id={`${id}-lead`}
+      origine="questionario"
+      titolo="Vuoi che verifichiamo per te?"
+      testo="Un consulente controlla i requisiti sul testo ufficiale dei bandi trovati e ti dice se e come partecipare. Lasciaci nome ed email o telefono."
+    />
+  </div>
+</section>
+
+<script is:inline define:vars={{ bandi, domande, rootId: id }}>
+  (function () {
+    var root = document.getElementById(rootId);
+    if (!root) return;
+    var steps = [].slice.call(root.querySelectorAll('[data-step]'));
+    var bar = root.querySelector('[data-bar]');
+    var res = root.querySelector('[data-risultati]');
+    var lista = root.querySelector('[data-lista]');
+    var leadWrap = root.querySelector('[data-lead-wrap]');
+    var risposte = {};
+    var cur = 0;
+    var preBando = new URLSearchParams(location.search).get('bando');
+    var pre = preBando && bandi.find(function (b) { return b.id === preBando; });
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function label(key, v) {
+      var d = domande.find(function (x) { return x.key === key; });
+      var o = d && d.opzioni.find(function (x) { return x[0] === v; });
+      return o ? o[1] : v;
+    }
+    function go(i, focus) {
+      cur = i;
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      res.hidden = i < steps.length;
+      leadWrap.hidden = i < steps.length;
+      bar.style.width = Math.round((Math.min(i, steps.length) / steps.length) * 100) + '%';
+      if (focus) {
+        var q = i < steps.length ? steps[i].querySelector('[data-q]') : res;
+        if (q) q.focus({ preventScroll: true });
+        var top = root.getBoundingClientRect().top + window.scrollY - 90;
+        if (root.getBoundingClientRect().top < 0) window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+
+    var COMPAT = {
+      'aspiranti-imprenditori': ['aspiranti-imprenditori', 'startup'],
+      startup: ['startup', 'pmi', 'aspiranti-imprenditori'],
+      pmi: ['pmi'],
+      professionisti: ['professionisti'],
+      'imprese-agricole': ['imprese-agricole'],
+      'terzo-settore': ['terzo-settore'],
+      'grandi-imprese': ['grandi-imprese'],
+    };
+
+    function calcola() {
+      var r = risposte;
+      var giovane = r.compagine === 'giovani' || r.compagine === 'entrambi';
+      var donna = r.compagine === 'donne' || r.compagine === 'entrambi';
+      return bandi
+        .map(function (b) {
+          var terr = r.provincia === 'campania' || b.territori.indexOf('campania') > -1 || b.territori.indexOf(r.provincia) > -1;
+          if (!terr) return null;
+          var prof = (COMPAT[r.profilo] || []).some(function (x) { return b.beneficiari.indexOf(x) > -1; });
+          if (!prof) return null;
+          // Bandi riservati ai giovani (giovani tra i beneficiari, senza imprese già avviate)
+          var soloGiovani = b.beneficiari.indexOf('giovani') > -1 && ['pmi', 'startup', 'grandi-imprese'].every(function (x) { return b.beneficiari.indexOf(x) === -1; });
+          if (soloGiovani && !giovane) return null;
+          var p = 1, motivi = [];
+          var iob = b.obiettivi.indexOf(r.obiettivo);
+          if (iob > -1) { p += iob === 0 ? 6 : 3; motivi.push('finanzia ' + label('obiettivo', r.obiettivo).toLowerCase()); }
+          // Bandi di un solo settore: penalizzati se il settore non è quello legato all'obiettivo scelto
+          var SETT = { digitalizzazione: 'digitale', energia: 'energia-ambiente', 'ricerca-sviluppo': 'ricerca-innovazione' };
+          if (b.settori.length === 1 && b.settori[0] !== SETT[r.obiettivo] && r.profilo !== 'imprese-agricole') p -= 3;
+          if (r.forma !== 'qualsiasi') {
+            if (b.forme.indexOf(r.forma) > -1 || (r.forma === 'fondo-perduto' && (b.forme.indexOf('misto') > -1 || b.forme.indexOf('voucher') > -1))) { p += 2; motivi.push(label('forma', r.forma).toLowerCase()); }
+            else if (r.forma === 'agevolato' && b.forme.indexOf('misto') > -1) { p += 2; motivi.push('include un finanziamento agevolato'); }
+          }
+          if (giovane && b.beneficiari.indexOf('giovani') > -1) { p += 1; motivi.push('pensato anche per gli under 35'); }
+          if (donna && b.beneficiari.indexOf('donne') > -1) { p += 1; motivi.push('condizioni dedicate alle donne'); }
+          if (b.stato !== 'in-arrivo') p += 1;
+          return { b: b, p: p, motivi: motivi };
+        })
+        .filter(Boolean)
+        .sort(function (a, b) { return b.p - a.p; })
+        .filter(function (x, i, arr) {
+          // Se ci sono almeno 3 bandi pertinenti, nascondi quelli senza alcun motivo di corrispondenza
+          var pertinenti = arr.filter(function (y) { return y.motivi.length; }).length;
+          return pertinenti < 3 || x.motivi.length > 0;
+        });
+    }
+
+    function mostraRisultati() {
+      var out = calcola();
+      var titolo = root.querySelector('[data-res-titolo]');
+      var nota = root.querySelector('[data-res-nota]');
+      titolo.textContent = out.length
+        ? out.length === 1 ? 'Un bando può fare al caso tuo' : out.length + ' bandi possono fare al caso tuo'
+        : 'Nessun bando aperto corrisponde alle tue risposte';
+      var testoNota = out.length
+        ? 'Ordinati dal più adatto. È un primo orientamento: i requisiti vanno verificati sul testo ufficiale.'
+        : 'Succede spesso: i bandi escono di continuo. Lasciaci un contatto e ti avvisiamo, oppure attiva gli alert gratuiti.';
+      if (pre) {
+        var dentro = out.some(function (x) { return x.b.id === pre.id; });
+        testoNota = (dentro
+          ? '✓ ' + pre.titolo + ' è tra i bandi compatibili con le tue risposte. '
+          : '✗ Dalle tue risposte ' + pre.titolo + ' non sembra adatto: guarda le alternative. ') + testoNota;
+      }
+      nota.textContent = testoNota;
+      lista.innerHTML = out.slice(0, 6).map(function (x, i) {
+        var b = x.b;
+        return '<li class="ris' + (i === 0 ? ' top' : '') + '">' +
+          (i === 0 && out.length > 1 ? '<span class="best">Il più adatto</span>' : '') +
+          '<p class="meta"><span class="badge badge--' + esc(b.tone) + '">' + esc(b.statoLabel) + '</span> ' + esc(b.ente) + '</p>' +
+          '<h4><a href="/bandi/' + esc(b.id) + '/">' + esc(b.titolo) + '</a></h4>' +
+          '<p>' + esc(b.sintesi) + '</p>' +
+          (x.motivi.length ? '<p class="motivi">Perché: ' + esc(x.motivi.join(', ')) + '</p>' : '') +
+          '<p class="fatti">' + esc(b.formeLabel) + ' · Scadenza: ' + esc(b.scadenza) + '</p></li>';
+      }).join('') || '<li class="ris"><p><a href="/alert/">Attiva gli alert gratuiti</a> per sapere quando esce un bando adatto.</p></li>';
+
+      var params = new URLSearchParams();
+      if (r('provincia') && r('provincia') !== 'campania') params.set('territori', r('provincia'));
+      var compat = { 'aspiranti-imprenditori': 'aspiranti-imprenditori', startup: 'startup', pmi: 'pmi', professionisti: 'professionisti', 'imprese-agricole': 'imprese-agricole', 'terzo-settore': 'terzo-settore', 'grandi-imprese': 'grandi-imprese' };
+      params.set('beneficiari', compat[r('profilo')]);
+      params.set('stato', 'aperto,in-scadenza,in-arrivo');
+      root.querySelector('[data-catalogo]').href = '/bandi/?' + params.toString();
+
+      // Precompila il form breve con le risposte, così il consulente ha già il quadro.
+      var riepilogo = domande.map(function (d) { return d.testo + ' ' + label(d.key, risposte[d.key]); }).join(' | ');
+      leadWrap.querySelector('[data-lead-msg]').value = 'Questionario "Scopri il bando": ' + riepilogo +
+        (out.length ? ' | Bandi suggeriti: ' + out.slice(0, 3).map(function (x) { return x.b.titolo; }).join(', ') : '');
+      leadWrap.querySelector('[data-lead-bando]').value = pre ? pre.id : out[0] ? out[0].b.id : '';
+    }
+    function r(k) { return risposte[k]; }
+
+    root.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!(t instanceof Element)) return;
+      var opt = t.closest('.opt');
+      if (opt) {
+        var step = opt.closest('[data-step]');
+        step.querySelectorAll('.opt').forEach(function (o) { o.setAttribute('aria-pressed', String(o === opt)); });
+        risposte[opt.dataset.key] = opt.dataset.value;
+        var next = cur + 1;
+        if (next >= steps.length) mostraRisultati();
+        setTimeout(function () { go(next, true); }, 120);
+        return;
+      }
+      if (t.closest('[data-back]')) go(Math.max(0, cur - 1), true);
+      if (t.closest('[data-restart]')) {
+        risposte = {};
+        root.querySelectorAll('.opt').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        go(0, true);
+      }
+    });
+
+    if (pre) {
+      var n = document.createElement('p');
+      n.className = 'notice pre';
+      n.innerHTML = 'Rispondi alle domande per capire se <strong>' + esc(pre.titolo) + '</strong> fa per te.';
+      root.querySelector('.box').prepend(n);
+    }
+    go(0, false);
+  })();
+</script>
+
+<style>
+  .trova {
+    scroll-margin-top: 80px;
+  }
+  .head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 24px;
+  }
+  .titolo {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+  }
+  .sub {
+    color: var(--c-ink-2);
+    margin: 0;
+  }
+  .box {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: calc(var(--radius) + 6px);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(20px, 4vw, 36px);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: var(--c-primary-100);
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--c-primary-700);
+    transition: width 0.3s;
+  }
+  .step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend {
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .count {
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--c-primary-700);
+    margin: 0;
+  }
+  .q {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--c-ink);
+    outline: none;
+    margin: 0;
+  }
+  .aiuto {
+    color: var(--c-ink-3);
+    font-size: 0.9375rem;
+    margin: 8px 0 18px;
+  }
+  .opts {
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 640px) {
+    .opts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .opt {
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    min-height: 56px;
+    padding: 12px 16px 12px 44px;
+    border: 1.5px solid #b9c8c6;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--c-ink);
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border: 2px solid #9fb2b0;
+    border-radius: 50%;
+  }
+  .opt:hover {
+    border-color: var(--c-primary-700);
+    background: var(--c-primary-50);
+  }
+  .opt[aria-pressed='true'] {
+    border-color: var(--c-primary-700);
+    background: var(--c-primary-50);
+  }
+  .opt[aria-pressed='true']::before {
+    border-color: var(--c-primary-700);
+    background: radial-gradient(circle, var(--c-primary-700) 45%, transparent 50%);
+  }
+  .back {
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    background: none;
+    border: 0;
+    color: var(--c-primary-700);
+    cursor: pointer;
+    padding: 12px 4px 0;
+    min-height: 44px;
+  }
+  .risultati {
+    outline: none;
+  }
+  .lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .lista :global(.ris) {
+    position: relative;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .lista :global(.ris.top) {
+    border: 2px solid var(--c-primary-700);
+    background: var(--c-primary-50);
+  }
+  .lista :global(.best) {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--c-primary-700);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .lista :global(h4) {
+    font-size: 1.125rem;
+    margin: 6px 0 4px;
+  }
+  .lista :global(p) {
+    margin: 0 0 4px;
+    font-size: 0.9375rem;
+    color: var(--c-ink-2);
+  }
+  .lista :global(.meta) {
+    font-size: 0.8125rem;
+    color: var(--c-ink-3);
+  }
+  .lista :global(.motivi) {
+    color: var(--s-green-fg);
+    font-weight: 550;
+  }
+  .lista :global(.fatti) {
+    font-size: 0.875rem;
+    color: var(--c-ink-3);
+  }
+  .azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .azioni .back {
+    padding-top: 0;
+  }
+  .lead-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .box :global(.pre) {
+    margin: 4px 0 20px;
+  }
+</style>

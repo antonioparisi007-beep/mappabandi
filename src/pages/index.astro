@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BandoCard from '../components/BandoCard.astro';
 import CtaConsulenza from '../components/CtaConsulenza.astro';
+import TrovaBando from '../components/TrovaBando.astro';
 import { SITE, CONSULENZA } from '../data/site';
 import { FORME, BENEFICIARI, PROVINCE } from '../data/taxonomy';
 import { getBandi, isAttivo, statoEffettivo, filtri, data } from '../lib/bandi';
@@ -64,6 +65,11 @@ const esempi = ['fondo perduto bar Napoli', 'startup innovativa', 'macchinari PM
         Prova: {esempi.map((e, i) => <>{i > 0 && ' · '}<a href={`/cerca/?q=${encodeURIComponent(e)}`}>{e}</a></>)}
       </p>
 
+      <p class="hero-cta">
+        <a class="btn btn--primary" href="#trova">Scopri il bando che fa per te</a>
+        <span class="muted">5 domande, 1 minuto</span>
+      </p>
+
       <ul class="quick" aria-label="Filtri rapidi">
         {FORME.slice(0, 4).map((f) => <li><a href={`/${f.slug}/`}>{f.label}</a></li>)}
         <li><a href="/beneficiari/startup/">Startup</a></li>
@@ -79,6 +85,12 @@ const esempi = ['fondo perduto bar Napoli', 'startup innovativa', 'macchinari PM
       <div><strong>{attivi.length}</strong><span>aperte o in arrivo</span></div>
       <div><strong>{inScadenza}</strong><span>in scadenza nei prossimi 15 giorni</span></div>
       <div><strong>{ultimaVerifica ? data(ultimaVerifica, true) : '—'}</strong><span>ultimo aggiornamento</span></div>
+    </div>
+  </section>
+
+  <section class="section section--trova">
+    <div class="container">
+      <TrovaBando />
     </div>
   </section>
 
@@ -219,6 +231,16 @@ const esempi = ['fondo perduto bar Napoli', 'startup innovativa', 'macchinari PM
     margin-top: 12px;
     font-size: 0.9375rem;
     color: var(--c-ink-3);
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+  .section--trova {
+    background: linear-gradient(180deg, var(--c-bg-soft), #fff);
   }
   .quick {
     list-style: none;
