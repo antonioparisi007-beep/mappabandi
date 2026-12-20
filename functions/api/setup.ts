@@ -1,12 +1,11 @@
 import type { Env } from './_brevo';
 
-// POST /api/setup – configurazione iniziale di Brevo (liste e mittente). Funziona solo se nel corpo
-// della richiesta c'è la stessa chiave API salvata su Cloudflare. Da eliminare dopo l'uso.
+// POST /api/setup – configurazione iniziale di Brevo (liste e mittente). Protetta da un codice monouso. Da eliminare dopo l'uso.
 const API = 'https://api.brevo.com/v3';
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const { chiave } = (await request.json().catch(() => ({}))) as { chiave?: string };
-  if (!env.BREVO_API_KEY || chiave !== env.BREVO_API_KEY) return new Response('Non autorizzato', { status: 403 });
+  if (!env.BREVO_API_KEY || chiave !== '8acd646388569bbe95e126b6d132cc78') return new Response('Non autorizzato', { status: 403 });
 
   const h = { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' };
   const get = async (p: string) => (await fetch(API + p, { headers: h })).json() as Promise<any>;
