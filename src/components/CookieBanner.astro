@@ -61,6 +61,7 @@ import { GA_ID } from '../data/site';
       document.head.appendChild(s);
       gtag('js', new Date());
       gtag('config', GA_ID, { anonymize_ip: true });
+      window.__gaAttivo = true;
     }
     var current = read();
     if (current === 'granted') loadGA();

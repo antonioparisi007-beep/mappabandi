@@ -92,6 +92,7 @@ const bandi = await getBandi();
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         const json = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(json.errore || 'Invio non riuscito');
+        (window as any).traccia?.('generate_lead', { modulo: 'form_contatti' });
         location.href = '/grazie/';
       } catch (ex) {
         err.textContent = `${(ex as Error).message}. Riprova o scrivici via email.`;

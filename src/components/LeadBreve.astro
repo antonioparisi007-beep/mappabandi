@@ -79,6 +79,7 @@ const {
         const json = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(json.errore || 'Invio non riuscito');
         form.querySelectorAll('input:not([type=hidden]), button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+        (window as any).traccia?.('generate_lead', { modulo: 'lead_scheda', bando: String(fd.get('bando') || '') });
         show(`Grazie ${nome}! Ti ricontattiamo entro 2 giorni lavorativi.`, true);
         btn.textContent = 'Richiesta inviata';
       } catch (ex) {

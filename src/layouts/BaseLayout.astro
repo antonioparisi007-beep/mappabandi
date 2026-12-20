@@ -82,6 +82,27 @@ if (import.meta.env.DEV) {
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Eventi per Google Analytics: partono solo se l'utente ha accettato i cookie statistici.
+      window.traccia = function (nome, dati) {
+        if (typeof window.gtag === 'function' && window.__gaAttivo) window.gtag('event', nome, dati || {});
+      };
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (_) { return; }
+        if (u.host !== location.host && /^https?:/.test(u.protocol)) {
+          window.traccia('clic_fonte_ufficiale', { link_url: u.href, link_domain: u.host });
+        } else if (/\.ics$/.test(u.pathname)) {
+          window.traccia('aggiungi_calendario', { pagina: location.pathname });
+        } else if (/^\/(consulenza|contatti)\//.test(u.pathname)) {
+          window.traccia('clic_consulenza', { pagina: location.pathname });
+        } else if (u.pathname === '/verifica-requisiti/') {
+          window.traccia('clic_questionario', { pagina: location.pathname });
+        }
+      });
+    </script>
     <CookieBanner />
   </body>
 </html>

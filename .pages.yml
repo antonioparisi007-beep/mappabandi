@@ -1,0 +1,267 @@
+# Pannello di gestione Pages CMS (https://app.pagescms.org): accedi con GitHub e apri il repository.
+# Ogni salvataggio crea un commit su main e Cloudflare ripubblica il sito in circa un minuto.
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: bandi
+    label: Schede bando
+    type: collection
+    path: src/content/bandi
+    filename: "{fields.slug}.md"
+    format: yaml-frontmatter
+    view:
+      primary: titolo
+      fields: [titolo, stato, verificato_da, ultima_verifica]
+    fields:
+      - name: titolo
+        label: Nome del bando
+        type: string
+        required: true
+      - name: slug
+        label: Indirizzo della pagina (slug)
+        description: "Minuscolo con trattini, senza anno se la misura si ripete. Es. resto-al-sud-2-0. Deve essere uguale al nome del file."
+        type: string
+        required: true
+      - name: ente
+        label: Ente
+        type: string
+        required: true
+      - name: livello
+        label: Livello
+        type: select
+        required: true
+        options:
+          values:
+            - { value: regionale, label: Regionale }
+            - { value: nazionale, label: Nazionale }
+            - { value: europeo, label: Europeo }
+            - { value: camerale, label: Camerale }
+            - { value: locale, label: Locale (Comuni, GAL) }
+      - name: programma
+        label: Programma o norma di riferimento
+        type: string
+      - name: stato
+        label: Stato
+        description: "In scadenza e Chiuso si aggiornano anche da soli in base alle date."
+        type: select
+        required: true
+        options:
+          values:
+            - { value: in-arrivo, label: In arrivo }
+            - { value: aperto, label: Aperto }
+            - { value: in-scadenza, label: In scadenza }
+            - { value: chiuso, label: Chiuso }
+            - { value: risorse-esaurite, label: Risorse esaurite }
+      - name: modalita
+        label: Modalità
+        type: select
+        required: true
+        options:
+          values:
+            - { value: sportello, label: A sportello }
+            - { value: graduatoria, label: A graduatoria }
+            - { value: click-day, label: Click day }
+            - { value: negoziale, label: Negoziale }
+            - { value: automatica, label: Automatica / comunicazione }
+      - name: forma_aiuto
+        label: Forma di aiuto
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: fondo-perduto, label: Fondo perduto }
+            - { value: agevolato, label: Finanziamento agevolato }
+            - { value: misto, label: Misto }
+            - { value: credito-imposta, label: Credito d’imposta }
+            - { value: voucher, label: Voucher }
+            - { value: garanzia, label: Garanzia }
+            - { value: equity, label: Equity }
+      - name: beneficiari
+        label: Beneficiari
+        description: "Solo 'Cittadini' = la scheda va nell'area Cittadini e famiglie."
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: aspiranti-imprenditori, label: Aspiranti imprenditori }
+            - { value: startup, label: Startup }
+            - { value: pmi, label: Micro e PMI }
+            - { value: grandi-imprese, label: Grandi imprese }
+            - { value: professionisti, label: Professionisti }
+            - { value: imprese-agricole, label: Imprese agricole }
+            - { value: terzo-settore, label: Terzo settore }
+            - { value: giovani, label: Giovani }
+            - { value: donne, label: Donne }
+            - { value: cittadini, label: Cittadini }
+      - name: settori
+        label: Settori
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: commercio, label: Commercio }
+            - { value: turismo, label: Turismo e ristorazione }
+            - { value: artigianato-manifattura, label: Artigianato e manifattura }
+            - { value: agricoltura, label: Agricoltura e agroalimentare }
+            - { value: cultura-creativita, label: Cultura e creatività }
+            - { value: digitale, label: Digitale }
+            - { value: energia-ambiente, label: Energia e ambiente }
+            - { value: ricerca-innovazione, label: Ricerca e innovazione }
+            - { value: servizi, label: Servizi }
+      - name: obiettivi
+        label: Cosa finanzia (il primo è il principale)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: avvio-attivita, label: Avvio attività }
+            - { value: investimenti, label: Investimenti }
+            - { value: digitalizzazione, label: Digitalizzazione }
+            - { value: energia, label: Energia }
+            - { value: assunzioni-formazione, label: Assunzioni e formazione }
+            - { value: internazionalizzazione, label: Internazionalizzazione e fiere }
+            - { value: ricerca-sviluppo, label: Ricerca e sviluppo }
+            - { value: liquidita-garanzie, label: Liquidità e garanzie }
+      - name: territori
+        label: Territorio
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: campania, label: Tutta la Campania }
+            - { value: napoli, label: Napoli }
+            - { value: salerno, label: Salerno }
+            - { value: caserta, label: Caserta }
+            - { value: avellino, label: Avellino }
+            - { value: benevento, label: Benevento }
+      - name: apertura
+        label: Data di apertura
+        description: Lascia vuoto se non c'è una data.
+        type: date
+      - name: scadenza
+        label: Data di scadenza
+        description: Lascia vuoto se è a sportello fino a esaurimento risorse.
+        type: date
+      - name: dotazione_eur
+        label: Dotazione
+        description: 'Solo dati presi dalla fonte ufficiale. Se manca scrivi "Da verificare".'
+        type: string
+        default: Da verificare
+      - name: importo_max_eur
+        label: Importo massimo
+        type: string
+        default: Da verificare
+      - name: intensita
+        label: Intensità (percentuali)
+        type: string
+        default: Da verificare
+      - name: regime_aiuti
+        label: Regime di aiuto
+        type: string
+        default: Da verificare
+      - name: link_ufficiale
+        label: Link alla pagina ufficiale
+        type: string
+        default: Da verificare
+      - name: link_atto
+        label: Link all'atto (decreto, avviso, delibera)
+        type: string
+        default: Da verificare
+      - name: link_faq
+        label: Link alle FAQ ufficiali
+        type: string
+      - name: ultima_verifica
+        label: Data di ultima verifica
+        type: date
+        required: true
+      - name: verificato_da
+        label: Verificato da
+        description: 'Vuoto = bozza, non pubblicata. Scrivi "Redazione Unica Bandi" solo dopo aver controllato i dati sul testo ufficiale.'
+        type: string
+      - name: sintesi
+        label: Sintesi (una frase)
+        type: text
+      - name: beneficiari_testo
+        label: A chi si rivolge (testo breve)
+        type: string
+      - name: meta_description
+        label: Descrizione per Google (max 155 caratteri)
+        type: text
+      - name: keyword_principale
+        label: Parola chiave principale
+        type: string
+      - name: keyword_secondarie
+        label: Parole chiave secondarie (3-5)
+        type: string
+        list: true
+      - name: documenti
+        label: Altri documenti ufficiali
+        type: object
+        list: true
+        fields:
+          - name: titolo
+            label: Titolo
+            type: string
+          - name: url
+            label: Link
+            type: string
+      - name: body
+        label: Testo della scheda
+        description: "Sezioni nell'ordine: Chi può partecipare, Cosa finanzia, L’agevolazione, Come fare domanda, Tempi, Documenti ufficiali, Domande frequenti."
+        type: code
+        options:
+          language: markdown
+
+  - name: guide
+    label: Guide
+    type: collection
+    path: src/content/guide
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: titolo
+      fields: [titolo, aggiornata, bozza]
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+        required: true
+      - name: title_seo
+        label: Titolo per Google (max 60 caratteri)
+        type: string
+        required: true
+      - name: meta_description
+        label: Descrizione per Google (max 155 caratteri)
+        type: text
+        required: true
+      - name: keyword_principale
+        label: Parola chiave principale
+        type: string
+        required: true
+      - name: keyword_secondarie
+        label: Parole chiave secondarie
+        type: string
+        list: true
+      - name: pubblicata
+        label: Data di pubblicazione
+        type: date
+        required: true
+      - name: aggiornata
+        label: Data di aggiornamento
+        type: date
+        required: true
+      - name: bozza
+        label: Bozza (non pubblicata)
+        type: boolean
+        default: false
+      - name: body
+        label: Testo della guida
+        type: code
+        options:
+          language: markdown

@@ -252,6 +252,7 @@ const domande = [
 
     function mostraRisultati() {
       var out = calcola();
+      if (window.traccia) window.traccia('questionario_completato', { risultati: out.length });
       var titolo = root.querySelector('[data-res-titolo]');
       var nota = root.querySelector('[data-res-nota]');
       titolo.textContent = out.length
