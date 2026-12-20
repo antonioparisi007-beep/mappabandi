@@ -104,6 +104,9 @@ if (import.meta.env.DEV) {
       });
     </script>
     <CookieBanner />
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d0a6dd571d54a5490ea4bcf98e95540"}'></script>
+    )}
   </body>
 </html>
 
